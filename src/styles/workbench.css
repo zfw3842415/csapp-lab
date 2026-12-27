@@ -30,7 +30,7 @@
 .y86-intro button { color: var(--sub); padding-inline: 7px; }
 .y86-task { margin: 8px 0 20px; max-width: 63em; color: var(--sub); line-height: 1.75; font-size: .9625rem; }
 .y86-window { border: 1px solid var(--strong-line); border-radius: 20px; box-shadow: var(--y86-shadow); }
-.y86-window :is(button, input, select):focus-visible { outline-offset: -1px; }
+.y86-window :is(button, input, .choice):focus-visible { outline-offset: -1px; }
 .y86-window button:not(:disabled):active { scale: 1; }
 .y86-toolbar {
   position: sticky;
@@ -57,8 +57,8 @@
 .y86-compile { margin-left: 4px; }
 .y86-window .y86-play { margin-inline: 2px; min-width: 84px; }
 .y86-select { display: inline-flex; align-items: center; min-width: 0; position: relative; color: var(--body); }
-.y86-select select {
-  display: block;
+.y86-select .choice {
+  display: inline-flex;
   width: 100%;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -72,12 +72,12 @@
   text-overflow: ellipsis;
   background-color: transparent;
 }
-.y86-select select:hover { background: var(--fog); }
+.y86-select .choice:hover { background: var(--fog); }
 .y86-select svg { position: absolute; pointer-events: none; right: 6px; color: var(--sub); }
 .y86-samples { flex: 1 1 auto; margin-right: 5px; }
-.y86-samples select { border-color: var(--line); background: var(--aside); color: var(--ink); font-size: .91rem; height: 36px; padding-left: 12px; }
+.y86-samples .choice { border-color: var(--line); background: var(--aside); color: var(--ink); font-size: .91rem; height: 36px; padding-left: 12px; }
 .y86-samples svg { right: 9px; }
-.y86-speed select { font-variant-numeric: tabular-nums; width: 66px; }
+.y86-speed .choice { font-variant-numeric: tabular-nums; width: 66px; }
 .y86-speed { margin-left: 3px; }
 .y86-encoding {
   width: 100%;
@@ -379,7 +379,7 @@
 }
 .y86-address input[aria-invalid=true] { border-color: var(--red); }
 .y86-address form button { position: absolute; right: 0; color: var(--sub); width: 32px; height: 32px; display: grid; place-items: center; }
-.y86-address select { width: 72px; }
+.y86-address .choice { width: 72px; }
 .y86-memory .y86-warning { padding: 0 15px; font-size: .8rem; }
 .y86-memory-grid { margin: 0 13px 10px; }
 .y86-word {
@@ -468,7 +468,7 @@ button.y86-word:hover { background: var(--fog); }
   .y86-diagnostics button { padding: 7px 0; }
 }
 @container y86 (max-width: 400px) {
-  .y86-select select { padding-left: 7px; }
+  .y86-select .choice { padding-left: 7px; }
   .y86-encoding { padding-inline: 10px; }
   .y86-next { font-size: .786rem; gap: 3px 6px; }
   .y86-octets { font-size: .77rem; }
@@ -476,7 +476,7 @@ button.y86-word:hover { background: var(--fog); }
   .y86-explanation { padding-inline: 10px; font-size: .78rem; }
   .y86-address, .y86-memory-grid { font-size: .75rem; }
   .y86-address { padding-inline: 8px; }
-  .y86-address .y86-select select { width: 63px; }
+  .y86-address .y86-select .choice { width: 63px; }
   .y86-marker { font-size: .71rem; }
   .y86-word { font-size: .764rem; grid-template-columns: 54px repeat(8, minmax(0, 1fr)); }
   .y86-word > span:first-child { padding-left: 2px; font-size: .745rem; }
@@ -486,7 +486,7 @@ button.y86-word:hover { background: var(--fog); }
   .y86-intro h1 { font-size: 1.4rem; }
   .y86-intro button { font-size: .82rem; padding-inline: 3px; }
   .y86-window .y86-compile, .y86-window .y86-play { padding-inline: 10px; min-width: 70px; }
-  .y86-speed select { font-size: .78rem; width: 60px; }
+  .y86-speed .choice { font-size: .78rem; width: 60px; }
   .y86-files .tool, .y86-controls .tool { min-width: 32px; width: 32px; }
   .y86-segments button { padding-inline: 10px; }
   .y86-related > span { display: none; }
@@ -497,7 +497,7 @@ button.y86-word:hover { background: var(--fog); }
   .y86-compile svg { display: none; }
   .y86-window .y86-play { min-width: 59px; padding-inline: 7px; font-size: .83rem; gap: 4px; }
   .y86-speed { margin-left: 0; }
-  .y86-speed select { padding-left: 4px; padding-right: 17px; width: 54px; }
+  .y86-speed .choice { padding-left: 4px; padding-right: 17px; width: 54px; }
   .y86-speed svg { right: 2px; }
   .y86-flags > span { gap: 3px; }
   .y86-flags { font-size: .75rem; margin-inline: 4px; }

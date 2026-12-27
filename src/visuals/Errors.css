@@ -11,7 +11,7 @@
   isolation:isolate
 }
 .dark .era-art{--era-lift:inset 0 1px #fff1,0 2px 4px #0003}
-.era-art button,.era-art select{line-height:1.25;touch-action:manipulation}
+.era-art button,.era-art .choice{line-height:1.25;touch-action:manipulation}
 .era-art button:focus-visible{z-index:3}
 .era-art b{font:630 .97em var(--mono);letter-spacing:-.025em}
 .era-art small{font:520 .83rem var(--ui);color:var(--sub)}
@@ -31,14 +31,14 @@
 .era-tools label{min-width:0;flex:1}
 .era-tools b{color:var(--blue)}
 .era-select{position:relative}
-.era-select select,.era-count button,.era-toggle{
+.era-select .choice,.era-count button,.era-toggle{
   border:1px solid var(--strong-line);
   border-radius:10px;
   background:var(--paper);
   color:var(--blue);
   box-shadow:var(--era-lift)
 }
-.era-select select{appearance:none;min-height:36px;padding:0 27px 0 10px;font:600 .95em var(--mono)}
+.era-select .choice{appearance:none;min-height:36px;padding:0 27px 0 10px;font:600 .95em var(--mono)}
 .era-select svg{position:absolute;right:6px;pointer-events:none}
 .era-toggle{padding:2px;gap:0}
 .era-toggle button{min-height:31px;padding:3px 15px;border-radius:8px;color:var(--sub)}
@@ -108,7 +108,7 @@
 .era-decision button b{border-right:1px solid var(--era-wire);padding-right:10px}
 .era-output{min-height:45px;padding:4px 10px;width:min(100%,360px);margin:0 auto;justify-content:center}
 .era-output b{font-size:clamp(.79rem,3.8cqw,1rem)}
-.era-art :is(.era-count button,.era-toggle button,.era-select select):enabled:hover{background-color:var(--hover)}
+.era-art :is(.era-count button,.era-toggle button,.era-select .choice):enabled:hover{background-color:var(--hover)}
 .era-art :is(.era-source button,.era-register,.era-decision button,.era-output,.era-read,.era-branch):enabled:hover{border-color:var(--era-accent);color:var(--era-accent)}
 
 /* A retry follows the upper bend. Once read returns a terminal result, the
@@ -190,7 +190,7 @@
   .era-source button{font-size:.92rem}
   .era-register{padding-inline:6px}
   .era-register strong{font-size:.96rem}
-  .era-select select{padding-inline:6px 21px}
+  .era-select .choice{padding-inline:6px 21px}
   .era-branch b{font-size:.9rem}
   .era-log .era-trail{gap:2px}
   .era-trail button{min-width:33px;padding-inline:2px}

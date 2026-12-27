@@ -1,7 +1,8 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import {useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {motion, MotionConfig} from 'motion/react'
-import {ChevronDown, Monitor, Server} from 'lucide-react'
+import {Monitor, Server} from 'lucide-react'
 import type {VisualProps} from './types'
 import './Route.css'
 
@@ -34,9 +35,8 @@ function journey(legs:Point[][],positions:Point[],from:number,to:number){
 
 function Picker({p,name,items,label}:{p:Scene;name:string;items:string[];label:string}){
   return p.tune?<label className="r9-picker">
-    <select value={p.values[name]} aria-label={label} onChange={e=>p.tune?.({[name]:e.currentTarget.value})}>
-      {items.map(v=><option key={v} value={v}>{v}</option>)}
-    </select><ChevronDown size={14} aria-hidden="true"/>
+    <Choice label={label} value={p.values[name]} options={items}
+      onChange={value => p.tune?.({[name]: value})}/>
   </label>:<b>{p.values[name]}</b>
 }
 

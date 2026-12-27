@@ -7,15 +7,15 @@
   font:500 .875rem/1.4 var(--ui);font-variant-numeric:tabular-nums;
 }
 .yl-stage>div{width:min(100%,770px);margin:auto}
-.yl-stage button,.yl-stage select{font:inherit;color:inherit;min-width:0;touch-action:manipulation}
-.yl-stage button:focus-visible,.yl-stage select:focus-visible{outline:2px solid var(--bright);outline-offset:2px;z-index:2}
+.yl-stage button,.yl-stage .choice{font:inherit;color:inherit;min-width:0;touch-action:manipulation}
+.yl-stage button:focus-visible,.yl-stage .choice:focus-visible{outline:2px solid var(--bright);outline-offset:2px;z-index:2}
 .yl-stage b{font-weight:670}
 .yl-digit{display:inline-block;animation:yl-place var(--yl-t) var(--yl-ease) both}
 @keyframes yl-place{from{opacity:.3;transform:translateY(-5px)}to{opacity:1;transform:none}}
 .yl-head,.yl-fields,.yl-note,.yl-pins,.yl-pins>div>span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
 .yl-head{min-height:33px;color:var(--sub)}
 .yl-head code{font:620 clamp(.8125rem,2.65cqi,1rem)/1.35 var(--mono);color:var(--ink)}
-.yl-head select{padding:5px 3px;color:var(--purple);background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--yl-shadow)}
+.yl-head .choice{padding:5px 3px;color:var(--purple);background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--yl-shadow)}
 .yl-head b{color:var(--yl-c);font-family:var(--mono)}
 .yl-head>span:last-child b{color:var(--ink)}
 .yl-fields{justify-content:start;column-gap:14px;padding:14px 0 6px;font-size:.78rem;color:var(--sub)}

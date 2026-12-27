@@ -1,6 +1,7 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import {useLayoutEffect, useRef, useState, type CSSProperties} from 'react'
-import {ArrowDown, ChevronDown, FileText, MousePointer2} from 'lucide-react'
+import {ArrowDown, FileText, MousePointer2} from 'lucide-react'
 import type {VisualProps} from './types'
 import './Stream.css'
 
@@ -97,9 +98,8 @@ function Permission({p,field,bits}:{p:P;field:'bits'|'mask'|'actual';bits:string
     <span className="sio-bit-label">
       <span>{mask?'umask':actual?'实际':'mode'}</span>
       {actual||!p.tune?<b>{bits??'----'}</b>:<span className="sio-select">
-        <select aria-label={meaning} value={bits!} onChange={e=>p.tune?.({[field]:e.currentTarget.value})}>
-          {(mask?masks:modes).map(m=><option key={m}>{m}</option>)}
-        </select><ChevronDown size={13} aria-hidden/>
+        <Choice label={meaning} value={bits!} options={mask ? masks : modes}
+          onChange={value => p.tune?.({[field]: value})}/>
       </span>}
     </span>
     {['所有者','组','其他'].map((who,i)=>{

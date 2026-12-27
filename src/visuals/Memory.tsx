@@ -1,3 +1,4 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { VisualProps } from './types'
@@ -114,9 +115,8 @@ function Struct(p:Mem) {
     <div className="mby-axis">
       <span>刻度 1 B · 对齐 {align} B</span>
       {p.tune&&<label>b 的类型
-        <select value={v.type} onChange={e=>p.tune?.({type:e.target.value})}>
-          {['short','int','long'].map(t=><option key={t}>{t}</option>)}
-        </select>
+        <Choice label="b 的类型" value={v.type} options={['short', 'int', 'long']}
+          onChange={type => p.tune?.({type})}/>
       </label>}
     </div>
     <div className="mby-struct" data-mby-bank="" data-size={size} role="group"
@@ -193,9 +193,9 @@ function Reads(p:Mem) {
     <div className="mby-axis">
       <code>{finished?'有效区间 [0, '+used+')':'read(fd, buf + '+start+', '+(count-start)+')'}</code>
       {p.tune?<label>上限
-        <select value={v.chunk} onChange={e=>p.change({...v,chunk:e.target.value})} aria-label="修改单次读取上限并从头运行">
-          {[1,2,3].map(chunk=><option value={chunk} key={chunk}>{chunk} B</option>)}
-        </select>
+        <Choice label="修改单次读取上限并从头运行" value={v.chunk}
+          options={['1', '2', '3'].map(value => ({value, label: value+' B'}))}
+          onChange={chunk => p.change({...v, chunk})}/>
       </label>:<span>每次最多 {v.chunk} B</span>}
     </div>
     <div className="mby-progress" role="progressbar" aria-label="有效字节数" aria-valuenow={used} aria-valuemin={0} aria-valuemax={count}>
@@ -227,9 +227,8 @@ export default function Memory(p:VisualProps) {
     return <div className="mby" data-still={p.reduced||undefined} style={vars({'--mb-t':480/p.speed+'ms'})}>
       <div className="mby-inner">
         <div className="mby-axis"><span>字段大小 · 每格 1 B</span>
-          {p.tune&&<label>b 的类型<select value={p.values.type} onChange={e=>p.tune?.({type:e.currentTarget.value})}>
-            {['short','int','long'].map(t=><option key={t}>{t}</option>)}
-          </select></label>}
+          {p.tune&&<label>b 的类型<Choice label="b 的类型" value={p.values.type}
+            options={['short', 'int', 'long']} onChange={type => p.tune?.({type})}/></label>}
         </div>
         <div className="mby-plan">
           {names.map((name,i)=><button key={name} type="button" disabled={!p.tune} onClick={()=>{p.pause();p.jump(i+1)}}

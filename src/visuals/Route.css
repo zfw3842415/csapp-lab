@@ -23,7 +23,7 @@
 .r9-line{justify-content:space-between;min-height:39px;flex-wrap:wrap}
 .r9-clock strong{font:630 1.46rem/1.2 var(--mono);letter-spacing:-.05em;color:var(--ink)}
 .r9-picker{display:inline-flex;position:relative;align-items:center}
-.r9-picker select{
+.r9-picker .choice{
   appearance:none;
   min-width:56px;
   min-height:35px;
@@ -35,7 +35,6 @@
   font-weight:580;
   padding:4px 28px 4px 10px;
 }
-.r9-picker option{color:var(--body);background:var(--paper)}
 .r9-picker svg{position:absolute;right:8px;pointer-events:none;color:var(--blue)}
 .r9-network,.r9-permission{position:relative;margin:9px 0;isolation:isolate}
 .r9-network{height:218px}

@@ -52,7 +52,7 @@
 .ow-times i span {position:absolute;inset-block:0;background:var(--blue);border-radius:3px}
 
 /* Reachability and heap slots share the same object letters. */
-.ow-root select {
+.ow-root .choice {
   min-height:36px;
   padding:4px 9px;
   border:1px solid var(--strong-line);
@@ -185,7 +185,7 @@
   .ow-row,.ow-output,.ow-axis,.ow-objects button,.ow-target span,.ow-target small,.ow-actor small,.ow-actor span {font-size:12px}
   .ow-output span,.ow-output {gap:3px}
   .ow-output i {min-width:39px}
-  .ow-root select {padding-inline:4px}
+  .ow-root .choice {padding-inline:4px}
   .ow-target {right:3px}
   .ow-node {font-size:.84rem}
 }

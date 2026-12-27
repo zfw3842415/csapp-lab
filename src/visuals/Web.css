@@ -10,7 +10,7 @@
 }
 .dark .webx { --wx-jade:#5fdfc5;--wx-red:#ff98aa }
 .webx>div {font-size:clamp(13px,2.25cqw,15px)}
-.webx button,.webx select {min-width:0;color:inherit;font-size:inherit}
+.webx button,.webx .choice {min-width:0;color:inherit;font-size:inherit}
 .webx button,.webx-target,.webx-stepper,.webx-switch,.webx-between {
   display:flex;align-items:center;justify-content:center;gap:6px;
 }
@@ -26,12 +26,11 @@
 .webx-target {font-family:var(--mono);min-width:0;gap:8px}
 .webx-target strong {color:var(--blue)}
 .webx-target label {display:flex;align-items:center;position:relative;min-width:0}
-.webx-target select {
+.webx-target .choice {
   appearance:none;border:1px solid var(--strong-line);border-radius:9px;
   background:var(--paper);padding:5px 27px 5px 9px;height:34px;max-width:70cqw;
 }
-.webx-target select:hover {border-color:var(--blue)}
-.webx-target option {background:var(--paper)}
+.webx-target .choice:hover {border-color:var(--blue)}
 .webx-target svg {position:absolute;right:7px;pointer-events:none}
 .webx-target code {min-width:0;overflow-wrap:anywhere}
 .webx-target svg,.webx-path svg {pointer-events:none}

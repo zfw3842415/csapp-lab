@@ -1,5 +1,6 @@
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from './ui/select'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { BookOpen, ChevronDown, ChevronLeft, ChevronRight, FileText, LoaderCircle, Minus, Plus, Upload } from 'lucide-react'
+import { BookOpen, ChevronLeft, ChevronRight, FileText, LoaderCircle, Minus, Plus, Upload } from 'lucide-react'
 import {chapterNumber, outline, parts, pdfPage, printedPage} from '@/course/outline'
 import {Button} from './ui/button'
 import {Pane,Tool} from './Common'
@@ -306,14 +307,24 @@ export default function Reader({initial,close}:{initial:number;close:()=>void}){
     </div>:pdf&&p===pdfPage(621)&&<div className="reader-note" role="status">扫描版未单列印刷第 620 页，当前是第三部分扉页（第 621 页）。</div>}
     {pdf&&<div className="reader-foot">
       <div className="select-wrap">
-        <select aria-label="跳转到小节" value={place.id} onChange={e=>{
-          const next=places.find(item=>item.id===e.target.value)
-          if(next)goto(next.pdf,next.id)
-        }}>
-          {contents.map(group=><optgroup key={group.label} label={group.label}>
-            {group.items.map(item=><option value={item.id} key={item.id}>{item.title}</option>)}
-          </optgroup>)}
-        </select><ChevronDown size={15}/>
+        <Select value={place.id} onValueChange={id => {
+            const next = places.find(item => item.id === id)
+            if (next) goto(next.pdf, next.id)
+          }}>
+          <SelectTrigger className="choice" aria-label="跳转到小节">
+            <SelectValue placeholder="跳转到小节"/>
+          </SelectTrigger>
+          <SelectContent className="section-options" aria-label="跳转到小节">
+            {contents.map(group => (
+              <SelectGroup key={group.label}>
+                <SelectLabel>{group.label}</SelectLabel>
+                {group.items.map(item => (
+                  <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       <div className="reader-paging">
         <Tool label="上一页" onClick={()=>goto(p-1)} disabled={p===1}><ChevronLeft/></Tool>

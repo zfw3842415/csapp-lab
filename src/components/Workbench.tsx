@@ -1,6 +1,7 @@
+import { Choice, SpeedChoice } from '@/components/Choice'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import {
-  ArrowRight, ChevronDown, CircleHelp, CornerDownLeft, Download, FastForward,
+  ArrowRight, CircleHelp, CornerDownLeft, Download, FastForward,
   Pause, Play, RotateCcw, StepBack, StepForward, TriangleAlert, Undo2,
 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -195,6 +196,7 @@ export default function Workbench({ book }: { book: Book }) {
   }
   function keyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.nativeEvent.isComposing || event.defaultPrevented || help) return
+    if (event.target instanceof Element && event.target.closest('[role="listbox"], [role="menu"]')) return
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault()
       compile(source)
@@ -236,11 +238,12 @@ export default function Workbench({ book }: { book: Book }) {
       <div className="y86-toolbar">
         <div className="y86-files">
           <label className="y86-select y86-samples">
-            <select aria-label="切换汇编示例" value={sample.id}
-              onChange={e => open(SAMPLES.find(s => s.id === e.target.value)!)}>
-              {SAMPLES.map(s => <option value={s.id} key={s.id}>{s.title}{drafts.has(s.id) ? ' · 已改动' : ''}</option>)}
-            </select>
-            <ChevronDown size={15}/>
+            <Choice label="切换汇编示例" value={sample.id}
+              options={SAMPLES.map(s => ({
+                value: s.id,
+                label: s.title + (drafts.has(s.id) ? ' · 已改动' : ''),
+              }))}
+              onChange={id => open(SAMPLES.find(s => s.id === id)!)}/>
           </label>
           <Tool label="还原示例源码" disabled={!edited} onClick={restore}><Undo2/></Tool>
           <Tool label="下载 .ys 源码" onClick={download}><Download/></Tool>
@@ -260,10 +263,7 @@ export default function Workbench({ book }: { book: Book }) {
           <Tool label={marks.size ? '快进至下一断点或结束' : '快进到结束'} disabled={!machine || stopped}
             onClick={() => move('fast')}><FastForward/></Tool>
           <label className="y86-select y86-speed">
-            <select aria-label="执行速度" value={speed} onChange={e => pace(Number(e.target.value))}>
-              {[0.5, 1, 2, 4, 8].map(n => <option key={n} value={n}>{n}×</option>)}
-            </select>
-            <ChevronDown size={14}/>
+            <SpeedChoice label="执行速度" speed={speed} speeds={[0.5, 1, 2, 4, 8]} change={pace}/>
           </label>
         </div>
       </div>

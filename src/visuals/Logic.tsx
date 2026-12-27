@@ -1,3 +1,4 @@
+import { Choice } from '@/components/Choice'
 import { useState, type CSSProperties } from 'react'
 import type { VisualProps } from './types'
 import './Logic.css'
@@ -50,9 +51,8 @@ function Encoding(p: VisualProps) {
   return <div className="yl-code" style={css({'--yl-c': hue(focus)})}>
     <div className="yl-head">
       <code>{before}{p.tune
-        ? <select aria-label="指令中的数据寄存器" value={reg} onChange={e => p.tune?.({reg: e.target.value})}>
-            {['%rax', '%rcx', '%r10', '%r14'].map(r => <option key={r}>{r}</option>)}
-          </select>
+        ? <Choice label="指令中的数据寄存器" value={reg}
+            options={['%rax', '%rcx', '%r10', '%r14']} onChange={reg => p.tune?.({reg})}/>
         : <b>{reg}</b>}{after}</code>
       <span>PC <b className="yl-digit" key={pc}>0x{hex(pc)}</b></span>
     </div>

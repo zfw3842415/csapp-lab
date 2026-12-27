@@ -1,3 +1,4 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import {useId,useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {motion,MotionConfig} from 'motion/react'
@@ -89,9 +90,8 @@ function Collector(p:Panel) {
   return <>
     <div className="ow-row">
       <label className="ow-root">真实根
-        {p.tune?<select value={p.values.roots} onChange={e=>p.tune?.({roots:e.currentTarget.value})}>
-          {['指向 A','指向 A 和 D','无'].map(v=><option key={v}>{v}</option>)}
-        </select>:<b>{p.values.roots}</b>}
+        {p.tune?<Choice label="真实根" value={p.values.roots}
+          options={['指向 A', '指向 A 和 D', '无']} onChange={roots => p.tune?.({roots})}/>:<b>{p.values.roots}</b>}
       </label>
       <span>{p.values.mode==='保守识别'?'虚线为候选引用':'仅跟随指针'}</span>
     </div>

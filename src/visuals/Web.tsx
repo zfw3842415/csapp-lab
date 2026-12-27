@@ -1,6 +1,7 @@
+import { Choice } from '@/components/Choice'
 import { useState, type CSSProperties, type PointerEvent } from 'react'
 import {
-  ArrowLeft, ArrowRight, ArrowUp, ChevronDown, CircleAlert, FileText,
+  ArrowLeft, ArrowRight, ArrowUp, CircleAlert, FileText,
   Folder, Globe2, LockKeyhole, Mail, Minus, Monitor, Plus, Repeat2, Server, Terminal, Unplug,
 } from 'lucide-react'
 import type { VisualProps } from './types'
@@ -15,14 +16,12 @@ function Target({p, choices}:{p:Props, choices:string[]}) {
   return <div className="webx-target">
     <strong>{p.values.mode}</strong>
     {p.tune ? <label>
-      <select aria-label="请求目标" value={p.values[field]} onFocus={p.pause} onChange={e => {
-        const patch = {[field]:e.target.value}
-        if (field === 'uri') p.change({...p.values, ...patch})
-        else p.tune?.(patch)
-      }}>
-        {choices.map(x => <option key={x}>{x}</option>)}
-      </select>
-      <ChevronDown size={15}/>
+      <Choice label="请求目标" value={p.values[field]} options={choices} onFocus={p.pause}
+        onChange={value => {
+          const patch = {[field]: value}
+          if (field === 'uri') p.change({...p.values, ...patch})
+          else p.tune?.(patch)
+        }}/>
     </label> : <code>{p.values[field]}</code>}
   </div>
 }

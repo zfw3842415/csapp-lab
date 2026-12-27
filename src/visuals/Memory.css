@@ -25,7 +25,7 @@
 .mby-axis {justify-content:space-between;margin-bottom:13px;font-size:.84rem;min-height:28px}
 .mby-axis > b {color:var(--mb-ink)}
 .mby-axis label,.mby-slides label {display:flex;align-items:center;gap:7px;min-width:0}
-.mby-axis select {background:var(--paper);color:var(--ink);font:570 .85rem var(--mono);min-height:33px;border-radius:8px;border:1px solid var(--strong-line);padding:0 7px}
+.mby-axis .choice {background:var(--paper);color:var(--ink);font:570 .85rem var(--mono);min-height:33px;border-radius:8px;border:1px solid var(--strong-line);padding:0 7px}
 .mby-axis code {font-size:.93rem;color:var(--ink)}
 .mby button.mby-link {font-size:.82rem;color:var(--blue);min-height:32px}
 .mby button.mby-link:not(:disabled):hover {text-decoration:underline;text-underline-offset:3px}

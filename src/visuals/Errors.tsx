@@ -1,7 +1,8 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, MotionConfig } from 'motion/react'
-import { ArrowDown, ArrowRight, Check, ChevronDown, Minus, Plus, RotateCcw } from 'lucide-react'
+import { ArrowDown, ArrowRight, Check, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { Figure } from '../lab/model'
 import type { VisualProps } from './types'
 import './Errors.css'
@@ -37,9 +38,8 @@ function Decision(p:View) {
   return <div style={paint(ink)}>
     <div className="era-tools">
       <label>旧 errno {tune?<span className="era-select">
-        <select value={v.prior} onChange={e=>tune({prior:e.target.value})} aria-label="上次的 errno">
-          {['ENOENT','EBADF','0'].map(s=><option key={s}>{s}</option>)}
-        </select><ChevronDown size={15}/>
+        <Choice label="上次的 errno" value={v.prior}
+          options={['ENOENT', 'EBADF', '0']} onChange={prior => tune({prior})}/>
       </span>:<b>{v.prior}</b>}</label>
       {tune?<div className="era-toggle" role="group" aria-label="调用结果">
         {['成功','失败'].map(state=><button type="button" key={state} aria-pressed={v.state===state}

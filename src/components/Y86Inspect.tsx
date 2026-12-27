@@ -1,3 +1,7 @@
+import { Choice } from '@/components/Choice'
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from './ui/dropdown-menu'
 import { useEffect, useLayoutEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, CornerDownLeft } from 'lucide-react'
 import { MEMORY_SIZE, REGISTERS, type Machine, type Program } from '../machine'
@@ -106,20 +110,30 @@ function Memory({ machine, program, start, target, follow }: MemoryProps) {
           autoCapitalize="off" spellCheck={false} onChange={e => { type(e.currentTarget.value); warn(false) }}/>
         <button aria-label="跳转到地址" type="submit"><CornerDownLeft size={14}/></button>
       </form>
-      <label className="y86-select">
-        <select aria-label="快速定位内存" value="" onChange={e => {
-          const value = e.target.value
-          if (value) jump(Number(value), true)
-        }}>
-          <option value="" disabled>定位</option>
-          <option value={start}>观察区 {addr(start)}</option>
-          <option value={machine.pc} disabled={!valid(machine.pc)}>PC {addr(machine.pc64)}</option>
-          <option value={sp} disabled={!valid(sp)}>%rsp {addr(machine.regs[4])}</option>
-          {Array.from(program.labels, ([label, address]) =>
-            <option key={label} value={address} disabled={!valid(address)}>{label} {addr(address)}</option>)}
-        </select>
-        <ChevronDown size={14}/>
-      </label>
+      <div className="y86-select">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="choice" aria-label="快速定位内存">
+            定位<ChevronDown size={14}/>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent aria-labelledby={undefined} className="address-menu" aria-label="快速定位内存" align="end">
+            <DropdownMenuItem onSelect={() => jump(start, true)}>
+              观察区 <code>{addr(start)}</code>
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={!valid(machine.pc)} onSelect={() => jump(machine.pc, true)}>
+              PC <code>{addr(machine.pc64)}</code>
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={!valid(sp)} onSelect={() => jump(sp, true)}>
+              %rsp <code>{addr(machine.regs[4])}</code>
+            </DropdownMenuItem>
+            {program.labels.size > 0 && <DropdownMenuSeparator/>}
+            {Array.from(program.labels, ([label, address]) => (
+              <DropdownMenuItem key={label} disabled={!valid(address)} onSelect={() => jump(address, true)}>
+                {label} <code>{addr(address)}</code>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
       <Tool label="前 64 字节" disabled={!base} onClick={() => jump(Math.max(0, base - windowSize), true)}><ChevronLeft/></Tool>
       <Tool label="后 64 字节" disabled={base + windowSize >= MEMORY_SIZE}
         onClick={() => jump(base + windowSize, true)}><ChevronRight/></Tool>
@@ -180,10 +194,9 @@ export function Y86Inspect({ machine, program, start, target }: Props) {
         <input type="checkbox" checked={follow} onChange={e => setFollow(e.currentTarget.checked)}/>跟随访存
       </label> :
         <label className="y86-select y86-format">
-          <select aria-label="寄存器显示格式" value={format} onChange={e => setFormat(e.currentTarget.value as Format)}>
-            {(Object.keys(formats) as Format[]).map(key => <option key={key} value={key}>{formats[key].label}</option>)}
-          </select>
-          <ChevronDown size={14}/>
+          <Choice label="寄存器显示格式" value={format} align="end"
+            options={(Object.keys(formats) as Format[]).map(key => ({value: key, label: formats[key].label}))}
+            onChange={value => setFormat(value as Format)}/>
         </label>}
     </div>
     <div hidden={memory}>

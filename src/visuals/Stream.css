@@ -43,8 +43,8 @@
   font-variant-numeric:tabular-nums;
 }
 .sio b, .sio i { font:600 1em var(--mono) }
-.sio button:not(:disabled),.sio select { cursor:pointer }
-.sio button:focus-visible,.sio input:focus-visible,.sio select:focus-visible {
+.sio button:not(:disabled),.sio .choice { cursor:pointer }
+.sio button:focus-visible,.sio input:focus-visible,.sio .choice:focus-visible {
   outline:2px solid var(--sio-blue);
   outline-offset:2px;
 }
@@ -361,7 +361,7 @@
 .sio-bit-label { display:flex; align-items:center; justify-content:space-between; gap:1px; min-height:33px }
 .sio-bit-label b { color:var(--sio-tint); padding-right:5px }
 .sio-select { position:relative }
-.sio-select select {
+.sio-select .choice {
   appearance:none;
   width:calc(4ch + 25px);
   height:33px;
@@ -372,7 +372,7 @@
   border:1px solid var(--sio-line);
   font:600 1em var(--mono);
 }
-.sio-select svg { position:absolute; right:3px; top:10px; pointer-events:none }
+.sio-select svg { position:absolute; right:3px; pointer-events:none }
 .sio-triple {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));

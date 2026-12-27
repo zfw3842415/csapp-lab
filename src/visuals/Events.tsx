@@ -1,7 +1,8 @@
+import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, MotionConfig } from 'motion/react'
-import { ArrowRight, Check, ChevronDown, CornerDownRight, Minus, Plus, X } from 'lucide-react'
+import { ArrowRight, Check, CornerDownRight, Minus, Plus, X } from 'lucide-react'
 import type { VisualProps } from './types'
 import './Events.css'
 
@@ -199,10 +200,8 @@ function JumpStack(p:Props) {
   return <div style={tint(moved?'purple':'blue')}>
     <div className="ev-bar">
       <label>调用层数
-        {p.tune?<span className="ev-select"><select aria-label="嵌套调用层数" value={count}
-          onChange={e=>p.change({...p.values,depth:e.target.value})}>
-          {[2,3,4,5].map(n=><option value={n} key={n}>{n}</option>)}
-        </select><ChevronDown size={14}/></span>:<b>{count}</b>}
+        {p.tune?<span className="ev-select"><Choice label="嵌套调用层数" value={String(count)} options={['2', '3', '4', '5']}
+          onChange={depth => p.change({...p.values, depth})}/></span>:<b>{count}</b>}
       </label>
       {jump?<span>longjmp 值 <Stepper value={Number(p.values.value)} min={0} max={9}
         name="跳转参数" set={p.tune?v=>p.tune!({value:v}):undefined}/></span>:<span>逐层返回</span>}
