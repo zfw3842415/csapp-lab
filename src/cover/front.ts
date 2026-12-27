@@ -189,23 +189,49 @@ function showIndex(){
   by('cover-directory').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
 }
 const searchButton=by('cover-search')
+const cancel=wait.querySelector('button')!
+const message=wait.querySelector<HTMLElement>('[role="status"]')!
+let retryTimer=0
+function stopWaiting(){
+  clearTimeout(retryTimer)
+  wait.hidden=true
+  by('cover-retry').hidden=true
+}
+function dropSearch(){
+  delete searchButton.dataset.queued
+  searchButton.removeAttribute('aria-busy')
+}
+function showLoading(title:string,isSearch=false){
+  const failed=document.documentElement.hasAttribute('data-course-failed')
+  clearTimeout(retryTimer)
+  wait.hidden=false
+  cancel.textContent=isSearch?'取消':'留在首页'
+  by('cover-retry').hidden=!failed
+  wait.classList.toggle('loading',!failed)
+  message.textContent=failed?'资源未能加载，请检查网络。':'正在打开'+title+'…'
+  if(!failed)retryTimer=window.setTimeout(()=>{
+    if(wait.hidden)return
+    message.textContent='仍在加载'+title+'，可以继续浏览或重试。'
+    by('cover-retry').hidden=false
+  },12000)
+}
 searchButton.addEventListener('click',()=>{
   if(!document.documentElement.hasAttribute('data-app-ready')){
+    if(searchButton.dataset.queued){dropSearch();stopWaiting();return}
     searchButton.setAttribute('aria-busy','true')
     searchButton.dataset.queued='yes'
-    if(document.documentElement.hasAttribute('data-course-failed')){
-      wait.hidden=false
-      by('cover-retry').hidden=false
-      wait.querySelector('span')!.textContent='搜索资源未加载，请检查网络。'
-    }
+    showLoading('搜索',true)
   }else window.dispatchEvent(new Event('course-search'))
 })
 window.addEventListener('keydown',e=>{
-  if(front.hidden||e.isComposing||!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='k')return
+  if(front.hidden||e.isComposing)return
+  if(e.key==='Escape'&&!wait.hidden){cancel.click();return}
+  if(!(e.metaKey||e.ctrlKey)||e.key.toLowerCase()!=='k')return
   e.preventDefault()
   searchButton.click()
 })
 by('cover-index').addEventListener('click',()=>{
+  if(searchButton.dataset.queued){dropSearch();stopWaiting()}
   if(expanded){indexPending=true;location.hash='#/home'}
   else showIndex()
 })
@@ -252,29 +278,31 @@ function navigate(){
   front.querySelector('.cover-intro')!.setAttribute('aria-labelledby',expanded?'mount-title':'cover-title')
   if(!expanded&&thread)stop('已离开测量页，测量已停止。')
   front.hidden=!home&&ready
-  if(front.hidden){finishMotion();wait.hidden=true;return}
+  if(front.hidden){dropSearch();finishMotion();stopWaiting();return}
   preferences()
   if(home){
     document.title=expanded?'存储器山 · 深入理解计算机系统':'深入理解计算机系统 · CS:APP 交互课程'
-    wait.hidden=true
+    if(searchButton.dataset.queued&&!ready)showLoading('搜索',true)
+    else stopWaiting()
     if(indexPending){indexPending=false;requestAnimationFrame(showIndex)}
     else if(wasHidden||wasExpanded!==expanded)window.scrollTo({top:0,behavior:'instant'})
   }else{
-    wait.hidden=false
-    const failed=document.documentElement.hasAttribute('data-course-failed')
-    by('cover-retry').hidden=!failed
+    dropSearch()
     const [,where,id]=link.split('/')
     const name=where==='labs'?'实验室':where==='practice'?'练习':where==='library'?'我的学习':where==='learn'&&/^(A|\d+)\.\d+$/.test(id)?'第 '+id+' 节':'课程'
-    wait.querySelector('span')!.textContent=failed?'课程资源加载失败，请检查网络。':'正在打开'+name+'…'
+    showLoading(name)
   }
   if(expanded&&loaded)sectionLine(v.x,v.y,data,own)
   if(!loaded){loaded=true;pick(origin.x,origin.y);restore(true)}
   else render()
 }
 if(document.querySelector('meta[name="course-edition"]'))by('cover-download').hidden=true
-wait.querySelector('button')!.addEventListener('click',()=>{location.hash='#/home'})
+cancel.addEventListener('click',()=>{
+  if(searchButton.dataset.queued){dropSearch();stopWaiting();searchButton.focus({preventScroll:true});return}
+  location.hash='#/home'
+})
 by('cover-retry').addEventListener('click',()=>location.reload())
-window.addEventListener('hashchange',navigate)
+window.addEventListener('hashchange',()=>{dropSearch();navigate()})
 window.addEventListener('course-ready',navigate)
 window.addEventListener('course-load-error',navigate)
 window.addEventListener('storage',e=>{if(!front.hidden&&(!e.key||e.key==='csapp-study-v1'))preferences()})

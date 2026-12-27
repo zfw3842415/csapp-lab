@@ -4,8 +4,17 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { interactiveCover } from './scripts/cover'
 
+const localOutput=fileURLToPath(new URL('./tmp/',import.meta.url)).replaceAll('\\','/')+'**'
+
 export default defineConfig(({mode})=>({
   base: './',
+  // The opt-in local reader and the Pages worktree live under tmp/.
+  // Vite should only discover the source entry and serve public project files.
+  optimizeDeps: {entries:['index.html']},
+  server: {
+    fs: {deny:['.env','.env.*','*.{crt,pem,key,pfx,pdf}','**/.git/**',localOutput,'**/*.local.html']},
+    watch: {ignored:[localOutput]}
+  },
   plugins: [react(), tailwindcss(), interactiveCover()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: {

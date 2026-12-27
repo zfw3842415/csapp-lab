@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, MotionConfig } from 'motion/react'
 import { ArrowDown, ArrowRight, Check, ChevronDown, Minus, Plus, RotateCcw } from 'lucide-react'
@@ -104,7 +105,7 @@ function Retry(p:View) {
   return <div style={paint(color)}>
     <div className="era-tools">
       <label>请求 <b>{rows[0].cells[0]}</b>
-        {tune&&<input aria-label="请求字节数" type="range" min={4} max={32}
+        {tune&&<RangeInput aria-label="请求字节数" min={4} max={32}
           value={v.want} onChange={e=>tune({want:e.target.value})}/>}
       </label>
       {tune?<div className="era-count">中断

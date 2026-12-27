@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {motion} from 'motion/react'
 import {LaptopMinimal,Server} from 'lucide-react'
 import type {Frame} from '@/lab'
@@ -24,7 +25,7 @@ export default function RoundTrip(p:VisualProps){
   return <div className="rtt" data-still={p.reduced||undefined}>
     {tune&&<div className="rtt-controls">{controls.map(([key,name,min,max])=>
       <label key={key}><span>{name}<b>{values[key]}{key==='n'?' 项':' ms'}</b></span>
-        <input type="range" min={min} max={max} step="1" value={values[key]} aria-label={name}
+        <RangeInput min={min} max={max} step="1" value={values[key]} aria-label={name}
           onChange={e=>tune({[key]:e.currentTarget.value})}/>
       </label>
     )}</div>}

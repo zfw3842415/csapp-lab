@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {motion, MotionConfig} from 'motion/react'
 import {ChevronDown, Monitor, Server} from 'lucide-react'
@@ -89,7 +90,7 @@ function Network(p:Scene){
     <div className="r9-line r9-params">
       <span>速率 <Picker p={p} name="rate" label="链路速率，单位 kB/ms" items={['1','2','4','8']}/> kB/ms</span>
       <label>响应
-        {p.tune&&<input type="range" aria-label="响应长度，单位 kB" value={values.reply} min={1} max={64}
+        {p.tune&&<RangeInput aria-label="响应长度，单位 kB" value={values.reply} min={1} max={64}
           onChange={e=>p.tune?.({reply:e.currentTarget.value})}/>}
         <b>{values.reply} kB</b>
       </label>

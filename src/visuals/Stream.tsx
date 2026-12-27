@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useLayoutEffect, useRef, useState, type CSSProperties} from 'react'
 import {ArrowDown, ChevronDown, FileText, MousePointer2} from 'lucide-react'
 import type {VisualProps} from './types'
@@ -16,7 +17,7 @@ function Adjust({p,label,field,min,max}:{p:P;label:string;field:string;min:numbe
   const value=p.values[field]
   return <label className="sio-axis">
     <span>{label}</span>
-    {p.tune && <input type="range" min={min} max={max} value={value} aria-label={label} aria-valuetext={value+' 字节'}
+    {p.tune && <RangeInput min={min} max={max} value={value} aria-label={label} aria-valuetext={value+' 字节'}
       onChange={e=>p.tune?.({[field]:e.currentTarget.value})}/>}
     <b>{value} B</b>
   </label>

@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import type {CSSProperties} from 'react'
 import {Check, ChevronRight, FileText, FolderOpen, Terminal, X} from 'lucide-react'
 import type {VisualProps} from './types'
@@ -15,7 +16,7 @@ const wires={viewBox:'0 0 100 100',preserveAspectRatio:'none','aria-hidden':true
 function Range({p,name,k,max}:{p:P;name:string;k:string;max:number}){
   return <label className="f10-range">
     {name}
-    {p.tune && <input type="range" min={1} max={max} aria-label={name}
+    {p.tune && <RangeInput min={1} max={max} aria-label={name}
       value={p.values[k]} onChange={e=>p.tune?.({[k]:e.currentTarget.value})}/>}
     <b>{p.values[k]} B</b>
   </label>

@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { VisualProps } from './types'
 import './Memory.css'
@@ -167,8 +168,8 @@ function Bounds(p:Mem) {
     <Bank fig={fig} {...probe}/>
     <div className="mby-probe" role="status"><code>dst[{pick}]</code><span>{state}</span></div>
     {p.tune&&<div className="mby-slides">
-      <label>容量 <b>{cap}</b><input type="range" min={2} max={8} value={cap} onChange={e=>p.tune?.({capacity:e.target.value})}/></label>
-      <label>输入 <b>{n}</b><input type="range" min={0} max={9} value={n} onChange={e=>p.tune?.({n:e.target.value})}/></label>
+      <label>容量 <b>{cap}</b><RangeInput min={2} max={8} value={cap} onChange={e=>p.tune?.({capacity:e.target.value})}/></label>
+      <label>输入 <b>{n}</b><RangeInput min={0} max={9} value={n} onChange={e=>p.tune?.({n:e.target.value})}/></label>
     </div>}
   </>
 }

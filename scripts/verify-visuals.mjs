@@ -6,7 +6,7 @@ import {strict as assert} from 'node:assert'
 import {fileURLToPath} from 'node:url'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const vite=await createServer({root,appType:'custom',logLevel:'error',server:{middlewareMode:true,hmr:false,watch:null,ws:false}})
+const vite=await createServer({root,appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,watch:null,ws:false}})
 try{
   const [{Stage},{sections},{registry,defaults},{inquiries}]=await Promise.all(
     ['/src/visuals/Stage.tsx','/src/course/index.ts','/src/lab/index.ts','/src/course/inquiry.ts'].map(path=>vite.ssrLoadModule(path)))

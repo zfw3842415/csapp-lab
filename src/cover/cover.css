@@ -109,7 +109,7 @@ body{margin:0}
 #front .cover-credits a:hover{color:var(--blue)}
 #front .cover-credits p{margin:13px 0 0}
 #front #cover-wait{position:fixed;inset:auto 10px calc(20px + env(safe-area-inset-bottom));background:#1e2026f2;color:white;margin:auto;border:1px solid #ffffff36;backdrop-filter:blur(14px);padding:9px 19px;border-radius:20px;width:fit-content;max-width:calc(100% - 20px);box-shadow:0 5px 28px #0002;font-size:15px;gap:14px;z-index:23}
-#front #cover-wait button{color:#80c5ff;white-space:nowrap;min-height:35px}
+#front #cover-wait button{color:#80c5ff;white-space:nowrap;min-height:44px;min-width:44px}
 #front.front-still *,#front.front-still *::after,#front.front-still *::before{transition:none!important;animation:none!important}
 @media(max-width:1150px){
  #front .cover-width{width:89%}
@@ -255,3 +255,8 @@ body{margin:0}
  #front #cover-search svg{width:18px}
  #front .cover-header .cover-logo{font-size:17px}
 }
+
+#front #cover-wait.loading:before{content:"";width:16px;height:16px;flex-shrink:0;border-radius:50%;border:2px solid #ffffff45;border-top-color:white;animation:cover-loading .85s linear infinite}
+#front #cover-wait span{line-height:1.5}
+@keyframes cover-loading{to{transform:rotate(1turn)}}
+@media(max-width:480px){#front #cover-wait{padding:6px 10px;font-size:13px;gap:6px}}

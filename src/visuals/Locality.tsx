@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useState, type CSSProperties, type PointerEvent} from 'react'
 import {range} from '../lab/model'
 import type {VisualProps as Props} from './types'
@@ -18,7 +19,7 @@ function Choices({p, name, label, items}: {p: Props; name: string; label: string
 
 function Adjust({p, name, label, min, max}: {p: Props; name: string; label: string; min: number; max: number}) {
   return <label className="lc-adjust">{label}
-    {p.tune && <input type="range" min={min} max={max} value={p.values[name]} aria-label={label}
+    {p.tune && <RangeInput min={min} max={max} value={p.values[name]} aria-label={label}
       onChange={e => p.tune?.({[name]: e.target.value})}/>}
     <b>{p.values[name]}</b>
   </label>
@@ -217,7 +218,7 @@ function Planes(p: Props) {
     </div>
     <label className="lc-inner">
       <b>{cursor}</b>
-      {p.tune && <input type="range" min={0} max={last} value={position}
+      {p.tune && <RangeInput min={0} max={last} value={position}
         aria-label="定位内层循环中的乘加" aria-valuetext={cursor}
         onChange={e => {p.pause(); setPosition(+e.target.value)}}/>}
     </label>

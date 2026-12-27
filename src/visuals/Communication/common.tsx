@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import type { VisualProps } from '../types'
 import type { CSSProperties } from 'react'
 
@@ -27,7 +28,7 @@ export function Dial({p, field, label, min, max, unit = ''}: {
   const value = p.values[field]
   return <label className="cmx-dial">
     <span>{label}</span>
-    {p.tune && <input type="range" min={min} max={max} value={value} aria-label={label}
+    {p.tune && <RangeInput min={min} max={max} value={value} aria-label={label}
       aria-valuetext={value+unit} onChange={e => p.tune?.({[field]: e.currentTarget.value})}/>}
     <b className="cmx-num">{value}{unit}</b>
   </label>

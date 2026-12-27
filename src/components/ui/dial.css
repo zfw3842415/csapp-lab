@@ -1,0 +1,19 @@
+@media(forced-colors:none){
+  input[type=range][data-dial]{
+    --dial-fill:var(--ev-ink,var(--ix3-ink,var(--f10-blue,var(--sio-blue,var(--blue)))));
+    --dial-rest:color-mix(in srgb,var(--quiet) 27%,var(--scene));
+    --dial-rail:linear-gradient(90deg,var(--dial-fill) var(--dial-point),var(--dial-rest) var(--dial-point));
+    appearance:none;background:transparent;touch-action:pan-y;outline-offset:2px;
+    min-height:30px;padding:0;border:0;cursor:ew-resize
+  }
+  .syx-size input[data-dial]{--dial-fill:var(--green)}
+  input[data-dial]::-webkit-slider-runnable-track{height:4px;border-radius:6px;background:var(--dial-rail)}
+  input[data-dial]::-moz-range-track{height:4px;border-radius:6px;background:var(--dial-rail)}
+  input[data-dial]::-webkit-slider-thumb{appearance:none;margin-top:-6.5px;width:17px;height:17px;border-radius:50%;border:1px solid #15284125;background:#fff;box-shadow:0 1px 2px #132b5026,0 2px 6px #15386826;transition:scale .18s cubic-bezier(.3,.7,.3,1)}
+  input[data-dial]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;border:1px solid #15284125;background:#fff;box-shadow:0 1px 2px #132b5026,0 2px 6px #15386826;transition:scale .18s cubic-bezier(.3,.7,.3,1)}
+  input[data-dial]:is(:active,:focus-visible)::-webkit-slider-thumb{scale:1.18}
+  input[data-dial]:is(:active,:focus-visible)::-moz-range-thumb{scale:1.18}
+  input[data-dial]:disabled{opacity:.7;cursor:default}
+  :root.reduce input[data-dial]::-webkit-slider-thumb{transition:none}
+  :root.reduce input[data-dial]::-moz-range-thumb{transition:none}
+}

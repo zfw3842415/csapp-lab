@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useState} from 'react'
 import {motion} from 'motion/react'
 import {ScanSearch} from 'lucide-react'
@@ -44,7 +45,7 @@ export function Heap(p:Plate) {
   return <div className="syx-heap">
     <div className="syx-line syx-request">
       <label className="syx-size"><span>申请 C</span>
-        {p.tune && <input type="range" min="1" max="72" value={request}
+        {p.tune && <RangeInput min="1" max="72" value={request}
           aria-label="C 的有效载荷，单位字节" aria-valuetext={request+' 字节'}
           onChange={e=>p.tune?.({size:e.currentTarget.value})}/>}
         <b className="syx-mono">{request} B</b>

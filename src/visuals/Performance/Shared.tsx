@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import type {ReactNode} from 'react'
 import type {VisualProps} from '../types'
 
@@ -31,7 +32,7 @@ export function Slider({p,label,name,min,max,unit}:{
 }) {
   return <label className="pm-slider">
     <span>{label}</span>
-    {p.tune && <input type="range" aria-label={label} min={min} max={max} value={p.values[name]}
+    {p.tune && <RangeInput aria-label={label} min={min} max={max} value={p.values[name]}
       onChange={e=>p.tune?.({[name]:e.currentTarget.value})}/>}
     <b>{p.values[name]}{unit}</b>
   </label>

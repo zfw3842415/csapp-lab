@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {MotionConfig, motion} from 'motion/react'
 import {useRef,useState,type CSSProperties,type PointerEvent} from 'react'
 import {range} from '../lab/model'
@@ -17,7 +18,7 @@ function Adjust({p,name,label,min,max,value,onValue}:{
 }) {
   const v=value??Number(p.values[name])
   return <label className="o5-adjust">{label}
-    {p.tune&&<input type="range" aria-label={label} value={v} min={min} max={max}
+    {p.tune&&<RangeInput aria-label={label} value={v} min={min} max={max}
       onChange={e=>onValue?onValue(+e.target.value):p.tune?.({[name]:e.target.value})}/>}
     <b>{v}</b>
   </label>

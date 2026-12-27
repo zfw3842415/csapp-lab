@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useState,type CSSProperties,type KeyboardEvent} from 'react'
 import type {VisualProps} from './types'
 import './ArrayGrid.css'
@@ -188,7 +189,7 @@ function Boundary(p:Props) {
     </div>
     <label className="agx-range" data-pan="">
       计划追加
-      <input type="range" min={1} max={16} value={count} disabled={!p.tune} aria-label="追加的单字节字符数"
+      <RangeInput min={1} max={16} value={count} disabled={!p.tune} aria-label="追加的单字节字符数"
         onPointerDown={p.pause} onChange={e=>{
           setProbe(null)
           p.tune?.({count:e.currentTarget.value})

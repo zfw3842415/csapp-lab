@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, MotionConfig } from 'motion/react'
 import { ArrowRight, Check, ChevronDown, CornerDownRight, Minus, Plus, X } from 'lucide-react'
@@ -55,7 +56,7 @@ function ExceptionPath(p:Props) {
   return <div style={tint(ended?'red':kernel?'orange':'blue')}>
     <div className="ev-bar">
       <label>偏移 <b>+{p.values.offset} B</b>
-        {p.tune && <input type="range" min={0} max={255} value={p.values.offset}
+        {p.tune && <RangeInput min={0} max={255} value={p.values.offset}
           aria-label="相对 0x4000 的字节偏移" onChange={e=>p.tune!({offset:e.target.value})}/>}
       </label>
       <span>{p.values.mode} · {d.bytes} 字节</span>

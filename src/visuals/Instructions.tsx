@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { VisualProps } from './types'
 import './Instructions.css'
@@ -26,7 +27,7 @@ function Slide({p,name,label,min,max,children}:{
   const v=p.values[name]
   return <div className="ix3-slide">
     <label>{label}<b>{v}</b>
-      {p.tune && <input type="range" min={min} max={max} value={v} aria-label={label}
+      {p.tune && <RangeInput min={min} max={max} value={v} aria-label={label}
         onChange={e=>p.tune?.({[name]:e.target.value})}/>}
     </label>{children}
   </div>

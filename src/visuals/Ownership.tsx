@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useId,useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {motion,MotionConfig} from 'motion/react'
 import {LockKeyhole,LockKeyholeOpen,Terminal} from 'lucide-react'
@@ -10,7 +11,7 @@ const blue='var(--blue)', mint='var(--green)', purple='var(--purple)', wire='var
 function Dial({p,label,name,min,max,unit=''}:{p:Panel;label:string;name:string;min:number;max:number;unit?:string}){
   const value=p.values[name]
   return <label className="ow-dial">{label}
-    {p.tune && <input type="range" min={min} max={max} value={value} aria-label={label}
+    {p.tune && <RangeInput min={min} max={max} value={value} aria-label={label}
       aria-valuetext={value+unit} onChange={e=>p.tune?.({[name]:e.currentTarget.value})}/>}
     <b>{value}{unit}</b>
   </label>

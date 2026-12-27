@@ -1,3 +1,4 @@
+import {RangeInput} from '@/components/ui/dial'
 import {useId, type CSSProperties, type PointerEvent} from 'react'
 import {MotionConfig, motion} from 'motion/react'
 import type {VisualProps as Props} from './types'
@@ -14,7 +15,7 @@ const pct=(n:number)=>100*n+'%'
 function Dial({p,name,label,min=0,max}:{p:Props;name:string;label:string;min?:number;max:number}){
   return <label className="pg9-dial">
     <span>{label}</span>
-    {p.tune&&<input type="range" min={min} max={max} value={p.values[name]} aria-label={label}
+    {p.tune&&<RangeInput min={min} max={max} value={p.values[name]} aria-label={label}
       onChange={e=>p.tune?.({[name]:e.currentTarget.value})}/>}
     <b>{p.values[name]}</b>
   </label>
