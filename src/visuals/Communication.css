@@ -1,0 +1,88 @@
+.cmx-lab {
+  container: cmx / inline-size;
+  width: min(100%, 780px);
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  --cmx-sky: #065dbd;
+  --cmx-jade: #00705d;
+  --cmx-amber: #955000;
+  --cmx-rose: #bb2b43;
+  --cmx-violet: #6841b6;
+  --cmx-slate: #4c5b71;
+  --cmx-ink: var(--cmx-sky);
+  --cmx-frame: #8a9eb8;
+  --cmx-alum: #f5f8fc;
+  --cmx-metal: #c7d3e2;
+  --cmx-paper: #fff;
+  --cmx-shadow: 0 1px 2px #1a416716, 0 6px 13px -7px #16385c24;
+  --cmx-ease: cubic-bezier(.24,.75,.22,1);
+}
+.dark .cmx-lab {
+  --cmx-sky: #87bcff;
+  --cmx-jade: #62e2c4;
+  --cmx-amber: #ffca82;
+  --cmx-rose: #ff9cae;
+  --cmx-violet: #cfadff;
+  --cmx-slate: #bbc8db;
+  --cmx-frame: #7e94b2;
+  --cmx-alum: #495c79;
+  --cmx-metal: #26374e;
+  --cmx-paper: #1a263a;
+  --cmx-shadow: 0 3px 8px #04091633;
+}
+.cmx-lab > div {
+  font-size: clamp(.8125rem, 2cqw, .9375rem);
+}
+.cmx-lab b, .cmx-lab strong { font-weight: 650 }
+.cmx-num { font-family: var(--mono); font-variant-ligatures: none; white-space: nowrap }
+.cmx-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--cmx-slate);
+}
+.cmx-between b,.cmx-between strong { color: var(--ink) }
+.cmx-options,.cmx-dial {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cmx-slate);
+}
+.cmx-dial { gap: 12px; width: 100%; min-height: 33px }
+.cmx-dial input {
+  flex: 1;
+  min-width: 40px;
+  width: 100%;
+  height: 32px;
+  cursor: ew-resize;
+  accent-color: var(--button);
+}
+.cmx-dial b { min-width: 2.3ch; color: var(--cmx-sky); text-align: right }
+.cmx-options button {
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--strong-line);
+  border-radius: 50%;
+  background: var(--cmx-paper);
+  font: 560 .92rem var(--mono);
+}
+.cmx-options button:hover,.cmx-options button[aria-pressed=true] {
+  border-color: var(--cmx-sky);
+  color: var(--cmx-sky);
+  background: color-mix(in srgb, var(--cmx-sky) 9%, var(--cmx-paper));
+}
+@container cmx (max-width: 320px) {
+  .cmx-between { gap: 4px 6px }
+  .cmx-options { gap: 4px }
+  .cmx-options button { width: 30px; height: 30px }
+}
+.cmx-lab[data-reduced=true] *,
+.cmx-lab[data-reduced=true] *::after,
+.cmx-lab[data-reduced=true] *::before { animation: none !important; transition: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .cmx-lab *, .cmx-lab *::after, .cmx-lab *::before { transition: none !important; animation: none !important }
+}

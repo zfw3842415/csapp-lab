@@ -1,0 +1,243 @@
+.bl-byte {
+  margin-inline: auto;
+  width: min(100%, 708px);
+  --sw: clamp(23px, 8.5cqw, 58px);
+  --stroke: clamp(26px, 6.2cqw, 43px);
+  --nickel: #e4eaf1;
+  --stop: #7c899a;
+  --bevel: #fff;
+  --lit: #076fe2;
+  --ring: #0b53b0;
+}
+.dark .bl-byte {
+  --nickel: #283242;
+  --stop: #93a5bf;
+  --bevel: #ffffff29;
+  --lit: #167eee;
+  --ring: #1357af;
+}
+.bl-byte-top, .bl-byte-top > div, .bl-byte-top button {
+  display: flex;
+  align-items: center;
+}
+.bl-byte-top {
+  justify-content: space-between;
+  color: var(--sub);
+  font-size: clamp(12px, 2.25cqw, 14px);
+  font-weight: 500;
+  padding-inline: clamp(1px, .9cqw, 9px);
+  margin-bottom: clamp(10px, 2.5cqw, 16px);
+  min-height: 28px;
+}
+.bl-byte-top > div {gap: .48em}
+.bl-byte-top > div:first-child svg {color: var(--blue)}
+.bl-byte-top button {
+  position: relative;
+  gap: .36em;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.bl-byte-top button:disabled {color: var(--quiet)}
+.bl-byte-top button:not(:disabled):hover {background: var(--bl-recess); color: var(--blue)}
+.bl-bank {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(7px, 3.5cqw, 30px)}
+.bl-switches {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))}
+.bits-lab .bl-rocker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: clamp(5px, 1.1cqw, 8px);
+  padding: 2px 0;
+  min-width: 0;
+  border-radius: calc(var(--sw) / 2.5);
+  background: transparent;
+  font: 540 clamp(11px, 2cqw, 14px)/1.3 var(--bl-mono);
+  touch-action: none;
+  color: var(--sub);
+}
+.bl-rocker .bl-place {color: var(--quiet); font-size: .94em; transition: color .2s}
+.bl-rocker:focus-visible .bl-place, .bl-rocker:not(:disabled):hover .bl-place {color: var(--blue)}
+.bl-rocker .bl-track {
+  display: block;
+  position: relative;
+  width: var(--sw);
+  height: calc(var(--sw) + var(--stroke));
+  border-radius: 99px;
+  background: var(--nickel);
+  box-shadow:
+    inset 0 1.5px 3.5px #10274429,
+    inset 0 0 0 1px #33496714,
+    0 1.3px 0 var(--bevel);
+  transition: background-color .27s, box-shadow .25s;
+}
+.bl-rocker .bl-track::before, .bl-rocker .bl-track::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.bl-rocker .bl-track::before {
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #ffffff0d, transparent 40%, #1026570d);
+}
+.bl-rocker .bl-track::after {
+  top: calc(.5 * var(--stroke));
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(6px, 1.35cqw, 11px);
+  height: 2.5px;
+  background-color: color-mix(in srgb, var(--stop) 60%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 #ffffff35;
+  transition: top .34s var(--bl-spring), background-color .22s;
+}
+.bl-rocker[aria-checked=true] .bl-track {
+  background-color: var(--lit);
+  box-shadow:
+    inset 0 2px 3.5px #04358780,
+    inset 0 0 0 1px var(--ring),
+    0 1.3px 0 var(--bevel);
+}
+.bl-rocker[aria-checked=true] .bl-track::after {top: calc(100% - .5 * var(--stroke)); background-color: #ffffffba}
+.bl-cap {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 1;
+  inset: 4px 4px auto;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  color: #5c6979;
+  background: linear-gradient(#fff, #f4f7fb);
+  box-shadow: 0 1px 1.5px #0d22492e, 0 3px 6px #172c501f, inset 0 -1px 1.5px #51638314, inset 0 0 0 1px #ffffffab;
+  font: 620 clamp(15px, 3.6cqw, 25px)/1 var(--bl-mono);
+  transform: translateY(var(--stroke));
+  transition: transform .34s var(--bl-spring), color .17s, box-shadow .2s;
+}
+.bl-rocker[aria-checked=true] .bl-cap {
+  transform: translateY(0);
+  color: #0063d4;
+  box-shadow: 0 2px 3px #033e8b63, 0 6px 11px #06388035, inset 0 0 0 1px #fff, inset 0 -2px 2px #589de425;
+}
+.bl-rocker:not(:disabled):hover .bl-cap {box-shadow: 0 1px 2px #0d22494d, 0 3px 8px #16284640, inset 0 0 0 1px #fff}
+.bl-rocker:active .bl-cap {scale: .95}
+.bl-rocker .bl-weight {transition: color .19s, transform .32s var(--bl-spring); position: relative; isolation: isolate}
+.bl-rocker .bl-weight::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px -5px;
+  background: var(--blue-pale);
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.bl-rocker[aria-checked=true] .bl-weight {color: var(--blue); font-weight: 680}
+.bl-byte[data-step="2"] .bl-rocker[aria-checked=true] .bl-weight {transform: scale(1.22)}
+.bl-byte[data-step="2"] .bl-rocker[aria-checked=true] .bl-weight::before {opacity: 1}
+.bl-brace {
+  display: block;
+  height: 9px;
+  border: 1.4px solid var(--bl-border);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  margin: 5px 8% 7px;
+  transition: border-color .3s;
+}
+.bl-byte[data-step="1"] .bl-brace {border-color: var(--blue); animation: bl-group .47s var(--bl-spring)}
+@keyframes bl-group {
+  from {opacity: .2; transform: scaleX(.68) translateY(-5px)}
+  to {opacity: 1; transform: scaleX(1) translateY(0)}
+}
+.bl-nibble-note {
+  height: clamp(22px, 4.4cqw, 29px);
+  font: 500 clamp(12px, 2.25cqw, 15px)/1.3 var(--bl-mono);
+  color: var(--sub);
+}
+.bl-nibble-note > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .5em;
+  animation: bl-in .35s var(--bl-spring);
+}
+.bl-nibble-note b {color: var(--body); font-weight: 620}
+.bl-byte[data-step="0"] .bl-nibble-note b {animation: bl-in .3s var(--bl-spring)}
+.bl-byte[data-step="1"] .bl-nibble-note b, .bl-byte[data-step="3"] .bl-nibble-note b {font-size: 1.3em; color: var(--blue)}
+.bl-byte[data-step="2"] .bl-nibble-note b {color: var(--blue)}
+.bl-views {
+  --gutter: 5px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: clamp(13px, 3cqw, 20px);
+  padding: var(--gutter);
+  background-color: var(--bl-recess);
+  box-shadow: inset 0 .5px 1.5px #09295b14;
+  margin-top: clamp(13px, 2.6cqw, 20px);
+}
+.bl-views::before {
+  content: '';
+  position: absolute;
+  inset: var(--gutter) auto var(--gutter) var(--gutter);
+  width: calc((100% - 2 * var(--gutter)) / 4);
+  transform: translateX(calc(var(--bl-selected) * 100%));
+  background: var(--paper);
+  border-radius: clamp(10px, 2.45cqw, 16px);
+  box-shadow: 0 1px 4px #0e23431c, 0 2px 6px #0e234309;
+  z-index: -1;
+  transition: transform .42s cubic-bezier(.22, .93, .25, 1);
+}
+.bits-lab .bl-views button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .85em;
+  padding-block: 13px;
+  position: relative;
+  color: var(--sub);
+  font-size: clamp(12px, 2.1cqw, 14px);
+  border-radius: clamp(10px, 2.45cqw, 16px);
+  font-weight: 520;
+  min-width: 0;
+}
+.bits-lab .bl-views strong {
+  display: flex;
+  align-items: center;
+  height: clamp(23px, 4cqw, 32px);
+  font: 630 clamp(17px, 3.2cqw, 23px)/1 var(--bl-mono);
+  color: var(--ink);
+  letter-spacing: -.03em;
+  animation: bl-in .32s var(--bl-spring);
+}
+.bits-lab .bl-views .bl-long strong {font-size: clamp(12px, 2.35cqw, 16px)}
+.bl-byte[data-step="3"] .bl-views button[aria-pressed=true] strong {animation: bl-read .45s var(--bl-spring)}
+@keyframes bl-read {
+  from {transform: translateY(-5px) scale(.89); opacity: .38}
+  to {transform: translateY(0) scale(1); opacity: 1}
+}
+.bits-lab .bl-views button[aria-pressed=true], .bits-lab .bl-views button[aria-pressed=true] strong,
+.bits-lab .bl-views button:not(:disabled):hover {color: var(--blue)}
+@container bl (max-width: 615px) {
+  .bits-lab .bl-views button {flex-direction: column; gap: 5px; padding-block: 7px}
+  .bl-byte {--sw: clamp(23px, 9.45cqw, 49px)}
+}
+@container bl (max-width: 415px) {
+  .bl-rocker .bl-cap {inset: 3px 3px auto; font-size: clamp(13px, 4.8cqw, 19px)}
+  .bl-byte-top {padding: 0}
+  .bl-byte-top > div {gap: 4px}
+  .bl-byte-top button {padding: 7px 5px}
+  .bl-byte[data-step="2"] .bl-nibble-note {letter-spacing: -.07em; font-size: clamp(10px, 3.6cqw, 13px)}
+  .bl-views {--gutter: 3px}
+  .bits-lab .bl-views strong {font-size: clamp(14px, 5.4cqw, 18px)}
+  .bits-lab .bl-views .bl-long strong {font-size: clamp(11px, 3.7cqw, 15px)}
+  .bl-byte[data-step="2"] .bl-rocker[aria-checked=true] .bl-weight {transform: scale(1.05)}
+  .bl-rocker .bl-weight::before {inset: -1px -2px}
+  .bl-bank {gap: 1.8cqw}
+}
+@container bl (max-width: 285px) {
+  .bl-byte-top button svg {display: none}
+  .bl-byte-top > div:first-child svg {display: none}
+  .bits-lab .bl-views button {font-size: 11px}
+  .bits-lab .bl-rocker {font-size: 10px}
+}

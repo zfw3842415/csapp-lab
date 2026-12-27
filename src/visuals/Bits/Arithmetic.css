@@ -1,0 +1,224 @@
+.bl-gates {
+  --bit: clamp(33px, 7.6cqw, 46px);
+  --gate: clamp(51px, 13cqw, 81px);
+  margin: auto;
+  width: min(100%, 715px);
+}
+.bl-gates-grid {
+  display: grid;
+  grid-template-columns: clamp(34px, 8cqw, 62px) repeat(8, minmax(0, 1fr));
+  margin: 13px auto 18px;
+}
+.bl-gates-labels, .bl-gates-bit {
+  display: grid;
+  grid-template-rows: 27px calc(var(--bit) + 10px) var(--bit) var(--gate) var(--bit);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+}
+.bl-gates-labels {color: var(--sub); font-size: clamp(11px, 2.4cqw, 14px)}
+.bl-gates-labels b {font-weight: 590}
+.bl-gates-labels b:first-of-type {color: var(--blue); padding-bottom: 10px}
+.bl-gates-labels b:nth-of-type(2) {color: var(--orange)}
+.bl-gates-labels b:last-child {color: var(--green)}
+.bl-gates-labels span:nth-of-type(2) {font: 590 18px var(--bl-mono)}
+.bl-gates-bit {
+  isolation: isolate;
+  font: 520 clamp(11px, 2cqw, 13px) var(--bl-mono);
+  color: var(--quiet);
+}
+.bl-gates-bit > span {margin-left: 10%}
+.bl-gates-bit::before {
+  content: '';
+  position: absolute;
+  top: calc(27px + var(--bit) / 2);
+  left: 7%;
+  bottom: calc(var(--gate) + var(--bit));
+  border-left: 1.6px solid;
+  border-top: 1.6px solid;
+  border-top-left-radius: 4px;
+  width: 32%;
+  color: var(--edge);
+  z-index: -1;
+  transition: color .24s;
+}
+.bl-gates-bit[data-signal="1"]::before {color: var(--blue)}
+.bl-gates-bit::after {
+  content: '';
+  z-index: -2;
+  position: absolute;
+  inset: -2px 0 -5px;
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+  opacity: 0;
+  transition: opacity .33s;
+}
+.bl-gates-bit:nth-child(even)::after {border-radius: 10px 0 0 10px}
+.bl-gates-bit:nth-child(odd)::after {border-radius: 0 10px 10px 0}
+.bl-gates-bit[data-hot=true]::after {opacity: 1}
+.bl-gates-bit[data-hot=true] > span {color: var(--green)}
+.bits-lab .bl-gates-bit .bl-digit, .bl-gates-bit .bl-out {
+  margin-left: 18%;
+  width: 74%;
+  height: var(--bit);
+}
+.bits-lab .bl-gates-bit .bl-digit:first-of-type {align-self: start}
+.bits-lab .bl-gates-bit .bl-digit::after {content: ''; position: absolute; inset: -3px}
+.bits-lab .bl-gate-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--edge);
+  border-radius: 8px;
+}
+.bl-gate {display: block; height: 100%; width: 100%; overflow: visible}
+.bl-gate path {vector-effect: non-scaling-stroke; stroke-width: 1.6}
+.bl-gate-body {fill: var(--bl-well); transition: fill .23s}
+.bl-gates-bit[data-seen=true] .bl-gate-trigger {color: var(--green)}
+.bl-gates-bit[data-hot=true] .bl-gate-body {fill: color-mix(in srgb, var(--green) 18%, var(--paper))}
+.bl-gates-bit[data-hot=true] .bl-gate {animation: bl-in .34s var(--bl-spring)}
+.bits-lab .bl-gate-trigger:not(:disabled):hover {color: var(--blue)}
+.bl-out {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--bl-border);
+  border-radius: clamp(5px, 1.6cqw, 11px);
+  font: 600 clamp(16px, 3.4cqw, 22px) var(--bl-mono);
+}
+.bl-out:not([data-bit])::after {content: '·'; color: var(--quiet)}
+.bl-out[data-bit] {border-style: solid; background: var(--bl-well); color: var(--sub)}
+.bl-out[data-bit="1"] {
+  border-color: color-mix(in srgb, var(--green) 46%, var(--paper));
+  background: color-mix(in srgb, var(--green) 12%, var(--paper));
+  color: var(--green);
+}
+.bl-out > span, .bl-carry > span {animation: bl-in .34s var(--bl-spring)}
+.bl-gates > .bl-detail {animation: bl-in .35s var(--bl-spring); min-height: 23px}
+.bl-gates-pair {color: var(--green); font: 580 1.1em var(--bl-mono); margin-left: 1em}
+.bl-adder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 820px);
+  margin-inline: auto;
+  gap: clamp(12px, 3cqw, 30px);
+}
+.bl-sum {--slot: clamp(35px, 6.6cqw, 45px); --carry: clamp(17px, 3.2cqw, 24px)}
+.bl-add-grid {
+  display: grid;
+  grid-template-columns: 16% repeat(4, minmax(0, 1fr));
+  padding-right: 6%;
+  margin: 13px 0 17px;
+}
+.bl-add-key, .bl-add-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--slot) var(--slot) calc(var(--slot) + 6px) var(--slot);
+  align-items: center;
+  justify-items: center;
+  row-gap: 8px;
+}
+.bl-add-key {
+  font: 570 clamp(11px, 2.1cqw, 14px)/1.35 var(--ui);
+  color: var(--sub);
+  padding-right: 22%;
+}
+.bl-add-key span:nth-child(1) {color: var(--blue)}
+.bl-add-key span:nth-child(2) {color: var(--orange)}
+.bl-add-key span:nth-child(3) {color: var(--purple)}
+.bl-add-key span:nth-child(4) {color: var(--green)}
+.bl-add-cell {position: relative; isolation: isolate}
+.bl-add-cell::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--purple) 9%, transparent);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.bl-add-cell[data-hot=true]::before {opacity: 1}
+.bits-lab .bl-add-cell .bl-digit, .bl-add-cell .bl-out {width: 75%; height: var(--slot)}
+.bl-add-unit {width: 100%; position: relative; color: var(--edge)}
+.bl-add-unit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+.bl-add-unit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--carry) / 2 + 2px);
+  width: clamp(5px, 1cqw, 7px);
+  aspect-ratio: 1;
+  border-top: 1.6px solid currentColor;
+  border-left: 1.6px solid currentColor;
+  transform: translateY(-40%) rotate(-45deg);
+}
+.bl-add-cell[data-done=true] .bl-add-unit {color: var(--purple)}
+.bits-lab .bl-add-unit button {
+  width: min(44%, 37px);
+  aspect-ratio: 1;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  background: var(--paper);
+  border-radius: 100%;
+  font: 520 clamp(15px, 3.6cqw, 22px)/1 var(--bl-mono);
+}
+.bits-lab .bl-add-unit button::after {content: ''; position: absolute; inset: -4px}
+.bl-add-unit button:not(:disabled):hover {scale: 1.1; color: var(--purple)}
+.bits-lab .bl-add-cell[data-hot=true] .bl-add-unit button {background: color-mix(in srgb, var(--purple) 12%, var(--paper)); scale: 1.1}
+.bl-carry {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--carry);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  font: 590 clamp(12px, 2.3cqw, 16px)/1 var(--bl-mono);
+  z-index: 1;
+}
+.bl-add-cell[data-done=true] .bl-carry, .bl-carry-in {color: var(--bl-tone); background: color-mix(in srgb, var(--bl-tone) 13%, var(--paper))}
+.bl-carry-in {left: 100%; --bl-tone: var(--purple)}
+.bl-dial-wrap {margin: auto; width: min(100%, 270px)}
+.bl-dial {width: 100%; overflow: visible; margin-bottom: 12px}
+.bl-dial text {font-weight: 590; font-family: var(--bl-mono); text-anchor: middle; dominant-baseline: central}
+.bl-dial-wrap i {
+  display: inline-block;
+  height: 1em;
+  width: 2px;
+  border-radius: 2px;
+  vertical-align: -.15em;
+  background-color: var(--red);
+  transform: rotate(11deg);
+  margin-right: .7em;
+}
+.bl-wrap-arc {stroke-dasharray: 1; animation: bl-wrap calc(.74s * var(--bl-time)) ease-out both}
+.bl-wrap-end {animation: bl-dot calc(.18s * var(--bl-time)) ease-out calc(.64s * var(--bl-time)) both}
+@keyframes bl-wrap {from {stroke-dashoffset: 1} to {stroke-dashoffset: 0}}
+@keyframes bl-dot {from {opacity: 0} to {opacity: 1}}
+@container bl (max-width: 509px) {
+  .bl-adder {grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 370px}
+  .bl-dial-wrap {width: 195px}
+  .bl-dial {margin-bottom: 5px}
+  .bl-sum {--slot: 32px}
+  .bl-add-grid {margin-block: 10px}
+  .bl-add-key, .bl-add-cell {row-gap: 6px}
+  .bl-gates-labels {font-size: 11px}
+  .bl-gate path {stroke-width: 1.25}
+}
+@container bl (max-width: 330px) {
+  .bl-gates-grid {grid-template-columns: 25px repeat(8, minmax(0, 1fr))}
+  .bl-add-key {justify-items: start}
+}

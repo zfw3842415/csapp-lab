@@ -1,0 +1,427 @@
+.sio {
+  container: sio / inline-size;
+  width:min(100%,668px);
+  min-width:0;
+  color:var(--ink);
+  --sio-label:#4d5b70;
+  --sio-dim:#667489;
+  --sio-line:#c2cedc;
+  --sio-base:#fff;
+  --sio-bed:#e3e9f1;
+  --sio-well:#eef2f7;
+  --sio-blue:#095abb;
+  --sio-amber:#975109;
+  --sio-green:#006e59;
+  --sio-mark:#be3c27;
+  --sio-tint:var(--sio-blue);
+  --sio-cast:#2e52751c;
+  --sio-edge:#ffffffde;
+  --sio-ease:cubic-bezier(.25,.72,.23,1);
+  --sio-move:var(--sio-time) var(--sio-ease);
+}
+.dark .sio {
+  --sio-label:#b1c1d5;
+  --sio-dim:#9bacc2;
+  --sio-line:#465972;
+  --sio-base:#24354a;
+  --sio-bed:#0e1826;
+  --sio-well:#172435;
+  --sio-blue:#86c0ff;
+  --sio-amber:#ffca79;
+  --sio-green:#65e1ba;
+  --sio-mark:#ff9980;
+  --sio-cast:#03071460;
+  --sio-edge:#ffffff1a;
+}
+.sio-layout {
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(11px,2.5cqw,17px);
+  font-size:clamp(.78rem,2.4cqw,.92rem);
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+}
+.sio b, .sio i { font:600 1em var(--mono) }
+.sio button:not(:disabled),.sio select { cursor:pointer }
+.sio button:focus-visible,.sio input:focus-visible,.sio select:focus-visible {
+  outline:2px solid var(--sio-blue);
+  outline-offset:2px;
+}
+.sio-line,.sio-tools,.sio-axis,.sio-line > span,.sio-line > button {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.sio-line,.sio-tools {
+  justify-content:space-between;
+  flex-wrap:wrap;
+  min-width:0;
+  color:var(--sio-label);
+  row-gap:4px;
+}
+.sio-line b,.sio-axis b { color:var(--sio-blue) }
+.sio-tools {
+  border-top:1px solid var(--sio-line);
+  padding-top:9px;
+  font-size:.92em;
+  min-height:36px;
+  column-gap:clamp(8px,4cqw,32px);
+}
+.sio-axis {
+  flex:1 1 0;
+  min-width:0;
+  max-width:360px;
+  white-space:nowrap;
+}
+.sio-axis input {
+  flex:1;
+  min-width:0;
+  width:100%;
+  height:32px;
+  margin:0;
+  accent-color:var(--sio-blue);
+  cursor:ew-resize;
+  touch-action:pan-y;
+}
+.sio-axis b { min-width:3.4ch }
+.sio-axis:not(:has(input)) { flex:0 1 auto }
+.sio-key {
+  --sio-brim:color-mix(in srgb,var(--sio-tint) 43%,var(--sio-line));
+  display:grid;
+  place-items:center;
+  font:600 clamp(1rem,4.1cqw,1.5rem) var(--mono);
+  color:var(--sio-tint);
+  border-radius:clamp(6px,1.7cqw,11px);
+  border:1px solid var(--sio-brim);
+  background:linear-gradient(175deg,
+    color-mix(in srgb,var(--sio-tint) 4%,var(--sio-base)),
+    color-mix(in srgb,var(--sio-tint) 15%,var(--sio-base)));
+  box-shadow:inset 0 1px 0 var(--sio-edge),0 2px 0 var(--sio-brim),0 5px 9px -3px var(--sio-cast);
+}
+.sio [data-level="1"] { --sio-tint:var(--sio-amber) }
+.sio [data-level="end"] { --sio-tint:var(--sio-green) }
+.sio-bed {
+  --pitch:clamp(65px,13cqw,76px);
+  --row:clamp(42px,10cqw,52px);
+  --label:clamp(55px,14cqw,98px);
+  --pad:clamp(2px,.84cqw,5px);
+  position:relative;
+  height:calc(var(--pitch) * var(--last) + var(--row));
+  margin-block:5px;
+}
+.sio-bed[data-buffered=false] { --pitch:clamp(98px,20cqw,116px) }
+.sio-lane {
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(var(--pitch) * var(--level));
+  height:var(--row);
+  display:grid;
+  grid-template-columns:var(--label) minmax(0,1fr);
+  z-index:1;
+}
+.sio-label {
+  display:grid;
+  align-content:center;
+  gap:2px;
+  font-weight:550;
+  color:var(--sio-label);
+}
+.sio-label b { color:var(--sio-tint) }
+.sio-wells,.sio-rails {
+  display:grid;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+}
+.sio-wells {
+  border-radius:clamp(8px,2cqw,14px);
+  background:linear-gradient(var(--sio-bed),var(--sio-well));
+  box-shadow:inset 0 1px 3px var(--sio-cast),inset 0 0 0 1px var(--sio-line),0 1px 0 var(--sio-edge);
+}
+.sio-wells i {
+  display:grid;
+  place-items:center;
+  margin:var(--pad);
+  border-radius:clamp(6px,1.7cqw,11px);
+  border:1px dashed var(--sio-line);
+  color:var(--sio-dim);
+}
+.sio-wells i[data-spare=true] {
+  border:0;
+  background:repeating-linear-gradient(125deg,transparent 0 5px,var(--sio-line) 5px 6px);
+  opacity:.58;
+}
+.sio-track,.sio-rails {
+  position:absolute;
+  left:var(--label);
+  right:0;
+  inset-block:0;
+}
+.sio-rails { margin-block:calc(var(--row) / 2); z-index:0 }
+.sio-rails i {
+  justify-self:center;
+  border-left:1px dashed var(--sio-line);
+  transition:border-color var(--sio-move);
+}
+.sio-rails i[data-active=true] { border-color:var(--sio-green) }
+.sio-rails > span {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--sio-label);
+  border:1px solid var(--sio-line);
+  border-radius:20px;
+  padding:4px 12px;
+  background:var(--sio-base);
+  font-size:.93em;
+  white-space:nowrap;
+}
+.sio-track { z-index:2; pointer-events:none }
+.sio-byte {
+  position:absolute;
+  pointer-events:auto;
+  width:calc(100% / var(--cols) - 2 * var(--pad));
+  height:calc(var(--row) - 2 * var(--pad) - 2px);
+  top:calc(var(--pitch) * var(--level) + var(--pad));
+  left:calc(var(--x) * 100% / var(--cols) + var(--pad));
+  padding:0;
+  transition:top var(--sio-move),left var(--sio-move),color var(--sio-move),border-color var(--sio-move),box-shadow var(--sio-move),transform .18s;
+}
+.sio-byte[data-nul=true] { font-size:.94em; border-style:dashed; animation:sio-pop var(--sio-move) }
+.sio-byte[aria-pressed=true] {
+  z-index:2;
+  outline:2px solid var(--sio-tint);
+  outline-offset:1px;
+  transform:translateY(-2px);
+}
+.sio-byte:active { transform:translateY(1px) }
+.sio-readout { font-size:.91em; min-height:27px }
+.sio-readout > :first-child {
+  color:var(--sio-green);
+  font-weight:600;
+  animation:sio-pop var(--sio-move);
+}
+.sio-readout > button { min-height:28px }
+.sio-readout [data-alert=true]:first-child { color:var(--sio-mark) }
+@keyframes sio-pop { from {opacity:.4; transform:translateY(-5px)} }
+
+/* Opening a file and moving the byte offset. */
+.sio-tape { margin:2px 16px 0 }
+.sio-offset,.sio-ends {
+  display:flex;
+  justify-content:space-between;
+  font:500 .94em var(--mono);
+  color:var(--sio-dim);
+}
+.sio-offset { margin-inline:-.5ch; padding-bottom:14px }
+.sio-offset span { width:1ch; text-align:center }
+.sio-ends { margin-inline:-1.4ch; padding-top:11px; font-size:.85em }
+.sio-offset [data-lit=true],.sio-ends [data-lit=true] { color:var(--sio-mark); font-weight:700 }
+.sio-drum {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  height:clamp(52px,11cqw,67px);
+  background:var(--sio-bed);
+  border-radius:13px;
+  box-shadow:inset 0 1px 3px var(--sio-cast),inset 0 0 0 1px var(--sio-line);
+}
+.sio-drum .sio-key {
+  --sio-tint:var(--sio-label);
+  margin:4px 4px 6px;
+  transition:color var(--sio-move),border-color var(--sio-move),box-shadow var(--sio-move);
+}
+.sio-drum .sio-key[data-next=true] { --sio-tint:var(--sio-blue) }
+.sio-drum .sio-key[data-read=true] { --sio-tint:var(--sio-green) }
+.sio-head {
+  position:absolute;
+  z-index:1;
+  inset-block:-8px -6px;
+  width:2px;
+  margin-left:-1px;
+  border-radius:1px;
+  background:var(--sio-mark);
+  transition:left var(--sio-move),opacity var(--sio-move);
+}
+.sio-head::before {
+  position:absolute;
+  content:"";
+  left:-5px;
+  top:-1px;
+  width:12px;
+  height:10px;
+  background:var(--sio-mark);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.sio-reads { display:grid; gap:3px }
+.sio-reads > button {
+  width:100%;
+  display:grid;
+  grid-template-columns:clamp(75px,19cqw,124px) 1fr auto;
+  align-items:center;
+  min-height:45px;
+  padding:4px clamp(5px,2cqw,14px);
+  border-radius:9px;
+  text-align:left;
+  color:var(--sio-label);
+  transition:background-color var(--sio-move);
+}
+.sio-reads > button:disabled { cursor:default; opacity:1 }
+.sio-reads > button[data-current=true] {
+  color:var(--sio-green);
+  background:color-mix(in srgb,var(--sio-green) 8%,transparent);
+}
+.sio-copies { display:flex; gap:4px }
+.sio-copies > span {
+  width:clamp(21px,7.6cqw,40px);
+  height:32px;
+  border-radius:6px;
+  background:var(--sio-well);
+  box-shadow:inset 0 0 0 1px var(--sio-line);
+}
+.sio-copies i {
+  display:grid;
+  height:100%;
+  place-items:center;
+  color:var(--sio-green);
+  background:color-mix(in srgb,var(--sio-green) 11%,var(--sio-base));
+  border:1px solid color-mix(in srgb,var(--sio-green) 50%,var(--sio-line));
+  border-radius:inherit;
+  font-size:1.12em;
+  pointer-events:none;
+}
+
+/* Descriptor sockets and the nine permission bits. */
+.sio-bank {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(3px,1.5cqw,11px);
+  padding:8px clamp(4px,1.6cqw,12px) 10px;
+  background:linear-gradient(var(--sio-well),var(--sio-bed));
+  border:1px solid var(--sio-line);
+  border-radius:16px;
+  box-shadow:inset 0 1px var(--sio-edge);
+}
+.sio-bank > * {
+  min-width:0;
+  display:grid;
+  align-content:start;
+  gap:6px;
+  text-align:center;
+  border-radius:8px;
+  color:var(--sio-label);
+}
+.sio-bank b { font-size:.93em }
+.sio-bank [aria-pressed=true] b {
+  color:var(--sio-blue);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.sio-bank [data-lit=true] b { color:var(--sio-green) }
+.sio-plug {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  height:clamp(39px,9cqw,49px);
+  color:var(--ink);
+  border:1px solid var(--sio-line);
+  border-radius:clamp(6px,1.5cqw,10px);
+  background:var(--sio-base);
+  box-shadow:0 2px var(--sio-line),0 4px 5px var(--sio-cast);
+  transition:background-color var(--sio-move),box-shadow var(--sio-move),color var(--sio-move),transform .15s;
+}
+.sio-plug i { font-size:.96em; font-family:inherit; font-weight:550; animation:sio-pop var(--sio-move) }
+.sio-plug[data-empty=true] {
+  background:var(--sio-bed);
+  color:var(--sio-dim);
+  border-style:dashed;
+  box-shadow:inset 0 2px 4px var(--sio-cast);
+}
+.sio-plug[data-new=true] {
+  color:var(--sio-green);
+  background:color-mix(in srgb,var(--sio-green) 13%,var(--sio-base));
+}
+.sio-bank [data-lit=true] .sio-plug {
+  border-color:var(--sio-green);
+  outline:1px solid var(--sio-green);
+}
+.sio-permissions { display:grid; gap:5px }
+.sio-bits {
+  display:grid;
+  grid-template-columns:clamp(98px,26cqw,152px) repeat(3,minmax(0,1fr));
+  align-items:center;
+  gap:clamp(4px,2cqw,14px);
+  color:var(--sio-label);
+}
+.sio-groups { text-align:center; font-size:.89em }
+.sio-groups span:first-child { text-align:left }
+.sio-bits[data-kind=mask] { --sio-tint:var(--sio-mark) }
+.sio-bits[data-kind=actual] { --sio-tint:var(--sio-green) }
+.sio-bit-label { display:flex; align-items:center; justify-content:space-between; gap:1px; min-height:33px }
+.sio-bit-label b { color:var(--sio-tint); padding-right:5px }
+.sio-select { position:relative }
+.sio-select select {
+  appearance:none;
+  width:calc(4ch + 25px);
+  height:33px;
+  padding:0 15px 0 6px;
+  background:var(--sio-base);
+  border-radius:7px;
+  color:var(--sio-tint);
+  border:1px solid var(--sio-line);
+  font:600 1em var(--mono);
+}
+.sio-select svg { position:absolute; right:3px; top:10px; pointer-events:none }
+.sio-triple {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-radius:6px;
+  background:var(--sio-well);
+  box-shadow:inset 0 0 0 1px var(--sio-line);
+}
+.sio-triple i {
+  display:grid;
+  place-items:center;
+  height:31px;
+  color:var(--sio-dim);
+  border-radius:6px;
+  transition:background-color var(--sio-move),color var(--sio-move);
+}
+.sio-triple i[data-on=true] {
+  color:var(--sio-tint);
+  background:color-mix(in srgb,var(--sio-tint) 14%,transparent);
+}
+@media (hover:hover) {
+  .sio-byte:hover,.sio-bank button:hover .sio-plug { transform:translateY(-3px) }
+  .sio-reads button:enabled:hover { background:color-mix(in srgb,var(--sio-blue) 7%,transparent) }
+}
+@container sio (max-width:390px) {
+  .sio-tools:has(input) { display:grid; grid-template-columns:1fr }
+  .sio-tools:has(input) > span { justify-self:center }
+  .sio-axis { max-width:none; display:grid; grid-template-columns:5.5em 1fr auto }
+  .sio-bits { grid-template-columns:95px repeat(3,minmax(0,1fr)); gap:4px }
+  .sio-bit-label { font-size:.94em }
+  .sio-plug i { font-size:.96em }
+  .sio-permissions { gap:4px }
+  .sio-tools { column-gap:6px }
+  .sio-readout { gap:5px }
+}
+@container sio (max-width:275px) {
+  .sio-bits { grid-template-columns:78px repeat(3,minmax(0,1fr)); gap:3px }
+  .sio-bit-label { flex-direction:column; align-items:flex-start; font-size:.94em }
+  .sio-bank { padding-inline:3px; border-radius:10px }
+  .sio-reads > button { grid-template-columns:65px 1fr auto; padding-inline:2px }
+  .sio-copies { gap:2px }
+  .sio-line,.sio-tools { font-size:.92em }
+  .sio-bed { --label:55px }
+  .sio-readout { min-height:37px }
+  .sio-readout > span { gap:2px }
+}
+.sio[data-reduced=true] *, .sio[data-reduced=true] *::before {
+  animation:none !important;
+  transition:none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sio *, .sio *::before { animation:none !important; transition:none !important }
+}

@@ -1,0 +1,230 @@
+/* Hosts and routers are positioned at equal distances along a single cable. */
+.cmx-net, .cmx-sockets { margin-inline: auto; max-width: 710px }
+.cmx-address { color: var(--cmx-slate) }
+.cmx-address > span { display: inline-flex; align-items: center; gap: clamp(4px,1.8cqw,12px) }
+.cmx-address > span:last-child { color: var(--cmx-jade); font-weight: 640 }
+.cmx-route {
+  --host: clamp(41px, 12cqw, 76px);
+  padding: 11px clamp(25px,9cqw,62px) 35px;
+}
+.cmx-track { position: relative; height: calc(var(--host) * .825) }
+.cmx-link, .cmx-router, .cmx-envelope { position: absolute; top: 50% }
+.cmx-link { transform: translateY(-50%); height: 42px; border-radius: 16px }
+.cmx-link::before, .cmx-link::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--cmx-metal);
+}
+.cmx-link::after {
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--cmx-sky);
+  transition: transform var(--cmx-time) var(--cmx-ease);
+}
+.cmx-link[data-past=true]::after, .cmx-link[aria-current=step]::after { transform: scaleX(1) }
+.cmx-link:hover::before { background: var(--cmx-frame) }
+.cmx-router {
+  transform: translate(-50%,-50%);
+  width: var(--host);
+  border-radius: 12px;
+  color: var(--cmx-slate);
+}
+.cmx-router > span {
+  position: absolute;
+  display: block;
+  width: 140%;
+  left: -20%;
+  top: 100%;
+  font-weight: 570;
+  white-space: nowrap;
+}
+.cmx-device {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 3px 3px #0b244811);
+  transition: transform .22s var(--cmx-ease), color .22s;
+}
+.cmx-router:hover, .cmx-router[aria-current=step] { color: var(--cmx-sky) }
+.cmx-router:hover .cmx-device, .cmx-clients button:hover .cmx-device { transform: translateY(-3px) }
+.cmx-envelope {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  width: clamp(20px,5cqw,32px);
+  height: clamp(18px,4cqw,23px);
+  color: var(--cmx-paper);
+  background: var(--cmx-sky);
+  border: 1.5px solid var(--cmx-paper);
+  box-shadow: var(--cmx-shadow);
+  border-radius: 5px;
+  transition: left var(--cmx-time) var(--cmx-ease), opacity calc(var(--cmx-time)*.68);
+}
+.cmx-net-head { min-height: 28px; margin-top: 6px }
+.cmx-net-head b { padding-left: 4px; color: var(--cmx-sky) }
+.cmx-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr 1fr;
+  gap: clamp(2px, .6cqw, 6px);
+  margin-block: 7px;
+}
+.cmx-parts button {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  height: clamp(60px, 10cqw, 74px);
+  border-radius: 6px;
+  border: 1px dashed color-mix(in srgb, var(--cmx-frame) 67%, transparent);
+  color: var(--cmx-slate);
+  transition: color .2s, border-color .2s, background-color .2s, transform .2s;
+}
+.cmx-parts button:first-child { border-radius: 13px 6px 6px 13px }
+.cmx-parts button:last-child { border-radius: 6px 13px 13px 6px }
+.cmx-parts button[data-on=true] {
+  color: var(--cmx-ink);
+  background: color-mix(in srgb, var(--cmx-ink) 9%, var(--cmx-paper));
+  border: 1px solid color-mix(in srgb, var(--cmx-ink) 40%, var(--cmx-paper));
+  box-shadow: var(--cmx-shadow);
+}
+.cmx-parts b { font-size: 1.12em }
+.cmx-parts button[data-on=true] b { animation: cmx-part-in var(--cmx-time) var(--cmx-ease) }
+.cmx-parts button:hover { transform: translateY(-2px); border-color: var(--cmx-ink) }
+@keyframes cmx-part-in { from { transform: translateY(5px); opacity: 0 } }
+.cmx-sum { font-size: .94em }
+.cmx-net .cmx-dial { padding-top: 7px }
+.cmx-net .cmx-dial b { min-width: 6.4ch }
+
+/* The waiting queue belongs to the listening socket. Every accepted channel
+   below it carries data independently on its own connected descriptor. */
+.cmx-listener {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--cmx-slate);
+  padding: 13px clamp(12px,3cqw,26px);
+  box-shadow: var(--cmx-shadow);
+  border-radius: 15px;
+  background: linear-gradient(175deg, var(--cmx-paper), color-mix(in srgb, var(--cmx-metal) 32%, var(--cmx-paper)));
+  border: 1px solid color-mix(in srgb,var(--cmx-frame) 54%,var(--cmx-paper));
+}
+.cmx-server {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 3px 12px;
+  white-space: nowrap;
+}
+.cmx-server b { color: var(--ink) }
+.cmx-server svg { grid-row: 1/3; color: var(--cmx-slate) }
+.cmx-server[data-on=true] > :is(svg,span:last-child) { color: var(--cmx-jade) }
+.cmx-fifo { width: min(48%, 214px); display: grid; gap: 4px }
+.cmx-queue { display: flex; align-items: center; gap: 7px }
+.cmx-queue > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  width: 100%;
+  border-radius: 8px;
+  background: color-mix(in srgb,var(--cmx-frame) 15%,transparent);
+  box-shadow: inset 0 1px 3px #0714271f;
+}
+.cmx-queue button {
+  position: absolute;
+  height: 100%;
+  color: var(--cmx-amber);
+  border: 1px solid var(--cmx-paper);
+  background: color-mix(in srgb,var(--cmx-amber) 14%,var(--cmx-paper));
+  border-radius: 7px;
+  font-weight: 650;
+  transition: left var(--cmx-time) var(--cmx-ease), background-color .2s;
+  animation: cmx-part-in var(--cmx-time) var(--cmx-ease);
+}
+.cmx-queue button:hover { border-color: var(--cmx-amber) }
+.cmx-socket-head { margin: 13px auto 10px; justify-content: center; gap: 5px clamp(8px,4cqw,36px) }
+.cmx-clients { display: flex; justify-content: space-around; gap: clamp(4px,1.4cqw,12px); position: relative }
+.cmx-clients button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  max-width: 40%;
+  color: var(--cmx-ink);
+  border-radius: 13px;
+}
+.cmx-jack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%,114px);
+  min-height: 34px;
+  border: 1px solid color-mix(in srgb,var(--cmx-ink) 22%,var(--cmx-paper));
+  background: color-mix(in srgb,var(--cmx-ink) 5%,var(--cmx-paper));
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #0a2a5508;
+  transition: border-color .25s, background-color .25s;
+}
+.cmx-clients button[data-current=true] .cmx-jack, .cmx-clients button:hover .cmx-jack {
+  border-color: var(--cmx-ink);
+  background: color-mix(in srgb,var(--cmx-ink) 11%,var(--cmx-paper));
+}
+.cmx-cable {
+  position: relative;
+  width: 2px;
+  height: 39px;
+}
+.cmx-clients button[data-open=true] .cmx-cable::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: calc(100% + 8px);
+  left: 0;
+  top: 0;
+  background: var(--cmx-ink);
+  transform-origin: 50% 0;
+  animation: cmx-plug var(--cmx-time) var(--cmx-ease);
+}
+.cmx-clients button[data-pending=true] .cmx-cable { border-left: 2px dotted var(--cmx-ink); opacity: .68 }
+.cmx-cable span {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: .9em;
+  background: var(--cmx-paper);
+  transform: translateX(-50%);
+  animation: cmx-echo calc(var(--cmx-time) * 2.6) ease-in-out;
+}
+@keyframes cmx-plug { from { transform: scaleY(0) } }
+@keyframes cmx-echo { 0%,100% { top: 50% } 50% { top: 0 } }
+.cmx-clients .cmx-device { width: clamp(42px,10cqw,60px) }
+.cmx-clients button > span:last-child { font-size: .92em; color: var(--cmx-slate) }
+.cmx-socket-foot { margin-top: 15px }
+@container cmx (max-width: 430px) {
+  .cmx-route { padding-block: 17px 37px }
+  .cmx-server { grid-template-columns: 1fr }
+  .cmx-server svg { display: none }
+  .cmx-fifo { width: 55% }
+  .cmx-listener { padding: 9px; gap: 6px }
+  .cmx-queue { gap: 3px }
+  .cmx-socket-foot { justify-content: center; gap: 8px 16px }
+  .cmx-clients button > span:last-child { font-size: .75rem }
+}
+@container cmx (max-width: 320px) {
+  .cmx-address { font-size: .75rem }
+  .cmx-address svg { width: 12px }
+  .cmx-net-head, .cmx-sum { font-size: .76rem }
+  .cmx-parts { grid-template-columns: 1fr 1fr 1fr 1.45fr 1fr }
+  .cmx-queue svg { display: none }
+  .cmx-socket-head,.cmx-jack,.cmx-fifo,.cmx-server { font-size: .75rem }
+}

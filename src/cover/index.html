@@ -1,0 +1,110 @@
+<div id="front" hidden>
+  <header class="cover-header">
+    <div class="cover-width">
+      <a class="cover-logo" href="#/home" aria-label="CS:APP 首页">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+          <path d="M2 23 20 32 38 23V28L20 37 2 28Z" fill="#02419d"/>
+          <path d="M2 16 20 25 38 16V21L20 30 2 21Z" fill="#006aea"/>
+          <path d="M2 11 20 2 38 11 20 20Z" fill="#2195ff"/>
+          <path d="M2 11 20 20 38 11V14L20 23 2 14Z" fill="#0966cf"/>
+          <path d="m9.5 11 10.5-5.3L30.5 11 20 16.3Z" fill="#fff"/>
+          <path d="m14 11 6-3 6 3-6 3Z" fill="#2195ff"/>
+        </svg>CS:APP
+      </a>
+      <nav aria-label="课程首页">
+        <button type="button" id="cover-index" aria-label="课程目录"><span>课程</span>目录</button>
+        <a href="#/labs">实验室</a>
+        <a href="#/practice">练习</a>
+        <a href="#/library" aria-label="我的学习">我的<span>学习</span></a>
+        <button type="button" id="cover-search" aria-label="搜索课程" title="搜索课程 (Ctrl / ⌘ K)" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg></button>
+        <a href="https://github.com/zfw3842415/csapp-lab" aria-label="在 GitHub 查看项目源码" class="cover-repo" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.4.5 0 5.8 0 12.5a12 12 0 0 0 8.2 11.4c.6.1.8-.26.8-.57v-2.23c-3.35.73-4.05-1.42-4.05-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.77.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.94 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.8 5.64-5.47 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.68.82.56A12 12 0 0 0 24 12.5C24 5.8 18.6.5 12 .5Z"/></svg><span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="cover-main cover-width">
+    <section class="cover-intro" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <div class="cover-edition">原书第 3 版 <i></i> 交互课程</div>
+        <h1 id="cover-title">深入理解<br>计算机系统</h1>
+        <p>从一个字节到一次网络请求，<br>动手追踪程序运行的每一步。</p>
+        <div class="cover-start">
+          <a id="cover-read" href="#/learn/1.1"><span>开始学习</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="cover-console" href="#/labs/4.1/workbench">Y86-64 工作台<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></a>
+        </div>
+        <div id="cover-last"></div>
+      </div>
+      <div class="mount-copy">
+        <a href="#/home">‹　课程首页</a>
+        <h2 id="mount-title" tabindex="-1">存储器山</h2>
+        <p>图上的每个点都来自一次读数组实验。山越高，单位时间里读到的有效数据越多。</p>
+        <p>先把工作集调到 64 MiB，再把步长从 1 改到 8。一次读入的缓存行中，有多少字节真正被用到？</p>
+        <div class="mount-actions"><button id="measure" type="button">在此设备测量</button><a href="#/learn/6.6">学习第 6.6 节 ›</a></div>
+        <p id="measurement" aria-live="polite">测量只在浏览器内进行，需临时分配 64 MiB 内存，可随时停止。</p>
+        <progress hidden id="sweep" max="27" value="0" aria-label="测量进度"></progress>
+        <div class="measure-result" hidden><button type="button" id="switch-data">切换到示例</button><button type="button" id="save-data">下载测量数据</button></div>
+      </div>
+      <figure class="cover-figure" aria-label="可交互的存储器山">
+        <div class="mount-object" id="mount-view" role="img" tabindex="0" aria-label="存储器山。拖动或用方向键旋转，点按选择采样点，双击复位。">
+          <canvas aria-hidden="true" id="mount-shadow"></canvas>
+          <canvas aria-hidden="true" id="mountain"></canvas>
+          <div aria-hidden="true" class="mount-probe" id="mount-probe"><i></i><span id="mount-rate"></span></div>
+        </div>
+        <figcaption class="mount-deck">
+          <div class="deck-top">
+            <a href="#/mountain" aria-label="展开存储器山实验" class="mount-link">存储器山<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 20 20" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h5v5m0-5-6 6m-1 6H4v-5m0 5 6-6"/></svg></a>
+            <span id="mount-mode">拖动旋转 · 点按读数</span>
+            <button type="button" id="mount-reset" title="复位视角与参数" aria-label="复位视角与参数"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9a7 7 0 1 1 1.5 5.5M3 4v5h5"/></svg></button>
+          </div>
+          <div class="mount-controls">
+            <label for="span"><span>工作集 <output id="span-value" for="span"></output></span><input id="span" type="range" min="0" max="26" step="1" value="17"></label>
+            <label for="stride"><span>步长 <output id="stride-value" for="stride"></output></span><input id="stride" type="range" min="1" max="16" step="1" value="7"></label>
+          </div>
+          <div class="mount-form"><span id="mount-readout" aria-live="polite"></span><label><input type="checkbox" id="smoothing" checked>平滑曲面</label></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="slice" aria-labelledby="slice-title">
+      <div class="slice-intro">
+        <h2 id="slice-title">沿山坡看读速率</h2>
+        <div role="group" aria-label="剖面方向" class="slice-switch">
+          <button type="button" id="slice-stride" aria-pressed="true">改变步长</button>
+          <button type="button" id="slice-span" aria-pressed="false">改变工作集</button>
+        </div>
+      </div>
+      <div class="slice-grid">
+        <figure>
+          <figcaption><span id="slice-fixed"></span><span id="slice-legend"></span></figcaption>
+          <div id="slice-plot">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+            <input id="slice-index" type="range" min="0" max="15" value="6" step="1" aria-label="剖面采样点">
+          </div>
+          <p class="slice-reading" id="slice-reading"></p>
+        </figure>
+        <aside>
+          <h3>一条缓存行，用了多少？</h3>
+          <p>假设数组从 64 B 缓存行的起点开始，每格是一个 8 B 的元素。蓝色标出第一行中读到的元素。</p>
+          <div class="slice-bytes" id="slice-bytes" aria-hidden="true"></div>
+          <p id="slice-fraction"></p>
+        </aside>
+      </div>
+    </section>
+    <section class="mount-explain" aria-label="测量方法">
+      <h2>读懂这张图</h2>
+      <div><article><h3>工作集与步长</h3><p>工作集是这次扫描覆盖的数组范围。每个元素占 8 B，步长为 4 就读取第 0、4、8、12… 个元素。重复扫描时，小数组更有可能留在高速缓存中。</p></article>
+      <article><h3>有效读取速率</h3><p>每秒实际读取的元素个数乘以 8，除以十亿，得到 GB/s。硬件还可能搬运相邻数据。图示的是程序用到的数据量，不能直接当作内存条的带宽。</p></article>
+      <article><h3>样本从哪里来</h3><p>示例来自 5 轮 Node.js 测试的中位数。本机测量用浏览器独立线程扫描 27 种范围和 16 个步长，预热后多次计时取中位数。后台负载、引擎和计时精度都会影响结果。</p></article></div>
+      <p>两个方向的网格分别对应从 8 KiB 到 64 MiB 的数组范围、从 1 到 16 的元素步长。高度和颜色表示读取速率。工作集按采样顺序等距排列。平滑只影响曲面形状，标注与剖面保留采样值。</p>
+    </section>
+    <section id="cover-directory" aria-labelledby="cover-course">
+      <div class="cover-directory-head"><h2 id="cover-course" tabindex="-1">课程目录</h2><span>12 章 · 1 篇附录 · SECTION_COUNT 节</span></div>
+      <div class="cover-chapters"><!--CHAPTERS--></div>
+    </section>
+  </main>
+  <footer class="cover-credits cover-width">
+    <div><span>项目作者　<a href="https://github.com/zfw3842415" target="_blank" rel="noopener noreferrer">George · @zfw3842415</a></span><a href="https://github.com/zfw3842415/csapp-lab" target="_blank" rel="noopener noreferrer">项目源码 ↗</a><a href="https://github.com/zfw3842415/csapp-lab/blob/main/SOURCES.md" target="_blank" rel="noopener noreferrer">参考与素材 ↗</a><a id="cover-download" href="./offline.html" download="深入理解计算机系统-交互课程.html">下载离线版 ↓</a></div>
+    <p>《深入理解计算机系统》原书第 3 版　Randal E. Bryant、David R. O’Hallaron 著　龚奕利、贺莲 译</p>
+  </footer>
+  <div id="cover-wait" hidden><span role="status">正在打开课程…</span><button type="button">留在首页</button><button type="button" id="cover-retry" hidden>重试</button></div>
+</div>

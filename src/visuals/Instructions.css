@@ -1,0 +1,199 @@
+.ix3 {
+  --ix3-ink:var(--blue);--ix3-hot:var(--orange);--ix3-teal:#006f64;
+  --ix3-ease:cubic-bezier(.24,.78,.18,1);--ix3-unit:clamp(14px,3cqw,22px);
+  --ix3-stroke:color-mix(in srgb,var(--edge) 71%,var(--paper));
+  --ix3-cast:0 1px 1px #16315b08,0 3px 8px -5px #10223826;
+  container: ix3 / inline-size;width:100%;min-width:0;
+  color:var(--ink);font:510 .9rem/1.4 var(--ui);font-variant-numeric:tabular-nums
+}
+.dark .ix3 {--ix3-teal:#60dbc0;--ix3-cast:0 2px 4px #0002}
+.ix3 > div {width:100%;min-width:0;max-width:680px;margin:auto}
+.ix3 button {padding:0;min-width:0;touch-action:manipulation;color:inherit}
+.ix3 button:disabled {opacity:1}
+.ix3 :focus-visible {outline:2px solid var(--bright);outline-offset:2px;z-index:3}
+.ix3 code,.ix3 small,.ix3 b {font-family:var(--mono)}
+.ix3 small {color:var(--sub);font-size:.78rem}
+.ix3 b {font-weight:630}
+.ix3-pop {display:inline-block;animation:ix3-pop var(--ix3-ms) var(--ix3-ease)}
+@keyframes ix3-pop {from {opacity:.4;transform:translateY(-4px)}}
+.ix3-caption,.ix3-slide,.ix3-slide label,.ix3-tip {display:flex;align-items:center;justify-content:space-between;gap:5px 12px;min-width:0;flex-wrap:wrap}
+.ix3-caption {min-height:32px}
+.ix3-caption > code {font:620 1.04rem/1.5 var(--mono)}
+.ix3-caption > span,.ix3-tip {font-size:.84rem;color:var(--sub)}
+.ix3-caption span code,.ix3-tip code {color:var(--ink)}
+.ix3-slide {gap:8px;min-height:38px;color:var(--sub);font-size:.84rem}
+.ix3-slide label {gap:8px;flex:1 1 146px;flex-wrap:nowrap;white-space:nowrap}
+.ix3-slide b {color:var(--ink);font-size:1rem;min-width:2ch}
+.ix3-slide input {margin:0;min-width:36px;flex:1 1 0;width:100%;height:32px;cursor:ew-resize;accent-color:var(--ix3-ink);touch-action:pan-y}
+.ix3-slide code {font-weight:600;color:var(--ix3-ink)}
+.ix3-pair {display:flex;flex-wrap:wrap;gap:0 7%;margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.ix3-pair > div {flex:1 1 175px}
+.ix3-caption .ix3-cf {font:570 .92rem/1.48 var(--mono);color:var(--sub);min-height:32px}
+.ix3-cf:not(:disabled):hover b {color:var(--ix3-ink);border-color:currentColor}
+.ix3-cf b {min-width:1.6em;text-align:center;border:1px solid var(--strong-line);border-radius:5px}
+.ix3-cf[data-hot] b {color:var(--ix3-hot);background:color-mix(in srgb,currentColor 10%,var(--paper));border-color:currentColor}
+
+/* Equal horizontal distances represent equal time intervals. */
+.ix3-years {height:97px;position:relative;margin:0 clamp(31px,7cqw,48px) 9px}
+.ix3-track {position:absolute;top:37px;left:0;width:100%;height:2px;background:var(--strong-line)}
+.ix3-track i {position:absolute;bottom:0;width:1px;height:5px;background:var(--ix3-stroke)}
+.ix3-track i:nth-of-type(5n+1) {height:9px}
+.ix3-track b {display:block;position:absolute;height:2px;background:var(--ix3-ink);transition:width var(--ix3-ms) var(--ix3-ease)}
+.ix3-track em {position:absolute;z-index:2;pointer-events:none;top:1px;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);background:var(--ix3-ink);border:2px solid var(--paper);
+  box-shadow:0 0 0 1px var(--ix3-ink);transition:left var(--ix3-ms) var(--ix3-ease)}
+.ix3-years button {position:absolute;top:0;display:grid;justify-items:center;gap:0;
+  transform:translateX(-50%);color:var(--sub);font-family:var(--mono);font-size:.87rem;border-radius:6px}
+.ix3-years button b {font:620 1.04rem/1.38 var(--mono)}
+.ix3-years button span {margin-top:28px;color:inherit}
+.ix3-years button:before {position:absolute;top:33px;content:'';width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--edge)}
+.ix3-years button:hover,.ix3-years button[aria-pressed=true],.ix3-years button[aria-pressed=true] small {color:var(--ix3-ink)}
+.ix3-years button[aria-pressed=true] span {font-weight:670}
+.ix3-word {display:grid;grid-template-columns:46px repeat(4,minmax(0,1fr));align-items:center}
+.ix3-word > span {font-size:.82rem;color:var(--sub)}
+.ix3-word code {display:grid;place-items:center;line-height:1;font-size:var(--ix3-unit);height:48px;border-left:1px solid var(--strong-line)}
+.ix3-raw code {height:38px;color:var(--sub)}
+.ix3-raw code[data-off] {color:var(--sub)}
+.ix3-rack {position:relative;margin:4px 0 9px 46px}
+.ix3-span {position:absolute;right:0;top:0;height:100%;border-radius:7px;background:var(--blue-pale);border:1px solid var(--ix3-ink);transition:width var(--ix3-ms) var(--ix3-ease)}
+.ix3-reg {position:relative;margin-left:-46px;color:var(--ix3-ink)}
+.ix3-reg code[data-off] {background:repeating-linear-gradient(-45deg,transparent 0px 4px,var(--line) 4px 5px)}
+.ix3-reg code:not([data-off]) {border-left-color:transparent}
+.ix3-reg code:not([data-off])+code {border-left-color:var(--ix3-stroke)}
+.ix3-reg > span {color:var(--ix3-ink);font:620 .9rem var(--mono)}
+.ix3-caption .ix3-add {color:var(--ix3-teal);font-size:.96rem}
+.ix3-flow {margin-left:46px;height:17px}
+.ix3-carry-out {height:20px;position:relative;top:-9px;margin-left:-9px;
+  color:var(--ix3-stroke);border:solid currentColor;border-width:0 2px 2px 0;
+  transition:width var(--ix3-ms) var(--ix3-ease),color var(--ix3-ms)}
+.ix3-carry-out:before {content:'';position:absolute;left:0;bottom:-8px;width:2px;height:8px;background:currentColor}
+.ix3-carry-out:after {content:'';position:absolute;left:-3px;bottom:-12px;border:solid transparent;border-width:5px 4px 0;border-top-color:currentColor}
+.ix3-carry-out[data-active] {color:var(--ix3-hot)}
+
+/* Shared bit keys. The source integer is unsigned in the assembler
+   and signed in the shift register. */
+.ix3-bits {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+.ix3-bits[data-count="16"] {grid-template-columns:repeat(16,minmax(0,1fr));column-gap:2px}
+.ix3-bits button {display:grid;justify-items:stretch;border-radius:6px}
+.ix3-bits small {line-height:23px;font-size:.74rem}
+.ix3-bits button b {display:grid;place-items:center;background:var(--paper);color:var(--sub);
+  height:34px;line-height:1;border:1px solid var(--strong-line);border-radius:6px;box-shadow:var(--ix3-cast);
+  transition:background .16s,transform .16s,color .16s}
+.ix3-bits [aria-pressed=true] b {background:var(--blue-pale);color:var(--ix3-ink);border-color:color-mix(in srgb,var(--ix3-ink) 48%,var(--paper))}
+.ix3-bits button:not(:disabled):hover b {border-color:var(--ix3-ink);transform:translateY(-2px)}
+.ix3-bits button[data-flag] b {color:var(--ix3-hot);border-color:currentColor;background:color-mix(in srgb,currentColor 9%,var(--paper))}
+.ix3-bits[data-count="16"] button:nth-child(8) {margin-right:3px}
+.ix3-bits[data-count="16"] button:nth-child(9) {margin-left:3px}
+.ix3-fold {margin:12px 0 5px}
+.ix3-fold > code {color:var(--ix3-teal);font-size:.94rem}
+.ix3-six {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center}
+.ix3-six button {display:grid;justify-items:center;color:var(--sub);border-radius:6px;line-height:1.3}
+.ix3-order button b,.ix3-mem button > b {font:630 var(--ix3-unit)/1.35 var(--mono)}
+.ix3-order span {text-align:center;color:var(--sub);font-size:.78rem}
+.ix3-order button[aria-pressed=true],.ix3-order button:hover {color:var(--ix3-ink)}
+.ix3-wires,.ix3-router {width:100%;overflow:visible;display:block;fill:none;stroke:var(--ix3-stroke);stroke-width:1.4}
+.ix3-wires {height:clamp(40px,8cqw,64px);margin:3px auto 5px}
+.ix3-wires path,.ix3-router path {vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ix3-disasm[data-filled] .ix3-wires > path {stroke:var(--ix3-teal);stroke-dasharray:1;animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
+.ix3-wires .ix3-under {stroke:var(--paper);stroke-width:6}
+.ix3-path {stroke:var(--ix3-ink);stroke-width:2.8;stroke-dasharray:1;animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
+@keyframes ix3-encode {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+.ix3-mem button > b {width:calc(100% - 3px);border:1px solid var(--strong-line);background:var(--paper);
+  color:var(--ix3-teal);box-shadow:var(--ix3-cast);height:43px;display:grid;place-items:center;border-radius:5px}
+.ix3-mem button:is(:first-child,:last-child) > b {color:var(--ix3-hot);background:color-mix(in srgb,currentColor 6%,var(--paper))}
+.ix3-mem button:hover > b,.ix3-mem [aria-pressed=true] > b {color:var(--ix3-ink)!important;border-color:currentColor;background:var(--blue-pale)!important}
+.ix3-mem small {margin-top:4px}
+.ix3-brace {padding-top:4px}
+.ix3-brace span {position:relative;text-align:center;color:var(--sub);font:530 .78rem/1.4 var(--mono);padding-top:9px}
+.ix3-brace span:first-child {grid-column:span 5}
+.ix3-brace span:before {content:'';position:absolute;inset:0 2px auto;height:6px;border:1px solid var(--ix3-stroke);border-top:none;border-radius:0 0 5px 5px}
+.ix3-tip {justify-content:center;text-align:center;min-height:25px;margin-top:6px}
+.ix3-tip code {white-space:nowrap;color:var(--ix3-ink)}
+
+/* Route each source bit to its destination column, keeping the eight
+   source switches fixed so the operation is editable throughout. */
+.ix3-shift {--ix3-height:45px;--ix3-space:93px;--ix3-hop:calc(var(--ix3-height) + var(--ix3-space));position:relative;margin:9px 0}
+.ix3-shift .ix3-bits button b,.ix3-byte > b {margin-inline:2px;height:var(--ix3-height);font-size:var(--ix3-unit)}
+.ix3-router {height:var(--ix3-space)}
+.ix3-router path {stroke:var(--strong-line);transition:stroke var(--ix3-ms)}
+.ix3-router [data-state=kept] {stroke:var(--ix3-ink)}
+.ix3-router [data-state=out] {stroke:var(--ix3-hot)}
+.ix3-insert {stroke-dasharray:3 4}
+.ix3-router [data-new] {stroke:var(--purple)}
+.ix3-movers {position:absolute;inset:23px 0 auto;height:var(--ix3-height);pointer-events:none}
+.ix3-movers > b {width:12.5%;height:100%;display:grid;place-items:center;
+  position:absolute;font-size:var(--ix3-unit);color:var(--ix3-ink);
+  transition:opacity var(--ix3-ms),transform var(--ix3-ms) var(--ix3-ease)}
+.ix3-movers > b[data-state=out] {color:var(--ix3-hot);margin-top:9px;font-size:.98rem}
+.ix3-movers > b[data-state=out]:before {content:'';position:absolute;width:1.55em;height:1.55em;z-index:-1;border-radius:50%;
+  background:color-mix(in srgb,var(--ix3-hot) 7%,var(--paper));border:1px solid var(--ix3-hot)}
+.ix3-byte {display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.ix3-byte > b {display:grid;place-items:center;border-radius:6px;background:var(--blue-pale);color:var(--sub)}
+.ix3-byte > b[data-fill] {color:var(--purple);background:color-mix(in srgb,currentColor 10%,var(--paper))}
+.ix3-status {padding-bottom:8px;margin:8px 0;border-bottom:1px solid var(--line)}
+.ix3-status span:last-child b {color:var(--ix3-teal)}
+.ix3-status span code {color:var(--ix3-hot)}
+
+/* Precise spacing around x, with separate marks for the mathematical
+   sum (above the axis) and the stored floating-point number (below). */
+.ix3-tie {color:var(--ix3-ink)!important;min-height:34px}
+.ix3-tie:hover {text-decoration:underline;text-underline-offset:3px}
+.ix3-gap {margin-top:5px}
+.ix3-gap code {font-size:1rem;white-space:nowrap}
+.ix3-scale {padding:39px 0 13px;transition:opacity var(--ix3-ms)}
+.ix3-scale[data-faint] .ix3-line {opacity:.6}
+.ix3-line {height:2px;position:relative;background:var(--ix3-stroke);width:76%;margin:0 auto 29px}
+.ix3-line i {position:absolute;top:-6px;transform:translate(-50%,0);width:2px;height:14px;background:var(--sub)}
+.ix3-line i[data-hollow] {background:none;border-left:1px dashed var(--ix3-stroke)}
+.ix3-line b {width:12px;height:12px;border-radius:50%;position:absolute;transform:translateX(-50%);background:currentColor;
+  transition:opacity calc(var(--ix3-ms)*.55),left var(--ix3-ms) var(--ix3-ease)}
+.ix3-line b:before {content:'';position:absolute;left:5px;width:2px;height:14px;background:currentColor}
+.ix3-exact {top:-29px;color:var(--ix3-hot)}
+.ix3-exact:before {top:11px}
+.ix3-rounded {bottom:-29px;color:var(--ix3-ink)}
+.ix3-rounded:before {bottom:11px}
+.ix3-legend {display:grid;grid-template-columns:24% 52% 24%;text-align:center;color:var(--sub);font-size:.82rem;padding-top:5px}
+.ix3-legend code {white-space:nowrap;justify-self:center}
+.ix3-math {display:grid;padding-top:8px;border-top:1px solid var(--line)}
+.ix3-math button {display:flex;align-items:center;justify-content:space-between;gap:4px;
+  border-radius:6px;padding-inline:5px;min-height:34px}
+.ix3-math button[aria-current],.ix3-math button:not(:disabled):hover {background:var(--pale)}
+.ix3-math span {display:flex;align-items:center;gap:7px;color:var(--sub);font:510 .88rem var(--mono)}
+.ix3-math span:before {content:'';width:9px;height:9px;border-radius:50%}
+.ix3-math button:first-child span:before {background:var(--ix3-hot)}
+.ix3-math button:nth-child(2) span:before {background:var(--ix3-ink)}
+.ix3-math code {text-align:right;font-size:clamp(.86rem,3cqw,1.04rem);line-height:1.4}
+.ix3-math button:first-child code {color:var(--ix3-hot)}
+.ix3-math button:nth-child(2) code {color:var(--ix3-ink)}
+.ix3-math button:last-child code b {color:var(--ix3-teal)}
+
+@container ix3 (max-width:450px) {
+  .ix3-bits[data-count="16"] {grid-template-columns:repeat(8,minmax(0,1fr))}
+  .ix3-bits[data-count="16"] button:nth-child(8),.ix3-bits[data-count="16"] button:nth-child(9) {margin:0}
+  .ix3-tip,.ix3-caption > span {font-size:.79rem}
+  .ix3-caption {column-gap:6px}
+  .ix3-caption > code {font-size:.88rem}
+  .ix3-caption .ix3-add {font-size:.8rem}
+  .ix3-order small {font-size:.68rem}
+  .ix3-word {grid-template-columns:38px repeat(4,minmax(0,1fr))}
+  .ix3-rack,.ix3-flow {margin-left:38px}
+  .ix3-reg {margin-left:-38px}
+  .ix3-reg > span {font-size:.8rem}
+  .ix3-legend {font-size:.74rem}
+  .ix3-shift {--ix3-height:40px}
+  .ix3-math button {padding-inline:1px}
+  .ix3-math span {font-size:.79rem}
+}
+@container ix3 (max-width:292px) {
+  .ix3-years {margin-inline:27px}
+  .ix3-years button,.ix3-years button b {font-size:.8rem}
+  .ix3-order small {font-size:.63rem}
+  .ix3-caption .ix3-cf,.ix3-caption span {font-size:.75rem}
+  .ix3-legend {font-size:.68rem}
+  .ix3-math code {font-size:.76rem}
+  .ix3-word code {font-size:.79rem}
+}
+.ix3[data-still] * {animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce) {
+  .ix3 * {animation:none!important;transition:none!important}
+}

@@ -1,0 +1,18 @@
+import {sections} from '@/course'
+import type {Demo} from './model'
+export * from './model'
+import {demos as c1} from './c1'
+import {demos as c2} from './c2'
+import {demos as c3} from './c3'
+import {demos as c4} from './c4'
+import {demos as c5} from './c5'
+import {demos as c6} from './c6'
+import {demos as c7} from './c7'
+import {demos as c8} from './c8'
+import {demos as c9} from './c9'
+import {demos as c10} from './c10'
+import {demos as c11} from './c11'
+import {demos as c12} from './c12'
+import {demos as cA} from './cA'
+export const registry:Record<string,Demo>={...c1,...c2,...c3,...c4,...c5,...c6,...c7,...c8,...c9,...c10,...c11,...c12,...cA}
+export const labList=sections.filter(s=>registry[s.id])

@@ -1,0 +1,36 @@
+{
+  "A.1": {
+    "params": {
+      "mode": "线程",
+      "state": "失败",
+      "prior": "ENOENT"
+    },
+    "start": 0,
+    "end": 3,
+    "task": "pthread_create 失败并返回 EAGAIN，errno 仍为 ENOENT。哪一个调用能解释本次失败？",
+    "options": [
+      "strerror(EAGAIN)",
+      "strerror(ENOENT)",
+      "gai_strerror(EAGAIN)"
+    ],
+    "why": "错误由线程接口直接返回，errno 可能仍然来自上一次操作。",
+    "watch": "跟踪返回值和 errno 各自的来路。"
+  },
+  "A.2": {
+    "params": {
+      "mode": "短计数",
+      "interrupts": "2",
+      "want": "8"
+    },
+    "start": 0,
+    "end": 4,
+    "task": "阻塞式 read 申请 8 字节，前两次均因 EINTR 失败，第三次读到 3 字节。仅在 EINTR 时重试的包装器会返回什么？",
+    "options": [
+      "3",
+      "8",
+      "−1"
+    ],
+    "why": "中断的两次调用都没有交付数据。第三次已成功得到 3 字节，包装器按原值返回。",
+    "watch": "观察是哪一次调用终止了重试。"
+  }
+}

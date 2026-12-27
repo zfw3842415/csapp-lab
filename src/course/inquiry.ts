@@ -1,0 +1,16 @@
+import type {Values} from '@/lab/model'
+export type Inquiry={params:Values;start:number;end:number;task:string;options:string[];why:string;watch:string}
+import iq1 from './inquiries/1.json'
+import iq2 from './inquiries/2.json'
+import iq3 from './inquiries/3.json'
+import iq4 from './inquiries/4.json'
+import iq5 from './inquiries/5.json'
+import iq6 from './inquiries/6.json'
+import iq7 from './inquiries/7.json'
+import iq8 from './inquiries/8.json'
+import iq9 from './inquiries/9.json'
+import iq10 from './inquiries/10.json'
+import iq11 from './inquiries/11.json'
+import iq12 from './inquiries/12.json'
+import iqA from './inquiries/A.json'
+export const inquiries:Record<string,Inquiry>=Object.assign({},iq1,iq2,iq3,iq4,iq5,iq6,iq7,iq8,iq9,iq10,iq11,iq12,iqA) as Record<string,Inquiry>

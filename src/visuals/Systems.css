@@ -1,0 +1,376 @@
+.syx {
+  --syx-metal:color-mix(in srgb,var(--edge) 15%,var(--paper));
+  --syx-wire:color-mix(in srgb,var(--edge) 58%,var(--paper));
+  --syx-beam:color-mix(in srgb,var(--blue) 6%,transparent);
+  --syx-mint:color-mix(in srgb,var(--green) 15%,var(--paper));
+  --syx-honey:color-mix(in srgb,var(--orange) 15%,var(--paper));
+  --syx-lip:inset 0 1px 1px #ffffffa8,inset 0 -1px 0 #42669820,0 2px 3px #2e4d760d;
+  --syx-gap:clamp(3px,.6vw,7px);
+  container:syx-view / inline-size;
+  width:min(100%,860px);
+  margin-inline:auto;
+  min-width:0;
+  color:var(--ink);
+  line-height:1.4;
+  font-size:.9375rem;
+  font-variant-numeric:tabular-nums;
+  user-select:none;
+  isolation:isolate;
+}
+.dark .syx {
+  --syx-lip:inset 0 1px 1px #ffffff19,inset 0 -1px 0 #0004,0 2px 3px #0001;
+  --syx-wire:color-mix(in srgb,var(--edge) 74%,var(--paper));
+  --syx-beam:color-mix(in srgb,var(--blue) 9%,transparent);
+}
+.syx svg {display:block;flex-shrink:0}
+.syx svg text {font-family:var(--ui);font-size:14px}
+.syx svg .syx-svg-mono,.syx-mono {font-family:var(--mono);font-weight:580;letter-spacing:-.025em}
+.syx svg .syx-svg-mono {font-size:13px}
+.syx button {line-height:1.35}
+.syx button:focus-visible {position:relative;z-index:5}
+.syx-line,.syx-tip,.syx-eq,.syx-pids div,.syx-action,.syx-count,.syx-details,.syx-details span,.syx-size {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.syx-line {justify-content:space-between;min-height:32px}
+.syx-line b {font-weight:650}
+.syx-tip,.syx-small,.syx-legend,.syx-bytenote,.syx-addrnote {font-size:.84rem;color:var(--sub)}
+.syx-legend {text-align:center;margin-top:12px}
+.syx-blue {color:var(--blue)}
+.syx-purple {color:var(--purple)}
+.syx-orange {color:var(--orange)}
+.syx-green {color:var(--green)}
+.syx [data-tint=blue] {--syx-tint:var(--blue)}
+.syx [data-tint=green] {--syx-tint:var(--green)}
+.syx [data-tint=purple] {--syx-tint:var(--purple)}
+.syx [data-tint=orange] {--syx-tint:var(--orange)}
+.syx [data-tint=plain] {--syx-tint:var(--body)}
+.syx [data-tint=idle] {--syx-tint:var(--quiet)}
+
+/* PC-relative relocation. The full ruler is the touch area for the S pin. */
+.syx-ruler {position:relative}
+.syx-rebase {display:inline-flex;align-items:center;gap:6px;color:var(--blue);min-height:34px;border-radius:7px}
+.syx-rebase:hover {background:var(--blue-pale)}
+.syx-drag {
+  appearance:none;
+  position:absolute;
+  width:100%;
+  height:87px;
+  top:5px;
+  inset-inline:0;
+  background:transparent;
+  touch-action:pan-y;
+  cursor:ew-resize;
+  border-radius:8px;
+}
+.syx-drag::-webkit-slider-thumb {appearance:none;width:36px;height:40px;background:transparent}
+.syx-drag::-moz-range-thumb {width:36px;height:40px;background:transparent;border:none}
+.syx-drag::-moz-range-track {background:transparent}
+.syx-bytes {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:var(--syx-gap);
+}
+.syx-bytes button {
+  --byte:var(--sub);
+  --mix:6%;
+  color:var(--byte);
+  padding:8px 0;
+  border:1px solid color-mix(in srgb,var(--byte) 27%,var(--paper));
+  border-radius:11px;
+  box-shadow:var(--syx-lip);
+  background:color-mix(in srgb,var(--byte) var(--mix),var(--paper));
+  font-family:var(--mono);
+  transition:color var(--syx-time),background var(--syx-time),border-color var(--syx-time);
+}
+.syx-bytes [data-set=op] {--byte:var(--blue);--mix:12%}
+.syx-bytes [data-set=done] {--byte:var(--green);--mix:12%}
+.syx-bytes [data-set=focus] {--byte:var(--purple);--mix:10%}
+.syx-bytes button:hover {border-color:var(--byte)}
+.syx-bytes small {display:block;font-size:.8rem;font-weight:550}
+.syx-bytes b {display:block;line-height:1.25;font-size:clamp(1.32rem,4.8cqw,1.95rem);font-weight:650}
+.syx-bytenote {padding:0 2px;min-height:33px}
+.syx-eq {
+  justify-content:center;
+  gap:clamp(10px,2.6cqw,23px);
+  padding-top:12px;
+  min-height:42px;
+  color:var(--body);
+}
+.syx-eq b {font-size:clamp(.92rem,3cqw,1.13rem);color:var(--blue)}
+
+/* The indirection in PLT reads a data slot. The control flow stays below it. */
+.syx-binding .syx-line span {display:inline-flex;align-items:center;gap:7px}
+.syx-switch {position:relative}
+.syx-slot,.syx-route {
+  position:absolute;
+  transform:translateX(-50%);
+  text-align:center;
+  white-space:nowrap;
+}
+.syx-slot {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:3px;
+  top:8px;
+  height:66px;
+  border:1px solid var(--syx-wire);
+  box-shadow:var(--syx-lip),0 2px 0 var(--syx-wire);
+  border-radius:12px;
+  background:var(--paper);
+}
+.syx-slot span {font-size:clamp(.78rem,2cqw,.88rem);color:var(--sub)}
+.syx-slot b {font-size:clamp(.96rem,2.9cqw,1.15rem)}
+.syx-route {font-size:clamp(.785rem,2cqw,.91rem);top:202px;font-weight:640}
+.syx-equation {display:flex;align-items:center;justify-content:center;gap:12px;min-height:37px}
+.syx-equation span {color:var(--sub)}
+.syx-equation b {font-size:clamp(.78rem,2.6cqw,1rem)}
+
+/* fork, exec and wait */
+.syx-tracks,.syx-machine {position:relative}
+.syx-pids div {gap:clamp(7px,2cqw,15px)}
+.syx-pids div span {font-family:var(--mono);font-weight:620}
+.syx-pids div b {font-weight:600}
+.syx-tracks {margin:14px 0}
+.syx-tracks svg text {font-size:13px}
+.syx .syx-stop,.syx .syx-stop:focus-visible {
+  position:absolute;
+  top:0;
+  transform:translateX(-50%);
+  height:47px;
+  padding-bottom:13px;
+  font:560 .91rem/1 var(--mono);
+  color:var(--sub);
+  border-radius:9px;
+}
+.syx .syx-stop[data-child] {padding-block:13px 0;top:139px}
+.syx .syx-stop[aria-current=step],.syx .syx-stop:hover {color:var(--blue);font-weight:720}
+.syx .syx-stop:hover {background:var(--syx-beam)}
+.syx-exec {min-height:38px}
+.syx-exec span {color:var(--sub)}
+.syx-exec b {color:var(--ink);font-family:var(--mono);display:inline-block}
+.syx-action,.syx-count button {
+  background:var(--paper);
+  color:var(--blue);
+  border:1px solid var(--strong-line);
+  box-shadow:var(--syx-lip);
+  min-height:36px;
+  border-radius:999px;
+  padding:6px 13px;
+  font-weight:580;
+}
+.syx-action:hover,.syx-count button:not(:disabled):hover {background:var(--pale)}
+
+/* Signal delivery */
+.syx-count {gap:11px}
+.syx-count button {display:grid;place-items:center;width:36px;padding:0}
+.syx-count button:disabled {opacity:.45}
+.syx-machine {margin-block:14px}
+.syx svg .syx-wheel {
+  font:650 clamp(17px,4cqw,24px)/1 var(--mono);
+  text-anchor:middle;
+  dominant-baseline:central;
+}
+.syx .syx-emitter,.syx .syx-emitter:focus-visible {
+  position:absolute;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:var(--syx-lip);
+}
+.syx .syx-emitter:hover {background:var(--syx-beam);box-shadow:0 0 0 2px var(--blue)}
+.syx-budget {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(6px,3cqw,30px);
+  color:var(--sub);
+  min-height:42px;
+  white-space:nowrap;
+}
+.syx-budget i {font:500 1.1rem var(--mono)}
+.syx-budget span {display:flex;align-items:center;gap:8px}
+.syx-budget b {font:640 1.22rem var(--mono);color:var(--ink)}
+.syx-budget span:nth-of-type(2) b {color:var(--orange)}
+.syx-budget span:nth-of-type(3) b {color:var(--blue)}
+.syx-budget span:nth-of-type(4) b {color:var(--green)}
+
+/* Address buses, with one physical wire per bit. */
+.syx-bits,.syx-bitlabels {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.syx-bitlabels {min-height:32px;align-items:center}
+.syx-bitlabels span {
+  text-align:center;
+  font-size:.86rem;
+  font-weight:570;
+  line-height:1.2;
+  padding-block:4px;
+}
+.syx-bit {
+  min-height:44px;
+  display:grid;
+  place-items:center;
+  margin-inline:clamp(1px,.4cqw,3px);
+  color:var(--syx-tint);
+  border-radius:clamp(5px,1.4cqw,10px);
+  font-family:var(--mono);
+  font-size:clamp(1rem,3.2cqw,1.35rem);
+  background:color-mix(in srgb,var(--syx-tint) 9%,var(--paper));
+  border:1px solid color-mix(in srgb,var(--syx-tint) 30%,var(--paper));
+  box-shadow:var(--syx-lip);
+  transition:background var(--syx-time),border-color var(--syx-time),color var(--syx-time);
+}
+.syx-bit b {font-weight:630}
+.syx button.syx-bit:hover {background:color-mix(in srgb,var(--syx-tint) 16%,var(--paper));border-color:var(--syx-tint)}
+.syx-bit[data-tint=idle] {background:transparent;box-shadow:none;border-style:dashed}
+.syx-out {grid-column:span 2;place-self:center;font:620 1rem var(--mono)}
+.syx-die {position:relative}
+.syx-chip,.syx-bypass {
+  position:absolute;
+  text-align:center;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+}
+.syx-chip {
+  left:.6%;
+  width:48.8%;
+  height:73px;
+  color:var(--syx-tint);
+  background:linear-gradient(175deg,color-mix(in srgb,var(--syx-tint) 3%,var(--paper)),color-mix(in srgb,var(--syx-tint) 13%,var(--paper)));
+  border:1px solid color-mix(in srgb,var(--syx-tint) 37%,var(--paper));
+  border-radius:11px;
+  box-shadow:var(--syx-lip),0 2px 0 var(--syx-wire);
+}
+.syx-chip::before,.syx-chip::after {
+  content:"";
+  position:absolute;
+  background:color-mix(in srgb,var(--syx-tint) 33%,var(--paper));
+  border-radius:50%;
+  width:5px;
+  height:5px;
+  top:7px;
+  left:7px;
+}
+.syx-chip::after {top:auto;left:auto;right:7px;bottom:7px}
+.syx-chip b,.syx-chip strong {display:block;font-weight:630}
+.syx-chip b {margin-top:3px;font-size:.895rem;color:var(--body)}
+.syx-bypass {
+  left:75%;
+  transform:translate(-50%,-50%);
+  color:var(--body);
+  background:var(--scene);
+  white-space:nowrap;
+  border-radius:12px;
+  padding:3px 8px;
+  font-size:.86rem;
+  font-weight:560;
+}
+.syx-addrnote b {color:var(--ink);font-size:.9375rem}
+
+/* Heap, in bytes. The inspected block expands into a second, independent scale. */
+.syx-size {flex:1;min-width:0;gap:clamp(6px,2cqw,18px)}
+.syx-size b {min-width:4.4ch;color:var(--green)}
+.syx-size input {
+  margin:0;
+  touch-action:pan-y;
+  accent-color:var(--green);
+  min-width:0;
+  height:38px;
+  width:min(43%,260px);
+  cursor:ew-resize;
+}
+.syx-heap .syx-small {margin-top:10px;min-height:24px}
+.syx-pool {height:71px;position:relative}
+.syx .syx-block,.syx .syx-block:focus-visible {
+  position:absolute;
+  inset-block:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:2px;
+  color:var(--syx-tint);
+  border:1px solid var(--scene);
+  border-radius:clamp(4px,1cqw,8px);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--syx-tint) 27%,var(--paper)),var(--syx-lip);
+  background-color:color-mix(in srgb,var(--syx-tint) 14%,var(--paper));
+  transition:background-color var(--syx-time),color var(--syx-time),box-shadow .18s;
+  overflow:hidden;
+}
+.syx .syx-block[data-free],.syx-body[data-free] {
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(-55deg,transparent 0 6px,color-mix(in srgb,var(--edge) 21%,transparent) 6px 8px);
+}
+.syx .syx-block[data-hot],.syx .syx-block:hover {box-shadow:inset 0 0 0 2px var(--syx-tint)}
+.syx .syx-block[data-best] {color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+.syx-block strong {font-size:clamp(.81rem,2.3cqw,1rem);font-weight:650}
+.syx-block small {font:550 clamp(.75rem,2.4cqw,.96rem) var(--mono)}
+.syx-lens {position:absolute;height:3px;bottom:-3px;border-radius:4px;background:var(--blue);pointer-events:none}
+.syx-zoom {position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;margin-top:3px}
+.syx-zoom svg,.syx-zoom span {grid-area:1/1}
+.syx-zoom span {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border-radius:10px;
+  padding:3px 8px;
+  background:var(--scene);
+  color:var(--syx-tint);
+  font-size:.875rem;
+  font-weight:610;
+}
+.syx-detail {
+  position:relative;
+  border-radius:7px;
+  overflow:hidden;
+  height:33px;
+  display:flex;
+  outline:1px solid var(--syx-wire);
+}
+.syx-tag {background:var(--sub)}
+.syx-body {background:color-mix(in srgb,var(--syx-tint) 56%,var(--paper))}
+.syx-pad {background:var(--orange)}
+.syx-bytegrid {
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(to left,color-mix(in srgb,var(--paper) 55%,transparent) 1px,transparent 1px);
+}
+.syx-details {gap:clamp(7px,2cqw,19px);justify-content:center;flex-wrap:wrap;color:var(--body);font-size:.86rem;margin-top:12px}
+.syx-details i {width:10px;height:10px;border-radius:3px}
+.syx-details span {gap:5px}
+
+@container syx-view (max-width:480px) {
+  .syx-line,.syx-budget,.syx-equation {font-size:.86rem}
+  .syx-tip,.syx-small,.syx-bytenote,.syx-legend,.syx-addrnote,.syx-bitlabels span,.syx-details,.syx-bypass {font-size:.79rem}
+  .syx .syx-stop,.syx .syx-stop:focus-visible {font-size:.8rem}
+  .syx-action {gap:5px;padding-inline:10px}
+  .syx-budget span {flex-direction:column;gap:3px}
+  .syx-budget i {font-size:.93rem}
+  .syx-budget b {font-size:1.07rem}
+  .syx-count {gap:7px}
+  .syx-machine {margin-block:8px 12px}
+  .syx svg text,.syx-tracks svg text {font-size:13px}
+  .syx-chip {font-size:.87rem}
+  .syx-chip b {font-size:.825rem}
+  .syx-chip::before,.syx-chip::after {width:3px;height:3px}
+}
+@container syx-view (max-width:330px) {
+  .syx-line,.syx-eq,.syx-budget,.syx-action,.syx-equation {font-size:.797rem}
+  .syx-equation,.syx-binding .syx-line span {gap:5px}
+  .syx svg text,.syx .syx-svg-mono,.syx-tracks svg text,.syx .syx-stop,.syx .syx-stop:focus-visible,.syx-tip,.syx-details,.syx-legend,.syx-bytenote,.syx-bitlabels span {font-size:12px}
+  .syx-tip,.syx-budget {gap:5px}
+  .syx-action {padding-inline:7px}
+  .syx-legend {line-height:1.5}
+  .syx-chip,.syx-chip b,.syx-bypass {font-size:.78rem}
+  .syx-block strong {font-size:.74rem}
+  .syx-eq b {font-size:.83rem}
+  .syx-size input {width:37%}
+  .syx-chip::before,.syx-chip::after {display:none}
+}
+.syx[data-still] * {animation:none!important;transition:none!important}
+@media (prefers-reduced-motion: reduce) {
+  .syx * {animation:none!important;transition:none!important}
+}

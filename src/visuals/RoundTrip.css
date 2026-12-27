@@ -1,0 +1,40 @@
+.rtt{width:min(100%,780px);min-width:0;margin:0 auto;padding:4px 0 10px;font-size:14px;line-height:1.45;color:var(--sub);font-variant-numeric:tabular-nums;container-type:inline-size}
+.rtt-controls,.rtt-points{display:grid;gap:clamp(8px,3.5cqw,42px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.rtt-controls label{display:grid;cursor:pointer}
+.rtt-controls label span,.rtt-strip,.rtt-axis{display:flex;justify-content:space-between;gap:5px;align-items:center;flex-wrap:wrap}
+.rtt-controls label span b{font:550 13px var(--mono);color:var(--ink)}
+.rtt-controls input{width:100%;accent-color:var(--button);height:30px;touch-action:pan-y;cursor:ew-resize}
+.rtt-strip{margin:10px 0 16px;font-size:13px}
+.rtt-strip b{color:var(--blue);font-weight:590}
+.rtt-lanes{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding-right:12px}
+.rtt-names{display:flex;justify-content:space-between;flex-direction:column;font-size:12px;height:137px;margin-top:-8px}
+.rtt-names span{display:grid;justify-items:center;gap:2px}
+.rtt-names svg{height:23px;stroke-width:1.7}
+.rtt-chart{position:relative;min-width:0}
+.rtt-chart svg{overflow:visible;display:block}
+.rtt-chart input{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:119px;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.rtt-chart:has(:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+.rtt-turn,.rtt-point{position:absolute;top:59px;translate:-50% -50%;border-radius:50%;display:grid;place-content:center}
+.rtt-turn{font:520 13px var(--mono);width:24px;height:24px;background:var(--fog);color:var(--quiet)}
+.rtt-turn[data-selected=true]{background:var(--blue-pale);color:var(--blue)}
+.rtt-point{width:13px;height:13px;border:2.5px solid var(--paper);background:var(--blue);box-shadow:0 0 0 1px var(--blue),0 2px 12px color-mix(in srgb,var(--blue) 40%,transparent)}
+.rtt-axis{font:12px var(--mono);margin-top:6px}
+.rtt-points{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:18px auto 12px}
+.rtt-points button{background:none;color:var(--sub);border-radius:11px;padding:8px 0;cursor:pointer;display:grid;justify-items:center;gap:4px;font-size:13px}
+.rtt-points button:disabled{cursor:auto}
+.rtt-points span{font:550 14px var(--mono)}
+.rtt-points button:enabled:hover{background:var(--hover)}
+.rtt-points button[aria-pressed=true]{background:var(--blue-pale);color:var(--blue)}
+.rtt-math{display:flex;justify-content:center;gap:7px;align-items:center;flex-wrap:wrap;padding:9px 0}
+.rtt-math span:first-child{color:var(--blue)}
+.rtt-math span+span{color:var(--green)}
+.rtt-math strong{font:600 17px var(--mono);color:var(--ink)}
+.rtt p{margin:4px auto 0;font-size:13px;line-height:1.65;max-width:42em;text-align:center}
+@container(max-width:470px){
+ .rtt-controls label span{flex-direction:column;font-size:12px;gap:2px}
+ .rtt-points button,.rtt-strip,.rtt-math,.rtt-points span,.rtt p{font-size:12px}
+ .rtt-math{gap:4px}.rtt-math strong{font-size:14px}
+ .rtt-lanes{grid-template-columns:40px minmax(0,1fr);gap:7px}
+ .rtt-turn{font-size:11px;width:18px;height:18px}
+ .rtt-points{gap:1px}
+}

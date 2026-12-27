@@ -1,0 +1,238 @@
+/* Shared scale, live controls, and readouts for chapter 5. */
+.o5{
+  container:o5 / inline-size;width:100%;min-width:0;
+  --o5-hue:var(--blue);--o5-line:color-mix(in srgb,var(--sub) 22%,transparent);
+  --o5-track:color-mix(in srgb,var(--sub) 10%,transparent);
+  --o5-tween:var(--o5-d) cubic-bezier(.22,.76,.2,1);
+  font:480 14px/1.4 var(--ui);font-variant-numeric:tabular-nums;color:var(--sub)
+}
+.o5-view{width:min(100%,715px);margin:0 auto;display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.o5 b,.o5 strong{font-weight:620;color:var(--ink)}
+.o5 button{font:inherit;color:inherit;min-width:0;position:relative;border-radius:7px;padding:0}
+.o5 button:is([aria-current],:enabled:hover){background-color:color-mix(in srgb,var(--o5-hue) 8%,transparent)}
+.o5 button:focus-visible{z-index:2;outline-offset:1px}
+.o5 button[aria-current]{color:var(--o5-hue)}
+.o5-head,.o5-foot,.o5-adjust{display:flex;align-items:center;gap:5px clamp(10px,2cqi,20px);flex-wrap:wrap}
+.o5-head,.o5-foot{justify-content:space-between;min-height:30px}
+.o5-foot{border-top:1px solid var(--o5-line);padding-top:13px;font-size:13px}
+.o5-foot>span{max-width:100%}
+.o5 .o5-eq{font:500 clamp(14px,2.6cqi,18px)/1.35 var(--mono);color:var(--body)}
+.o5-eq b{color:var(--blue);font-size:1.12em}
+.o5-adjust{gap:8px;max-width:100%;font-size:13px;white-space:nowrap;flex-wrap:nowrap}
+.o5-adjust b{min-width:2ch;text-align:right}
+.o5-adjust input{height:30px;min-width:45px;width:clamp(70px,18cqi,152px);accent-color:var(--button);touch-action:pan-y}
+.o5-key:before{content:"";display:inline-block;width:9px;height:9px;vertical-align:1px;margin-right:6px;border-radius:3px;background:var(--o5-hue)}
+.o5 .o5-ring:before{border:2px solid var(--purple);background:none;border-radius:50%}
+
+/* Two pointers, with a draggable write destination. */
+.o5-alias{width:min(100%,484px);margin:auto;display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.o5-alias button{display:flex;align-items:center;justify-content:center;gap:12px}
+.o5-alias button:nth-child(-n+2){width:85%;min-height:34px;color:var(--o5-hue)}
+.o5-alias button:nth-child(2){--o5-hue:var(--orange)}
+.o5-alias button[data-drag=true]{touch-action:none;cursor:grab;user-select:none}
+.o5-alias button[data-drag=true]:active{cursor:grabbing}
+.o5-alias button:nth-child(-n+2) b{color:inherit;font:630 19px/1 var(--mono)}
+.o5-alias svg{grid-column:1/-1;width:100%;height:66px;overflow:visible}
+.o5-alias path{fill:none;vector-effect:non-scaling-stroke;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.o5-alias button:nth-last-child(-n+2){width:75%;background:var(--paper);min-height:48px;border:1px solid var(--o5-line)}
+.o5-alias button[aria-pressed=true]{border-color:var(--orange)}
+.o5-alias button[data-over=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--orange) 25%,transparent)}
+.o5-alias button b,.o5-reads b{font:620 21px/1.4 var(--mono)}
+.o5-reads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.o5-reads button{display:grid;gap:5px;padding:5px 0}
+.o5-reads button[aria-current] b{color:var(--blue)}
+
+/* Signed inputs share a zero baseline. The optional last row holds prefixes. */
+.o5-fold{display:grid;width:min(100%,590px);margin:0 auto}
+.o5-fold>button{display:grid;gap:6px;padding:6px 0;text-align:center;font:500 13px/1.45 var(--mono)}
+.o5-fold>button[data-neg=true]{--o5-hue:var(--orange)}
+.o5-stick{height:135px;position:relative;display:block}
+.o5-stick:before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--edge)}
+.o5-stick i{
+  position:absolute;left:50%;transform:translateX(-50%);width:48%;max-width:54px;
+  background:color-mix(in srgb,var(--o5-hue) 16%,var(--paper));
+  border:1px solid color-mix(in srgb,var(--o5-hue) 55%,transparent);border-bottom:none;
+  border-radius:5px 5px 0 0;transition:height var(--o5-tween),background var(--o5-tween)
+}
+.o5-fold>button[data-done=true] i{background:var(--o5-hue)}
+.o5-stick i[data-drag=true]{cursor:ns-resize;touch-action:none;user-select:none}
+.o5-stick i[data-drag=true]:after{content:"";position:absolute;inset:-6px -3px}
+.o5-stick i[data-drag=true]:active{transition:none}
+.o5-fold>button[data-neg=true] i{border-radius:0 0 5px 5px;border-block-width:0 1px}
+.o5-fold>button>b{font-size:17px}
+.o5-fold>button[aria-current]>b{color:var(--o5-hue)}
+.o5-fold strong{padding-top:7px;border-top:1px solid var(--o5-line);color:var(--green)}
+.o5-empty{display:grid;gap:15px;justify-items:center;align-content:center;height:155px;font-size:18px}
+.o5-empty button{color:var(--blue);font-size:14px;padding:6px 12px}
+
+/* Each colored square is one byte read by strlen. */
+.o5-scan{width:min(100%,495px);margin-inline:auto}
+.o5-scan>*{display:grid;width:100%;align-items:center;gap:clamp(2px,.8cqi,6px);text-align:center;min-height:29px}
+.o5-scan>div{font-size:13px;padding-bottom:4px}
+.o5-scan>div>b{font:560 16px/1.4 var(--mono)}
+.o5-scan>div>b:last-of-type{color:var(--orange)}
+.o5-scan>button{font:500 13px/1.4 var(--mono)}
+.o5-scan>button>i{height:20px;border-radius:4px;background:var(--o5-track);transition:background var(--o5-tween)}
+.o5-scan>button>i:last-of-type{--o5-hue:var(--orange)}
+.o5-scan>button>i[data-lit=true]{background:color-mix(in srgb,var(--o5-hue) 53%,var(--paper))}
+.o5-scan>button[aria-current]>i[data-lit=true]{background:var(--o5-hue)}
+.o5-reuse{color:var(--green);background:color-mix(in srgb,var(--green) 6%,transparent);border-radius:4px}
+.o5-scan>[aria-current] b{color:var(--blue)}
+
+/* Calls/checks and stores: count discrete events against a common capacity. */
+.o5-memory{display:grid;margin:8px auto;width:min(100%,550px);gap:clamp(2px,1.1cqi,8px)}
+.o5-memory button{display:grid;gap:9px;color:var(--body);text-align:center}
+.o5-memory button small,.o5-slots button span{font:520 13px/1.5 var(--mono)}
+.o5-memory b,.o5-slots button b{display:block;background:var(--paper);border-radius:7px;border:1px solid var(--o5-line);font:570 21px/2.25 var(--mono)}
+.o5-memory button[data-out=true]{--o5-hue:var(--red)}
+.o5-memory button[data-out=true] b{color:var(--red);border:1px dashed var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)}
+.o5-memory button[aria-current] b,.o5-slots button[aria-current] b{
+  color:var(--o5-hue);border-color:var(--o5-hue);
+  box-shadow:inset 0 0 0 1px var(--o5-hue);background:color-mix(in srgb,var(--o5-hue) 11%,var(--paper))
+}
+.o5-memory button[data-off=true]{opacity:.54}
+.o5-counts{display:grid;gap:8px}
+.o5-counts>div{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4em;align-items:center;gap:9px;min-height:22px}
+.o5-counts>div>span:nth-child(2){display:grid;gap:4px}
+.o5-counts i{height:13px;border-radius:4px;background:var(--o5-track);transition:background var(--o5-tween)}
+.o5-counts i[data-lit=true]{background:var(--o5-hue)}
+.o5-counts>div>b{text-align:right;color:var(--o5-hue)}
+.o5-bank{display:grid;gap:7px}
+.o5-bank>div{display:grid;align-items:center;gap:clamp(2px,.9cqi,8px);grid-template-columns:4.2em repeat(5,minmax(0,1fr))}
+.o5-bank>div:first-child>button{font:510 13px/2.5 var(--mono)}
+.o5-bank>div:first-child>button:enabled{text-decoration:underline dotted;text-underline-offset:4px}
+.o5-bank>div:first-child>button[aria-pressed=true]{color:var(--blue);font-weight:680;background:var(--blue-pale)}
+.o5-bank .o5-box{
+  font:550 clamp(15px,2.9cqi,19px)/2.6 var(--mono);background:var(--paper);
+  border:1px solid transparent;transition:background var(--o5-tween),box-shadow var(--o5-tween)
+}
+.o5-bank .o5-box:last-child{border:1px dashed var(--edge)}
+.o5-bank .o5-box[data-target=true]{border:1px solid var(--o5-hue);box-shadow:inset 0 0 0 1px var(--o5-hue)}
+.o5-bank .o5-box[data-target=true] b{display:block;color:var(--o5-hue);animation:o5-pop var(--o5-tween)}
+.o5-bank .o5-box[aria-current]{background-color:color-mix(in srgb,var(--o5-hue) 15%,var(--paper))}
+.o5-bank .o5-box[aria-current]:after{
+  content:"";position:absolute;bottom:4px;left:50%;margin-left:-8px;background:var(--o5-hue);width:16px;height:3px;border-radius:2px
+}
+.o5-bank>div:not(:first-child)>span{color:var(--o5-hue)}
+
+/* All three constraints use the same horizontal CPE scale. */
+.o5-bounds>*{display:grid;grid-template-columns:70px minmax(0,1fr) 56px;gap:12px;align-items:center;width:100%;text-align:left}
+.o5-bounds>div{font-size:13px;margin-bottom:4px}
+.o5-bounds>div>span:nth-child(2){display:flex;justify-content:space-between}
+.o5-bounds>:is(button,div)>:last-child{text-align:right;padding-right:5px}
+.o5-bounds button{height:48px}
+.o5-bounds button>span:first-child{padding-left:5px}
+.o5-bounds button>span:nth-child(2){
+  display:grid;gap:4px;border-inline:1px solid var(--o5-line);
+  background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),var(--o5-track) calc(25% - 1px) 25%)
+}
+.o5-bounds button i{background:var(--o5-hue);border-radius:0 3px 3px 0;height:7px;transition:width var(--o5-tween),opacity var(--o5-tween)}
+.o5-bounds button[aria-current]>b{color:var(--blue)}
+
+/* A solid marker is the outcome. A hollow marker is the prediction. */
+.o5-wave{display:grid;grid-template-columns:37px minmax(0,1fr);margin:28px 0 35px;height:139px}
+.o5-wave>div{position:relative}
+.o5-wave>div:first-child span{position:absolute;transform:translateY(-50%);top:20%;left:0}
+.o5-wave>div:first-child span+span{top:80%}
+.o5-wave>div+div{display:grid}
+.o5-wave svg{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.o5-wave path{vector-effect:non-scaling-stroke;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.o5-wave path:first-child{stroke-width:1}
+.o5-wave button>*{position:absolute;left:50%;transform:translate(-50%,-50%);display:block}
+.o5-wave button>span{top:-10px;font-family:var(--mono)}
+.o5-wave button i,.o5-wave button b{border-radius:50%}
+.o5-wave button i{width:11px;height:11px;background:var(--blue);box-shadow:0 0 0 2px var(--scene);z-index:1}
+.o5-wave button b{width:21px;height:21px;background:var(--scene);border:2px solid var(--purple);animation:o5-fade var(--o5-tween)}
+.o5-wave button strong{top:calc(100% + 17px);font-family:var(--mono);color:var(--green)}
+.o5-wave button em{top:50%;color:var(--red);font:550 21px/1 var(--ui);background:var(--scene);border-radius:50%;width:22px}
+.o5-wave button[data-miss=true] strong{color:var(--red)}
+.o5-wave button[data-miss=true]:before{content:"";position:absolute;left:50%;top:20%;height:60%;border-left:1px dashed var(--red)}
+.o5-wave+.o5-foot .o5-eq{margin-left:auto}
+.o5-wave+.o5-foot{justify-content:flex-start}
+.o5-wave+.o5-foot .o5-key:before{border-radius:50%}
+
+/* A physical address row above a schedule of the actual pending reads. */
+.o5-slots{display:grid;width:min(100%,570px);margin:-9px auto 0}
+.o5-slots svg{width:100%;height:53px}
+.o5-slots>div{display:grid}
+.o5-slots button{display:grid;gap:3px;margin-inline:2px}
+.o5-slots button b{font-size:15px;line-height:2}
+.o5-slots button[data-seen=true]:not([aria-current]) b{background:var(--blue-pale);color:var(--blue)}
+.o5-requests{display:grid}
+.o5-requests button{
+  display:grid;grid-template-columns:32px minmax(0,1fr) 66px;gap:10px;align-items:center;
+  font:520 13px/1 var(--mono);height:25px
+}
+.o5-requests button b{text-align:right;font-weight:520}
+.o5-requests button span+span{
+  display:block;height:100%;position:relative;border-inline:1px solid var(--o5-line);
+  background:repeating-linear-gradient(to right,transparent 0 calc(100% / 6 - 1px),var(--o5-line) calc(100% / 6 - 1px) calc(100% / 6))
+}
+.o5-requests i{
+  display:block;position:absolute;top:5px;bottom:5px;border-radius:4px;
+  background:color-mix(in srgb,var(--blue) 62%,var(--paper));transition:width var(--o5-tween),left var(--o5-tween)
+}
+.o5-requests button[aria-current] i{background:var(--blue)}
+.o5-requests i.o5-ghost{opacity:.18}
+.o5-scale{display:grid;grid-template-columns:32px minmax(0,1fr) 66px;gap:10px;font-size:12px;text-align:center;margin-top:5px}
+.o5-scale>span:nth-child(2){display:flex;justify-content:space-between;font-family:var(--mono)}
+.o5-scale>span:nth-child(2)>span{display:flex;justify-content:center;width:0;white-space:nowrap}
+.o5-scale>span:last-child{text-align:right;white-space:nowrap}
+
+/* Before and after preserve the same millisecond scale; the gap is time saved. */
+.o5-profile>*{display:grid;width:100%;min-height:31px;grid-template-columns:1.14fr repeat(4,1fr);align-items:center;text-align:right;gap:5px}
+.o5-profile>div{font-size:13px}
+.o5-profile>*>span:first-child{text-align:left;padding-left:5px}
+.o5-profile>*>span:last-child{padding-right:5px}
+.o5-profile>button[aria-pressed=true]{background:color-mix(in srgb,var(--o5-hue) 9%,transparent)}
+.o5-profile>button[aria-pressed=true]>span:first-child{color:var(--o5-hue);font-weight:640}
+.o5-profile [data-hot=true]{color:var(--o5-hue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.o5-ribbon{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center}
+.o5-ribbon svg{grid-column:2}
+.o5-shares{display:grid;height:114px}
+.o5-shares button{display:grid;grid-template-columns:3em 1fr 5em;gap:8px;align-items:center}
+.o5-shares button b{text-align:right;font-family:var(--mono);font-size:13px}
+.o5-shares button span{height:12px;border-radius:3px;background:var(--o5-track)}
+.o5-shares button i{display:block;height:100%;border-radius:3px;background:var(--o5-hue);transition:width var(--o5-tween)}
+.o5-ribbon svg{height:66px;width:100%;opacity:.23}
+.o5-strip{display:flex;height:24px;border-radius:4px;background:var(--o5-track)}
+.o5-strip:last-child{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--o5-line) 5px 7px)}
+.o5-strip button{height:100%;border-radius:0;background:var(--o5-hue);transition:width var(--o5-tween)}
+.o5-strip button:first-child{border-radius:5px 0 0 5px}
+.o5-strip button:last-child{border-radius:0 5px 5px 0}
+.o5-strip button:enabled:hover{background:var(--o5-hue);filter:brightness(1.1)}
+.o5-strip button[aria-pressed=true]{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--paper) 30%,transparent)}
+
+@keyframes o5-pop{from{transform:translateY(4px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes o5-fade{from{opacity:.25}to{opacity:1}}
+.o5[data-still=true] *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.o5 *{transition:none!important;animation:none!important}}
+@container o5 (max-width:480px){
+  .o5-view{font-size:13px;gap:12px}
+  .o5-head,.o5-foot{gap:5px 10px}
+  .o5-bank>div:first-child>button,.o5-memory button small{font-size:12px}
+  .o5-memory button b{font-size:18px}
+  .o5-bounds>*{grid-template-columns:60px minmax(0,1fr) 47px;gap:6px}
+  .o5-profile>*{gap:2px;font-size:12px}
+  .o5-profile .o5-key:before{margin-right:4px;width:7px;height:7px}
+  .o5-profile>*>span:first-child{padding-left:2px}
+  .o5-requests button,.o5-scale{gap:4px;grid-template-columns:26px minmax(0,1fr) 60px}
+  .o5-scale>span:last-child{font-size:11px}
+  .o5-stick{height:113px}
+  .o5-counts>div{gap:6px}
+  .o5-fold strong{font-size:12px}
+  .o5-wave+.o5-foot .o5-eq{font-size:13px}
+}
+@container o5 (max-width:300px){
+  .o5-profile>*{grid-template-columns:45px 1fr 1fr .9fr .9fr}
+  .o5-profile>*>span:last-child{padding-right:0}
+  .o5-bank>div:first-child>button,.o5-memory button small{font-size:11px}
+  .o5-bank>div{grid-template-columns:49px repeat(5,minmax(0,1fr))}
+  .o5-slots button b{font-size:13px}
+  .o5-slots button{margin-inline:1px}
+  .o5-fold>button>b{font-size:15px}
+  .o5-adjust{gap:5px}
+  .o5-adjust input{width:66px}
+  .o5-bounds>div{font-size:12px}
+  .o5-wave{grid-template-columns:31px minmax(0,1fr)}
+}

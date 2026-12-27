@@ -1,0 +1,216 @@
+/* Each coordinate counts completed read/add/write instructions only. */
+.cmx-counter, .cmx-locks {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px,6cqw,60px);
+  margin-inline: auto;
+  max-width: 740px;
+}
+.cmx-counter { grid-template-columns: minmax(0,1.5fr) minmax(196px,1fr) }
+.cmx-progress { padding: 34px 48px 0 35px }
+.cmx-plane { position: relative; height: clamp(169px,28cqw,211px) }
+.cmx-ax-x, .cmx-ax-y, .cmx-tick-x, .cmx-tick-y {
+  white-space: nowrap;
+  position: absolute;
+  color: var(--cmx-slate);
+}
+.cmx-ax-x,.cmx-ax-y { font-weight: 650; font-family: var(--mono) }
+.cmx-ax-x { bottom: 0; right: -17px; transform: translate(100%,50%); color: var(--cmx-sky) }
+.cmx-ax-y { top: -14px; left: 0; transform: translate(-50%,-100%); color: var(--cmx-jade) }
+.cmx-tick-x { bottom: -15px; transform: translate(-50%,100%) }
+.cmx-tick-y { left: -15px; transform: translate(-100%,50%) }
+.cmx-line-x, .cmx-line-y { position: absolute; background: color-mix(in srgb,var(--cmx-frame) 45%,transparent) }
+.cmx-line-x { width: 100%; height: 1px; left: 0 }
+.cmx-line-y { width: 1px; height: 100%; bottom: 0 }
+.cmx-guides:first-of-type span:is(.cmx-line-x,.cmx-line-y) { background-color: var(--cmx-frame) }
+.cmx-zone,.cmx-zone-label i {
+  background: color-mix(in srgb,var(--cmx-amber) 9%,var(--cmx-paper));
+  border: 1px dashed color-mix(in srgb,var(--cmx-amber) 67%,transparent);
+}
+.cmx-zone {
+  position: absolute;
+  inset: 16.6667%;
+  border-radius: 9px;
+  transition: background-color .25s;
+}
+.cmx-zone[data-danger=true] { background: color-mix(in srgb,var(--cmx-amber) 18%,var(--cmx-paper)) }
+.cmx-stride {
+  position: absolute;
+  transform: translate(-1.5px,0);
+  background: var(--cmx-jade);
+  transition: height var(--cmx-time) var(--cmx-ease),width var(--cmx-time) var(--cmx-ease);
+}
+.cmx-stride[data-x=true] { transform: translate(0,1.5px); background: var(--cmx-sky) }
+.cmx-dot,.cmx-cursor {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%,50%);
+  border-radius: 50%;
+}
+.cmx-dot { width: 32px; height: 32px; touch-action: manipulation }
+span.cmx-dot { pointer-events: none }
+.cmx-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cmx-frame);
+}
+button.cmx-dot::after {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--cmx-slate);
+  background: var(--cmx-paper);
+}
+button.cmx-dot:hover { background: color-mix(in srgb,var(--cmx-sky) 13%,transparent) }
+.cmx-cursor {
+  pointer-events: none;
+  color: var(--cmx-sky);
+  width: 19px;
+  height: 19px;
+  border: 3px solid var(--cmx-paper);
+  background: currentColor;
+  box-shadow: 0 0 0 1px currentColor, 0 3px 8px #0a2d5227;
+  transition: left var(--cmx-time) var(--cmx-ease), bottom var(--cmx-time) var(--cmx-ease), color .25s;
+}
+.cmx-cursor[data-danger=true] { color: var(--cmx-amber) }
+.cmx-zone-label { margin: 48px -32px 0; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--cmx-slate); font-size: .94em }
+.cmx-zone-label i { width: 15px; height: 14px; border-radius: 3px }
+.cmx-counter-body { min-width: 0 }
+.cmx-shared { color: var(--ink); font-weight: 570 }
+.cmx-shared b { font-size: 2.4em; letter-spacing: -.045em; line-height: 1.2 }
+.cmx-shared b[data-write=true] { animation: cmx-count-in var(--cmx-time) var(--cmx-ease) }
+@keyframes cmx-count-in { from { color: var(--cmx-jade); transform: translateY(5px) } }
+.cmx-permit { display: flex; align-items: center; gap: 6px; margin-block: 11px 17px; color: var(--cmx-slate) }
+.cmx-permit[data-locked=true] { color: var(--cmx-amber) }
+.cmx-permit b + span { margin-left: auto }
+.cmx-registers { display: grid; gap: 8px; margin-bottom: 14px }
+.cmx-register {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px,1.6cqw,12px);
+  color: var(--cmx-ink);
+  border: 1px solid color-mix(in srgb,var(--cmx-ink) 18%,var(--cmx-paper));
+  border-radius: 12px;
+  height: 53px;
+  padding: 0 clamp(10px,2cqw,18px);
+  background: var(--cmx-paper);
+  box-shadow: var(--cmx-shadow);
+}
+.cmx-register:is(:hover,[data-active=true]) {
+  border-color: var(--cmx-ink);
+  background: color-mix(in srgb,var(--cmx-ink) 8%,var(--cmx-paper));
+}
+.cmx-register b:first-child { font-size: 1.2em }
+.cmx-register > span { font-size: .95em }
+.cmx-register b:last-child { margin-left: auto; color: var(--ink) }
+
+/* A lock is a square. A thread is a circle. Direction carries the meaning
+   even when all four edges share the same deadlock color. */
+.cmx-locks { grid-template-columns: minmax(0,1fr) clamp(170px,26cqw,200px) }
+.cmx-resource {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 400/250;
+  width: 100%;
+  margin-inline: auto;
+}
+.cmx-arcs { position: absolute; width: 100%; height: 100%; overflow: visible; pointer-events: none }
+.cmx-arcs g { color: var(--cmx-ink); transition: color .25s; animation: cmx-edge var(--cmx-time) var(--cmx-ease) }
+.cmx-arcs path:first-child { stroke: currentColor; stroke-width: 2.4px; fill: none }
+.cmx-arcs g[data-wait=true] path:first-child { stroke-dasharray: 5 5 }
+.cmx-arcs path:last-child { fill: currentColor }
+@keyframes cmx-edge { from { opacity: 0 } }
+.cmx-thread,.cmx-lock,.cmx-lock-status {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transform: translate(-50%,-50%);
+  font-size: clamp(.75rem,3.5cqw,1rem);
+  line-height: 1.3;
+}
+.cmx-thread,.cmx-lock {
+  background: var(--cmx-paper);
+  color: var(--cmx-ink);
+  border: 1.5px solid color-mix(in srgb,var(--cmx-ink) 60%,var(--cmx-paper));
+  box-shadow: var(--cmx-shadow);
+  gap: clamp(1px,1.2cqw,5px);
+}
+.cmx-thread { width: clamp(46px,17cqw,78px); aspect-ratio: 1; border-radius: 50% }
+.cmx-lock { width: min(23%,96px); aspect-ratio: 1.26; border-radius: 14px }
+.cmx-thread[data-active=true],.cmx-thread:hover,.cmx-lock:hover {
+  box-shadow: inset 0 0 0 1px currentColor,var(--cmx-shadow);
+  background: color-mix(in srgb,var(--cmx-ink) 7%,var(--cmx-paper));
+}
+.cmx-lock > b, .cmx-thread > b { display: inline-flex; align-items: center; gap: .25em; font-size: 1.2em }
+.cmx-lock-status { top: 50%; left: 50%; color: var(--cmx-slate); white-space: nowrap }
+.cmx-lock-status[data-deadlock=true] { color: var(--cmx-rose); font-size: clamp(.92rem,5cqw,1.4rem) }
+.cmx-schedule { display: grid; gap: clamp(16px,3.2cqw,26px); color: var(--cmx-slate) }
+.cmx-orders,.cmx-key { display: grid; gap: 7px }
+.cmx-order { display: flex; align-items: center; gap: 7px; color: var(--ink) }
+.cmx-order > b { margin-right: 7px }
+.cmx-order > svg { color: var(--cmx-jade) }
+.cmx-order > span { display: inline-flex; align-items: center; gap: 7px; color: var(--cmx-slate) }
+.cmx-order span b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 31px;
+  border-radius: 7px;
+  background: var(--cmx-paper);
+  border: 1px solid var(--strong-line);
+  transition: background-color .2s, border-color .2s;
+}
+.cmx-order span b[data-held=true] {
+  color: var(--cmx-sky);
+  border-color: var(--cmx-sky);
+  background: color-mix(in srgb,var(--cmx-sky) 11%,var(--cmx-paper));
+}
+.cmx-order span b[data-wait=true] { color: var(--cmx-amber); border: 1px dashed var(--cmx-amber) }
+.cmx-key > span { display: inline-flex; align-items: center; gap: 10px }
+.cmx-key i { position: relative; display: inline-block; border-top: 2px solid var(--cmx-sky); color: var(--cmx-sky); width: 28px }
+.cmx-key > span + span i { border-top: 2px dashed var(--cmx-amber); color: var(--cmx-amber) }
+.cmx-key i::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -1px;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-left: 8px solid currentColor;
+  border-right: none;
+}
+@container cmx (max-width: 530px) {
+  .cmx-counter,.cmx-locks { grid-template-columns: minmax(0,1fr); gap: 17px }
+  .cmx-resource { max-width: 395px }
+  .cmx-progress { width: min(100%,380px); margin-inline: auto }
+  .cmx-counter-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 7px }
+  .cmx-permit { margin: 0; gap: 5px }
+  .cmx-shared { justify-content: flex-start; gap: 9px }
+  .cmx-shared b { font-size: 1.9em }
+  .cmx-registers,.cmx-counter .cmx-dial { grid-column: 1/-1; margin: 0 }
+  .cmx-registers { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cmx-register { padding-inline: 8px; height: 44px; gap: 6px }
+  .cmx-schedule { grid-template-columns: auto auto; gap: 10px; justify-content: space-evenly; align-items: center }
+  .cmx-orders { grid-row: 1/3 }
+  .cmx-order { gap: 5px }
+  .cmx-order > b { margin-right: 1px }
+  .cmx-order > span { gap: 5px }
+  .cmx-key i { width: 23px }
+}
+@container cmx (max-width: 325px) {
+  .cmx-progress { padding-right: 40px }
+  .cmx-ax-x { right: -13px }
+  .cmx-shared,.cmx-permit { font-size: .75rem }
+  .cmx-register { padding-inline: 6px; font-size: .75rem; gap: 4px }
+  .cmx-order span b { width: 26px; height: 26px }
+  .cmx-order > svg { width: 13px }
+  .cmx-key { font-size: .75rem }
+  .cmx-key > span { gap: 6px }
+  .cmx-key i { width: 17px }
+  .cmx-thread, .cmx-lock { border-width: 1px }
+  .cmx-lock { border-radius: 10px }
+}

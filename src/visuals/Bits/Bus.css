@@ -1,0 +1,79 @@
+.bl-board {margin: 0 auto; width: min(100%, 740px)}
+.bl-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  font: 520 clamp(13px, 2.6cqw, 17px)/1.4 var(--ui);
+  color: var(--sub);
+  animation: bl-in .3s ease;
+  margin-bottom: 13px;
+}
+.bl-path i {width: 1px; height: 1em; margin: 0 .56em; background: var(--bl-border)}
+.bl-path span {color: var(--green)}
+.bl-path strong {font-weight: 660; color: var(--blue)}
+.bl-path b {font: 590 1em var(--bl-mono); color: var(--ink)}
+.bl-bus {position: relative; width: 100%; height: clamp(256px, 48cqw, 302px)}
+.bl-bus-traces {position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible}
+.bl-bus-traces path {vector-effect: non-scaling-stroke}
+.bl-packet {stroke: var(--green); stroke-dasharray: 6 100; animation: bl-shift calc(1.15s * var(--bl-time)) ease-in-out 2 both}
+@keyframes bl-shift {
+  0% {stroke-dashoffset: 6; opacity: 0}
+  12%, 84% {opacity: 1}
+  100% {stroke-dashoffset: -100; opacity: 0}
+}
+.bl-bus-name {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 500 clamp(11px, 2cqw, 13px) var(--ui);
+  color: var(--sub);
+}
+.bits-lab .bl-device {
+  position: absolute;
+  width: 32%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--sub);
+  transform: translateX(-50%);
+  border-radius: 12px;
+  transition: color .3s;
+}
+.bits-lab .bl-device-cpu, .bits-lab .bl-device-memory {bottom: 65.6%; flex-direction: column-reverse}
+.bl-device-cpu {left: 25%}
+.bl-device-memory {left: 75%}
+.bl-device-keyboard, .bl-device-disk, .bl-device-display {top: 65.6%}
+.bl-device-keyboard {left: calc(100% / 6)}
+.bl-device-disk {left: 50%}
+.bl-device-display {left: calc(500% / 6)}
+.bits-lab .bl-device[data-path=start] {color: var(--green)}
+.bits-lab .bl-device[data-path=end] {color: var(--blue)}
+.bl-hardware {
+  width: auto;
+  height: clamp(43px, 10cqw, 62px);
+  max-width: 100%;
+  transition: transform .34s var(--bl-spring);
+  filter: drop-shadow(0 1.5px 1.5px #20304b10);
+}
+.bl-hardware text {font-family: var(--bl-mono); text-anchor: middle; font-weight: 610}
+.bl-housing {fill: color-mix(in srgb, currentColor 10%, var(--paper))}
+.bl-device[data-path] .bl-hardware {transform: scale(1.05)}
+.bl-device[data-reused] .bl-hardware {animation: bl-reuse .62s ease-in-out}
+@keyframes bl-reuse {
+  0%, 100% {transform: scale(1.05)}
+  48% {transform: scale(1.14); color: var(--green)}
+}
+.bl-device:not(:disabled):hover .bl-hardware {transform: scale(1.12)}
+.bl-device > div {display: flex; align-items: baseline; justify-content: center; gap: .55em; font-size: clamp(12px, 2.35cqw, 15px)}
+.bl-device strong {font-weight: 620}
+.bl-device span {color: var(--sub); font: 490 .93em/1.35 var(--bl-mono); animation: bl-in .3s var(--bl-spring)}
+@container bl (max-width: 480px) {
+  .bl-device > div {flex-direction: column; align-items: center; gap: 2px}
+  .bl-bus {height: 284px}
+  .bl-hardware {height: 47px}
+  .bl-path {gap: .34em}
+  .bl-path i {margin-inline: .25em}
+}

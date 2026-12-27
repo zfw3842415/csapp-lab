@@ -1,0 +1,10 @@
+.exp-ink{display:block;flex:none;width:100%;aspect-ratio:260 / 118;background:var(--scene);font:500 14px var(--mono);overflow:hidden}
+.exp-ink>g{transition:translate .4s var(--ease-out)}
+.feature-item:is(:hover,:focus-visible) .pt-rise{translate:0 -6px}
+.feature-item:is(:hover,:focus-visible) .pt-bit{animation:pt-bit .95s ease-in-out}
+.feature-item:is(:hover,:focus-visible) .pt-wave{stroke-dasharray:6 3;animation:pt-wave .95s linear infinite}
+@keyframes pt-bit{50%{translate:0 20px}}
+@keyframes pt-wave{to{stroke-dashoffset:-36}}
+.review-pages{display:flex;gap:7px 16px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.review-pages>.page-button{padding-inline:0}
+@media(prefers-reduced-motion:reduce){.exp-ink *{animation:none!important;transition:none!important}}

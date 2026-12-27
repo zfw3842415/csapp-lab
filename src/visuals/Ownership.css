@@ -1,0 +1,192 @@
+.ow-lab {
+  width:min(100%,780px);
+  min-width:0;
+  min-height:280px;
+  margin-inline:auto;
+  container:ow / inline-size;
+  color:var(--body);
+  font-size:.92rem;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums;
+  --ow-wire:color-mix(in srgb,var(--edge) 84%,var(--paper));
+  --ow-wash:color-mix(in srgb,var(--blue) 9%,transparent);
+  --ow-glaze:inset 0 1px 0 #ffffffa6,inset 0 -1px 1px #162d5e12,0 2px 4px #233a5a0c;
+}
+.dark .ow-lab {--ow-glaze:inset 0 1px 0 #ffffff22,inset 0 -1px 1px #0002,0 2px 4px #0001}
+.ow-lab svg {display:block;flex:none}
+.ow-lab svg text {font:500 12px var(--mono);fill:var(--sub)}
+.ow-lab b {font-weight:630;color:var(--ink)}
+.ow-row,.ow-dial,.ow-axis,.ow-root,.ow-lock,.ow-output,.ow-output span {
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+.ow-row,.ow-axis,.ow-output {justify-content:space-between}
+.ow-row {min-height:36px}
+.ow-row,.ow-output {white-space:nowrap}
+.ow-dial {flex:1;min-width:0}
+.ow-dial b,.ow-code,.ow-output i {font-family:var(--mono)}
+.ow-dial b,.ow-sum b {color:var(--blue)}
+.ow-dial input {min-width:0;width:clamp(65px,36%,254px);height:36px;touch-action:pan-y;accent-color:var(--blue);cursor:ew-resize}
+.ow-sum {margin-top:10px;flex-wrap:wrap}
+.ow-sum button {border-radius:8px}
+.ow-sum button:not(:disabled):hover {color:var(--blue)}
+.ow-axis {font-size:.81rem;color:var(--sub);margin:10px 0 0}
+.ow-times {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:2px 10px 0 32px;
+}
+.ow-times button {
+  display:grid;
+  justify-items:center;
+  margin:0 1px;
+  font:570 .84rem var(--mono);
+  color:var(--sub);
+  padding:4px 0;
+  gap:6px;
+  border-radius:5px;
+}
+.ow-times button[aria-pressed=true],.ow-times button:not(:disabled):hover {color:var(--blue);background:var(--ow-wash)}
+.ow-times i {position:relative;width:100%;height:10px;border-radius:3px;background:color-mix(in srgb,var(--edge) 23%,transparent)}
+.ow-times i span {position:absolute;inset-block:0;background:var(--blue);border-radius:3px}
+
+/* Reachability and heap slots share the same object letters. */
+.ow-root select {
+  min-height:36px;
+  padding:4px 9px;
+  border:1px solid var(--strong-line);
+  color:var(--blue);
+  font-weight:560;
+  border-radius:10px;
+  background:var(--paper);
+  box-shadow:var(--ow-glaze);
+}
+.ow-map,.ow-bind {position:relative;margin-top:6px}
+.ow-node {
+  --ow-c:var(--sub);
+  position:absolute;
+  display:grid;
+  place-items:center;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  font:650 1.02rem/1 var(--mono);
+  background:var(--paper);
+  color:var(--ow-c);
+  border:1.5px solid color-mix(in srgb,var(--ow-c) 63%,var(--paper));
+  box-shadow:var(--ow-glaze);
+  transition:background .36s,color .36s,box-shadow .28s,border-color .28s;
+}
+.ow-node[data-state=root] {--ow-c:var(--blue);border-radius:10px}
+.ow-node[data-state=live] {--ow-c:var(--green);background:color-mix(in srgb,var(--ow-c) 13%,var(--paper))}
+.ow-node[data-state=free],.ow-free {
+  background:repeating-linear-gradient(135deg,var(--paper) 0 4px,var(--fog) 4px 7px);
+  border-style:dashed;
+  color:var(--quiet);
+}
+.ow-node[data-state=free] {text-decoration:line-through}
+.ow-node[aria-current=step],.ow-node:not(:disabled):hover {
+  border-color:var(--ow-c);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--ow-c) 14%,transparent),var(--ow-glaze);
+}
+.ow-objects {position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.ow-probe {position:absolute;top:-5px;width:calc(100%/6 - 2px);height:3px;border-radius:3px;pointer-events:none}
+.ow-objects button {
+  border:1px solid var(--strong-line);
+  padding:7px 0;
+  color:var(--sub);
+  font:560 .86rem var(--mono);
+  border-radius:6px;
+}
+.ow-objects .ow-free {border-style:dashed}
+.ow-objects .ow-live {color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--paper));border-color:color-mix(in srgb,var(--green) 40%,var(--paper))}
+.ow-objects b {color:inherit}
+.ow-objects button:not(:disabled):hover {border-color:var(--blue)}
+
+/* The two endpoints are fixed in virtual space. Their destinations can coincide. */
+.ow-actor,.ow-target {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transform:translateY(-50%);
+  line-height:1.25;
+}
+.ow-actor {left:0;gap:4px;border-radius:12px}
+.ow-lab svg text.ow-action {font:600 .84rem var(--ui);paint-order:stroke;stroke:var(--scene);stroke-width:4px}
+.ow-actor span,.ow-actor small,.ow-target small {font-size:.855rem}
+.ow-actor small,.ow-target small {color:var(--sub)}
+.ow-actor b {
+  display:grid;
+  place-items:center;
+  width:41px;
+  height:41px;
+  font:670 1.12rem var(--mono);
+  color:var(--ow-c);
+  background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--ow-c) 34%,var(--paper));
+  border-radius:50%;
+  box-shadow:var(--ow-glaze);
+  transition:color .32s,background .32s,box-shadow .32s;
+}
+.ow-actor[aria-current=step] b,.ow-actor:not(:disabled):hover b {
+  background:color-mix(in srgb,var(--ow-c) 14%,var(--paper));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ow-c) 13%,transparent),var(--ow-glaze);
+  border-color:var(--ow-c);
+}
+.ow-target {
+  right:4px;
+  gap:3px;
+  height:98px;
+  background:var(--paper);
+  border:1px solid var(--ow-wire);
+  border-radius:13px;
+  box-shadow:var(--ow-glaze);
+  font-weight:560;
+  transition:border-color .3s,background .33s;
+}
+.ow-target[data-on] {
+  border-color:var(--green);
+  background:color-mix(in srgb,var(--green) 7%,var(--paper));
+}
+.ow-target b {font-size:1.2rem;color:var(--green)}
+.ow-object {
+  height:80px;
+  border-radius:9px;
+  box-shadow:var(--ow-glaze),0 5px 0 -1px var(--fog),0 5px 0 0 var(--ow-wire),0 10px 0 -1px var(--fog),0 10px var(--ow-wire);
+}
+.ow-bits {display:flex;width:90%;gap:2px;font:560 .79rem/1.5 var(--mono)}
+.ow-bits i {flex:1;text-align:center;border-radius:3px;font-style:normal;background:var(--fog);color:var(--sub)}
+.ow-bits i[data-high] {background:color-mix(in srgb,var(--green) 16%,var(--paper));color:var(--green)}
+.ow-output {min-height:56px;border-top:1px solid var(--strong-line);padding-top:10px;margin-top:5px}
+.ow-output i {display:inline-grid;place-items:center;min-width:43px;height:43px;border-radius:7px;background:var(--blue-pale);color:var(--blue);font-style:normal}
+.ow-output small {color:var(--body);font-size:.725rem}
+.ow-output span:last-child {gap:4px}
+.ow-lock {color:var(--purple);font-weight:590}
+
+@container ow (max-width:460px) {
+  .ow-row,.ow-axis,.ow-output,.ow-objects button,.ow-actor span,.ow-actor small,.ow-target small,.ow-target span,.ow-times button {font-size:.8rem}
+  .ow-row,.ow-dial,.ow-output,.ow-output span,.ow-root {gap:6px}
+  .ow-lab svg text {font-size:11px}
+  .ow-node {font-size:.92rem}
+  .ow-actor b {width:36px;height:36px}
+  .ow-bits {gap:1px;font-size:.72rem}
+  .ow-target b {font-size:1.04rem}
+  .ow-output i {min-width:34px;height:38px}
+  .ow-lab svg text.ow-action {font-size:.75rem}
+}
+@container ow (max-width:355px) {
+  .ow-output {display:grid;grid-template-columns:1fr auto;row-gap:6px;min-height:78px}
+  .ow-output span:last-child,.ow-output > b {grid-column:1/-1;justify-content:center;text-align:center}
+}
+@container ow (max-width:325px) {
+  .ow-dial input {width:32%;min-width:46px}
+  .ow-row,.ow-output,.ow-axis,.ow-objects button,.ow-target span,.ow-target small,.ow-actor small,.ow-actor span {font-size:12px}
+  .ow-output span,.ow-output {gap:3px}
+  .ow-output i {min-width:39px}
+  .ow-root select {padding-inline:4px}
+  .ow-target {right:3px}
+  .ow-node {font-size:.84rem}
+}
+.ow-lab[data-still] * {transition:none!important}

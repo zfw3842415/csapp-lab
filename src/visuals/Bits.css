@@ -1,0 +1,82 @@
+@import './Bits/Byte.css';
+@import './Bits/Bus.css';
+@import './Bits/Arithmetic.css';
+@import './Bits/Numbers.css';
+
+.bits-lab {
+  container: bl / inline-size;
+  width: 100%;
+  min-width: 0;
+  --bl-border: color-mix(in srgb, var(--edge) 40%, var(--paper));
+  --bl-recess: color-mix(in srgb, var(--edge) 19%, var(--paper));
+  --bl-well: color-mix(in srgb, var(--edge) 9%, var(--paper));
+  --bl-spring: cubic-bezier(.25, 1.22, .4, 1);
+  --bl-mono: var(--mono, ui-monospace, monospace);
+  --bl-green: color-mix(in srgb, var(--green) 86%, var(--ink));
+  --bl-orange: color-mix(in srgb, var(--orange) 88%, var(--ink));
+  --bl-red: color-mix(in srgb, var(--red) 90%, var(--ink));
+  color: var(--ink);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+}
+.bits-lab > div {
+  --green: var(--bl-green);
+  --orange: var(--bl-orange);
+  --red: var(--bl-red);
+  --quiet: var(--sub);
+}
+.bits-lab button {font-family: inherit; line-height: inherit; -webkit-tap-highlight-color: transparent}
+.bits-lab button:disabled {opacity: 1}
+.bits-lab button:focus-visible {z-index: 5; outline-offset: 2px}
+.bits-lab .bl-digit {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border-radius: clamp(6px, 1.6cqw, 12px);
+  position: relative;
+  color: var(--sub);
+  background: var(--paper);
+  border: 1px solid var(--bl-border);
+  box-shadow: 0 1px 2px #1023420c, inset 0 -2px 0 #4862800b;
+  font: 570 clamp(16px, 3.3cqw, 22px)/1 var(--bl-mono);
+  transition: background-color .25s, color .25s, border-color .22s, scale .2s;
+}
+.bits-lab .bl-digit[aria-checked=true] {
+  color: var(--bl-tone);
+  background: color-mix(in srgb, var(--bl-tone) 11%, var(--paper));
+  border-color: color-mix(in srgb, var(--bl-tone) 42%, var(--paper));
+}
+.bits-lab .bl-digit > span {animation: bl-in .3s var(--bl-spring)}
+@media (hover:hover) {
+  .bits-lab .bl-digit:not(:disabled):hover {border-color: var(--bl-tone); color: var(--bl-tone); scale: 1.045}
+}
+.bits-lab .bl-digit:not(:disabled):active {scale: .92}
+.bl-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .34em;
+  font: 510 clamp(14px, 3cqw, 20px)/1.5 var(--bl-mono);
+}
+.bl-equation strong {font-weight: 640; color: var(--blue)}
+.bl-equation small {font: 510 clamp(12px, 2.4cqw, 14px)/1.4 var(--ui); color: var(--sub)}
+.bl-detail {
+  font-size: clamp(12px, 2.2cqw, 14px);
+  font-weight: 500;
+  color: var(--sub);
+}
+.bits-lab[data-still] *, .bits-lab[data-still] *::before, .bits-lab[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+@keyframes bl-in {
+  from {transform: translateY(.22em); opacity: .25}
+  to {transform: translateY(0); opacity: 1}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bits-lab *, .bits-lab *::before, .bits-lab *::after {animation: none !important; transition: none !important}
+}
