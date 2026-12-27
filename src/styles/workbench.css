@@ -379,6 +379,7 @@
 }
 .y86-address input[aria-invalid=true] { border-color: var(--red); }
 .y86-address form button { position: absolute; right: 0; color: var(--sub); width: 32px; height: 32px; display: grid; place-items: center; }
+.y86-address .y86-select { flex: none; }
 .y86-address .choice { width: 72px; }
 .y86-memory .y86-warning { padding: 0 15px; font-size: .8rem; }
 .y86-memory-grid { margin: 0 13px 10px; }

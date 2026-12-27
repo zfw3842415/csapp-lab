@@ -372,7 +372,7 @@
   border:1px solid var(--sio-line);
   font:600 1em var(--mono);
 }
-.sio-select svg { position:absolute; right:3px; pointer-events:none }
+.sio-select svg { position:absolute; width:12px; right:2px; pointer-events:none }
 .sio-triple {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
