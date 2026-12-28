@@ -2,6 +2,8 @@
 
 [打开交互课程](https://zfw3842415.github.io/csapp-lab/) · [Y86-64 工作台](https://zfw3842415.github.io/csapp-lab/#/labs/4.1/workbench) · [存储器山](https://zfw3842415.github.io/csapp-lab/#/mountain) · [实验室](https://zfw3842415.github.io/csapp-lab/#/labs) · [随堂练习](https://zfw3842415.github.io/csapp-lab/#/practice)
 
+在页头点击九点图标可切换课程，或回到 [CS Labs 课程书架](https://zfw3842415.github.io/cs-labs/) 搜索四门课程的小节与实验。
+
 由 [George · @zfw3842415](https://github.com/zfw3842415) 制作。课程按《深入理解计算机系统》原书第 3 版中文版的章节与印刷页码组织，使用独立编写的中文讲解、算例、程序和可操作图解。
 
 ## 从一个问题开始

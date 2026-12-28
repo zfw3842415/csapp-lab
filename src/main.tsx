@@ -1,5 +1,7 @@
+import {CourseSwitcher} from './components/CourseSwitcher'
 import {createRoot} from 'react-dom/client'
 import './index.css'
+import './styles/course-switcher.css'
 import './styles/choices.css'
 import './styles/diagrams.css'
 import './styles/reader.css'
@@ -42,6 +44,8 @@ function ready(){
   if(document.documentElement.hasAttribute('data-course-failed'))return
   if(style)style.media='all'
   document.documentElement.setAttribute('data-app-ready','')
+  const launcher=document.getElementById('cs-launcher')
+  if(launcher)createRoot(launcher).render(<CourseSwitcher cover current="csapp-lab"/>)
   window.addEventListener('hashchange',activate)
   window.addEventListener('course-search',openLookup)
   window.dispatchEvent(new Event('course-ready'))
