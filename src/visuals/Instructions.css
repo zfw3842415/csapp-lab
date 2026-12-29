@@ -97,10 +97,11 @@
 .ix3-wires,.ix3-router {width:100%;overflow:visible;display:block;fill:none;stroke:var(--ix3-stroke);stroke-width:1.4}
 .ix3-wires {height:clamp(40px,8cqw,64px);margin:3px auto 5px}
 .ix3-wires path,.ix3-router path {vector-effect:non-scaling-stroke;stroke-linecap:round}
-.ix3-disasm[data-filled] .ix3-wires > path {stroke:var(--ix3-teal);stroke-dasharray:1;animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
+.ix3-disasm[data-filled] .ix3-wires > path {stroke:var(--ix3-teal);animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
 .ix3-wires .ix3-under {stroke:var(--paper);stroke-width:6}
-.ix3-path {stroke:var(--ix3-ink);stroke-width:2.8;stroke-dasharray:1;animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
-@keyframes ix3-encode {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+.ix3-path {stroke:var(--ix3-ink);stroke-width:2.8;animation:ix3-encode var(--ix3-ms) var(--ix3-ease)}
+/* Reveal the complete wires from the bits down to the bytes as the SVG stretches. */
+@keyframes ix3-encode {from {clip-path:inset(0 0 100%)} to {clip-path:inset(0)}}
 .ix3-mem button > b {width:calc(100% - 3px);border:1px solid var(--strong-line);background:var(--paper);
   color:var(--ix3-teal);box-shadow:var(--ix3-cast);height:43px;display:grid;place-items:center;border-radius:5px}
 .ix3-mem button:is(:first-child,:last-child) > b {color:var(--ix3-hot);background:color-mix(in srgb,currentColor 6%,var(--paper))}

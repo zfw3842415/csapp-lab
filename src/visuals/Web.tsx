@@ -236,10 +236,7 @@ function Tiny(p:Props) {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {paths.map(([from,to,line]) => {
           const path = 'M'+stages[from][1]+' '+stages[from][2]+line
-          return <g key={path}>
-            <path d={path} vectorEffect="non-scaling-stroke"/>
-            <path d={path} vectorEffect="non-scaling-stroke" pathLength="1" data-lit={reached(from,to)}/>
-          </g>
+          return <path key={path} d={path} vectorEffect="non-scaling-stroke" data-lit={reached(from,to)}/>
         })}
       </svg>
       <ArrowUp className="webx-back" size={16} aria-hidden="true"/>

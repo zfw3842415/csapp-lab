@@ -96,7 +96,7 @@ function Address(p:Props){
         <svg width="100%" height="100%" viewBox="0 0 100 256" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <path d={`M0 ${y} H100`} stroke="var(--edge)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"/>
           {row!=null&&<motion.path stroke="currentColor" strokeWidth={2.8} vectorEffect="non-scaling-stroke"
-            initial={{d,pathLength:0}} animate={{d,pathLength:1}}/>}
+            initial={p.reduced?false:{d,opacity:.3}} animate={{d,opacity:1}}/>}
         </svg>
         <span>{row==null?'…':virtual?first+'→'+target:'='}</span>
       </div>

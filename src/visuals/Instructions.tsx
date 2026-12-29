@@ -140,10 +140,10 @@ function Encoding(p:VisualProps) {
         <span>低位</span>
       </div>
       <svg className="ix3-wires" viewBox="0 0 600 68" preserveAspectRatio="none" aria-hidden="true">
-        {[1,2,3,4].map(j=><path key={j} d={wire(j)} pathLength={1}/>)}
+        {[1,2,3,4].map(j=><path key={j} d={wire(j)}/>)}
         {imm&&<g key={pick+'-'+(i>=3)}>
           <path d={wire(pick)} className="ix3-under"/>
-          <path d={wire(pick)} className="ix3-path" pathLength={1}/>
+          <path d={wire(pick)} className="ix3-path"/>
         </g>}
       </svg>
       <div className="ix3-six ix3-mem">

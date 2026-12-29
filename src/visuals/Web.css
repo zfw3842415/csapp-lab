@@ -169,13 +169,11 @@
 .webx-listen {color:var(--wx-jade);font-weight:570;font-size:.93em}
 .webx-path {height:clamp(197px,32cqw,227px);position:relative;margin:10px 0}
 .webx-path>svg:first-child {width:100%;height:100%;position:absolute;inset:0}
-.webx-path path {fill:none;stroke:var(--strong-line);stroke-width:2;stroke-linecap:round}
 .webx-path path[data-lit] {
-  stroke:var(--blue);stroke-width:2.5;stroke-dasharray:1;
-  stroke-dashoffset:1;opacity:0;
-  transition:stroke-dashoffset var(--wx-time) var(--wx-ease),opacity .24s;
+  fill:none;stroke:var(--strong-line);stroke-width:2;stroke-linecap:round;
+  transition:stroke var(--wx-time) var(--wx-ease),stroke-width var(--wx-time) var(--wx-ease);
 }
-.webx-path path[data-lit=true] {stroke-dashoffset:0;opacity:1}
+.webx-path path[data-lit=true] {stroke:var(--blue);stroke-width:2.5}
 .webx-back {
   position:absolute;top:50%;left:12.5%;color:var(--sub);
   transform:translate(-50%,-50%);background:var(--scene)
