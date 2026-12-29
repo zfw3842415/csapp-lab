@@ -19,6 +19,7 @@ export function Dial({ p, field, name, min, max, step = 1, asByte = false }: {
   const button = (up: boolean) => {
     const target = up ? Math.min(n + step, max) : Math.max(n - step, min)
     return p.tune && <button type="button" disabled={target === n} aria-label={(up ? '增大' : '减小') + name}
+      aria-description={'当前为 '+n+(step>1?'，每次调整 '+step:'')}
       onClick={() => p.tune?.({[field]: String(asByte && target > 127 ? target - 256 : target)})}>
       {up ? <Plus size={15}/> : <Minus size={15}/>}
     </button>

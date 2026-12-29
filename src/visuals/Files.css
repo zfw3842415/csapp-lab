@@ -336,7 +336,9 @@
   position:absolute;
   z-index:0;
   top:50%;
-  left:91%;
+  width:max-content;
+  white-space:nowrap;
+  left:min(91%,calc(100% - 2em));
   transform:translate(-50%,-50%);
   color:var(--f10-ink);
   border-radius:6px;

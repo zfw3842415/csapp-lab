@@ -177,7 +177,7 @@ function Channels({p}:{p:P}){
       <div className="f10-bays" style={{'--cols':bytes.length} as CSSProperties}>
         {['内核','RIO','应用'].map((name,i)=><div className="f10-bay" key={name} data-held={i===1 && held}>
           <span>{name}<b>{i===1?single?'未使用':d.buf.length+' B':(i?line(d).length:bytes.length-d.pos)+' B'}</b></span>
-          <div>{bytes.map((_,j)=><i key={j}>·</i>)}</div>
+          <div aria-hidden="true">{bytes.map((_,j)=><i key={j}/>)}</div>
         </div>)}
         {bytes.map((label,i)=>{
           const ch=label==='↵'?'\n':label

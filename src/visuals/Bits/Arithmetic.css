@@ -172,7 +172,10 @@
   border-radius: 100%;
   font: 520 clamp(15px, 3.6cqw, 22px)/1 var(--bl-mono);
 }
-.bits-lab .bl-add-unit button::after {content: ''; position: absolute; inset: -4px}
+.bits-lab .bl-add-unit button::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 38px); height: max(100%, 38px); transform: translate(-50%,-50%);
+}
 .bl-add-unit button:not(:disabled):hover {scale: 1.1; color: var(--purple)}
 .bits-lab .bl-add-cell[data-hot=true] .bl-add-unit button {background: color-mix(in srgb, var(--purple) 12%, var(--paper)); scale: 1.1}
 .bl-carry {

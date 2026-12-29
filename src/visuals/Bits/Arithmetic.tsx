@@ -34,13 +34,14 @@ function bitButton(p: VisualProps, d: GateData | AdderData, key: 'a' | 'b', i: n
 
 export function Gates(p: VisualProps) {
   const d = model<GateData>(p)
-  const lo = 8 - d.shown
-  const pair = (bits: string) => bits.slice(lo, lo + 2)
+  // String indices start on the left, bit numbers on the right.
+  const start = 8 - d.shown
+  const pair = (bits: string) => bits.slice(start, start + 2)
   return <div className="bl-gates">
     <div className="bl-equation">
       <b style={{ color: 'var(--blue)' }}>{hex(d.a)}</b> {d.op}
       <b style={{ color: 'var(--orange)' }}>{hex(d.b)}</b> =
-      {lo ? <span>{'·'.repeat(lo) + d.outBits.slice(lo)}</span> :
+      {start ? <span>{'·'.repeat(start) + d.outBits.slice(start)}</span> :
         <strong style={{ color: 'var(--green)' }}>{hex(d.result)} ({d.result})</strong>}
     </div>
     <div className="bl-gates-grid">
@@ -48,8 +49,8 @@ export function Gates(p: VisualProps) {
         <span>位号</span><b>A</b><b>B</b><span>{d.op}</span><b>输出</b>
       </div>
       {cols(8).map(i => {
-        const seen = i >= lo
-        const active = seen && i < lo + 2
+        const seen = i >= start
+        const active = seen && i < start + 2
         return <div className="bl-gates-bit" key={i} data-seen={seen} data-hot={active} data-signal={d.aBits[i]}>
           <span>{7 - i}</span>
           {bitButton(p, d, 'a', i)}
@@ -65,7 +66,7 @@ export function Gates(p: VisualProps) {
       })}
     </div>
     <div className="bl-detail" key={d.shown}>
-      {d.shown ? <>第 {lo + 1}、{lo} 位<span className="bl-gates-pair">{pair(d.aBits)} {d.op} {pair(d.bBits)} = {pair(d.outBits)}</span></>
+      {d.shown ? <>第 {d.shown - 1}、{d.shown - 2} 位<span className="bl-gates-pair">{pair(d.aBits)} {d.op} {pair(d.bBits)} = {pair(d.outBits)}</span></>
         : p.tune ? '点按 A 或 B 改变输入，也可点按逻辑门查看这一组' : '从最低两位开始计算'}
     </div>
   </div>

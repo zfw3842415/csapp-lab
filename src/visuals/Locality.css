@@ -128,6 +128,18 @@
 
 /* The arrows show the direction of one inner loop. The histogram counts the entire run so far. */
 .lc-product section{min-width:0}
+.lc-disclosure{display:none}
+@container locality (max-width:545px){
+  .lc-disclosure{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;
+    width:100%;border-top:1px solid var(--lc-rule);font-size:13px
+  }
+  .lc-disclosure b{color:var(--blue);margin-left:auto;font-variant-numeric:tabular-nums}
+  .lc-disclosure[aria-expanded=true] svg{transform:rotate(180deg)}
+  .lc-disclosure[aria-expanded=false]+.lc-results{display:none}
+  .lc-comparison:has(.lc-disclosure) .lc-results{padding-top:8px}
+  .lc-shell:has(.lc-disclosure) .lc-bottom{margin-top:4px}
+}
 .lc-planes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.5cqi,14px);margin-top:14px}
 .lc-planes>div{color:var(--lc-color);text-align:center;display:grid;gap:3px;min-width:0}
 .lc-planes b{color:inherit;font-size:clamp(12px,1.8cqi,14px);white-space:nowrap}

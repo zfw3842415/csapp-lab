@@ -156,6 +156,16 @@ function Handles(p: View) {
   </>
 }
 
+// The parent SVG outlives each call. Start the new marker at the current
+// document time, even after the user has paused or scrubbed backwards.
+function beginCall(node:SVGAnimateMotionElement|null) {
+  node?.beginElement?.()
+}
+export function CallMarker({path,c,speed}:{path:string,c:string,speed:number}) {
+  return <circle r="4" fill={c} stroke={paper}>
+    <animateMotion ref={beginCall} begin="indefinite" path={path} dur={.5 / Math.sqrt(speed) + 's'} fill="freeze"/>
+  </circle>
+}
 function Wrapped(p:View) {
   const {fig,w,index:i} = p
   if (fig.kind !== 'table') return <>{p.fallback}</>
@@ -193,9 +203,7 @@ function Wrapped(p:View) {
             <circle cx={left} cy={y} r={3.5} fill={visited ? c : line}/>
             {!visited && <path d={`M${left},${y}h${(gate-left-r)*.65}`} stroke={line} strokeDasharray="3 4"/>}
             {visited && <Rail d={path} c={c}/>}
-            {hot && !p.reduced && p.previous !== i && <circle key={i} r="4" fill={c} stroke={paper}>
-              <animateMotion path={path} dur={.5 / Math.sqrt(p.speed) + 's'} fill="freeze"/>
-            </circle>}
+            {hot && !p.reduced && p.previous !== i && <CallMarker key={i} path={path} c={c} speed={p.speed}/>}
           </g>
         })}
         {meters.map(({x,y,c,v}) =>

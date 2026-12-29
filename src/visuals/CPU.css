@@ -33,10 +33,10 @@
 .cpv-head > span > code {color:var(--cpv-violet)}
 .cpv-head em {color:var(--cpv-violet);font-style:normal}
 .cpv-hint {min-height:22px;gap:5px;line-height:1.55;font-size:.84rem;text-align:center;color:var(--sub);margin-top:10px}
-.cpv-dial {min-width:0;color:var(--ink);gap:2px}
-.cpv-dial > b {min-width:3.75ch;text-align:center;font:620 1rem/1.25 var(--mono)}
+.cpv-dial {flex:none;color:var(--ink);gap:2px}
+.cpv-dial > b {min-width:3.75ch;text-align:center;font:620 1rem/1.25 var(--mono);white-space:nowrap}
 .cpv-dial button {
-  display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
   color:var(--cpv-blue);background:var(--paper);border:1px solid var(--strong-line);box-shadow:var(--cpv-shadow);
 }
 .cpv-dial button:disabled {color:var(--quiet);opacity:.45}
@@ -116,8 +116,8 @@
 .cpv-operand {display:grid;justify-items:center;gap:3px;min-width:0}
 .cpv-operand > span:first-child {font:500 .84rem var(--mono);color:var(--sub)}
 .cpv-operand > code {font-size:.87rem;color:var(--sub);letter-spacing:.02em}
-.cpv-operand .cpv-dial {height:34px;gap:4px}
-.cpv-operand .cpv-dial b,.cpv-diff {font:640 1.22rem/34px var(--mono)}
+.cpv-operand .cpv-dial {min-height:36px;gap:4px}
+.cpv-operand .cpv-dial b,.cpv-diff {font:640 1.22rem/36px var(--mono)}
 .cpv-diff {color:var(--cpv-blue)}
 .cpv-conditions,.cpv-branches {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
 .cpv-conditions {margin-top:18px}
@@ -288,13 +288,13 @@
 .cpv-delay > div > i {
   color:var(--sub);background:repeating-linear-gradient(125deg,var(--paper),var(--paper) 4px,var(--fog) 4px,var(--fog) 7px);
 }
-.cpv-follow {gap:7px;margin:13px auto}
+.cpv-follow {gap:6px;margin:12px auto;flex-wrap:wrap}
 .cpv-follow > span {font-size:.82rem;color:var(--sub);white-space:nowrap;margin-right:4px}
 .cpv-follow button {
-  height:29px;width:34px;border-radius:8px;border:1px solid var(--strong-line);background:var(--paper);
+  height:36px;width:36px;border-radius:10px;border:1px solid var(--strong-line);background:var(--paper);
   font:590 .85rem/1 var(--mono);color:var(--sub);
 }
-.cpv-follow button[data-busy] {background:color-mix(in srgb,var(--cpv-tint) 10%,var(--paper));color:var(--cpv-tint)}
+.cpv-follow button[data-busy] {background:color-mix(in srgb,var(--cpv-tint) 10%,var(--paper));color:var(--cpv-tint);box-shadow:inset 0 0 0 1px currentColor}
 .cpv-follow button[data-finished] {border-bottom:3px solid var(--cpv-green)}
 .cpv-follow button:hover {border-color:var(--cpv-tint);color:var(--cpv-tint)}
 
@@ -355,6 +355,7 @@
   .cpv-op[data-picked] {color:var(--ink)}
   .cpv-head {font-size:.83rem}
   .cpv-head > code {font-size:.91rem}
+  .cpv-operand .cpv-dial {gap:2px}
   .cpv-operand .cpv-dial b,.cpv-diff {font-size:1rem}
   .cpv-conditions > button {margin:0 2px;gap:6px}
   .cpv-branches > div {font-size:.83rem}
@@ -375,7 +376,6 @@
   .cpv-seq .cpv-readout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 0}
   .cpv-board .cpv-unit > span > svg {display:none}
   .cpv-follow {gap:4px}
-  .cpv-follow button {width:29px}
   .cpv-ledger {grid-template-columns:40px minmax(0,1fr);--cpv-rows:29px}
   .cpv-program > button > code {display:none}
   .cpv-program > button {padding:0}
@@ -389,8 +389,6 @@
   .cpv-head > span {gap:4px}
   .cpv-head > code {font-size:.81rem}
   .cpv-hint {font-size:.78rem}
-  .cpv-dial button {width:25px;height:28px;border-radius:8px}
-  .cpv-dial button > svg {width:13px}
   .cpv-dial > b {font-size:.9rem}
   .cpv-bits button > b {font-size:.94rem;border-radius:7px}
   .cpv-bits small {font-size:.72rem}
@@ -398,11 +396,14 @@
   .cpv-byte-inspect {gap:6px;font-size:.8rem}
   .cpv-byte-inspect code {font-size:.88rem}
   .cpv-incoming {font-size:.7rem;gap:0}
-  .cpv-equation {gap:3px;grid-template-columns:1.2fr auto 1.2fr auto 1fr}
-  .cpv-operand > span:first-child,.cpv-operand > code {font-size:.72rem;letter-spacing:0}
-  .cpv-operand .cpv-dial {gap:0}
-  .cpv-equation > span {font-size:.9rem}
-  .cpv-operand .cpv-dial b,.cpv-diff {font-size:.9rem}
+  /* Place the two controls under each byte while keeping all three values aligned. */
+  .cpv-equation {gap:4px;grid-template-columns:1.2fr auto 1.2fr auto 1fr;grid-template-rows:auto 32px auto auto}
+  .cpv-equation > span {grid-row:2;font-size:.9rem}
+  .cpv-operand {grid-row:1/-1;align-self:stretch;grid-template-rows:subgrid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .cpv-operand > span:first-child,.cpv-operand > code {grid-column:1/-1;font-size:.75rem;letter-spacing:0}
+  .cpv-operand .cpv-dial {display:contents}
+  .cpv-operand .cpv-dial b,.cpv-diff {grid-column:1/-1;font-size:1rem;line-height:32px}
+  .cpv-operand .cpv-dial button {grid-row:4;width:min(100%,40px);height:40px}
   .cpv-conditions > button {gap:4px;border-radius:9px;padding:8px 0}
   .cpv-conditions > button > span {font-size:.8rem}
   .cpv-conditions > button > b {font-size:.85rem;min-width:20px;height:23px}
@@ -427,9 +428,9 @@
   .cpv-duration-key > span {gap:3px}
   .cpv-duration-key > span::before {width:8px;height:8px}
   .cpv-duration-key > b {font-size:.75rem}
-  .cpv-follow {flex-wrap:wrap;gap:3px}
-  .cpv-follow > span {font-size:.74rem}
-  .cpv-follow button {width:24px;font-size:.78rem}
+  .cpv-follow > span {font-size:.8rem}
+  .cpv-follow:has(button:nth-child(8)) > span {flex-basis:100%;text-align:center}
+  .cpv-follow:has(button:nth-child(8)) button {width:min(36px,calc((100cqw - 28px)/8))}
   .cpv-token > b {width:calc(100% - 6px);font-size:.88rem}
   .cpv-pipe-head {font-size:.8rem}
   .cpv-pipe .cpv-meter > span {font-size:.77rem}
@@ -440,12 +441,7 @@
   .cpv-head {font-size:.75rem}
   .cpv-head > span > svg,.cpv-bay > b > small {display:none}
   .cpv-dial > b {min-width:3.25ch}
-  .cpv-operand .cpv-dial button {width:20px}
-  .cpv-dial button {width:23px;height:27px}
-  .cpv-operand > code,.cpv-operand > span:first-child {font-size:.67rem}
-  .cpv-operand .cpv-dial b {font-size:.83rem}
   .cpv-incoming svg {width:10px}
-  .cpv-follow:has(button:nth-child(9)) > span {flex-basis:100%;text-align:center}
   .cpv-duration-key {gap:4px;font-size:.67rem}
   .cpv-duration-key > b {font-size:.69rem}
   .cpv-board .cpv-unit > span {font-size:.76rem;gap:2px}

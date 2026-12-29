@@ -2,7 +2,7 @@ import { Choice } from '@/components/Choice'
 import {RangeInput} from '@/components/ui/dial'
 import {useId,useLayoutEffect,useRef,useState,type CSSProperties} from 'react'
 import {motion,MotionConfig} from 'motion/react'
-import {LockKeyhole,LockKeyholeOpen,Terminal} from 'lucide-react'
+import {ChevronLast,LockKeyhole,LockKeyholeOpen,Terminal} from 'lucide-react'
 import type {VisualProps} from './types'
 import './Ownership.css'
 
@@ -65,8 +65,11 @@ function Sampling(p:Panel) {
     })}</div>
     <div className="ow-row ow-sum">
       <span>{wide?'全程':'本段'} <b>{s.windowMs?s.delta+' ms · '+percent(s.delta*100/s.windowMs):'—'}</b></span>
-      <button type="button" disabled={!p.tune} onClick={()=>p.jump(5)} title="查看全程">
-        累计 <b>{s.cpu} ms{s.average!==null&&!wide?' · '+percent(s.average):''}</b></button>
+      <button type="button" disabled={!p.tune} onClick={()=>p.jump(p.frames.length-1)}
+        aria-current={wide?'step':undefined} title="查看全程">
+        累计 <b>{s.cpu} ms{s.average!==null&&!wide?' · '+percent(s.average):''}</b>
+        {p.tune&&<><ChevronLast size={15} aria-hidden="true"/><span className="sr-only">查看全程</span></>}
+      </button>
     </div>
   </>
 }

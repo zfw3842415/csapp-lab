@@ -33,7 +33,7 @@ function Picture({id}:{id:string}){
         <rect width="28" height="24" rx="4" fill={c===2?blue:paper} stroke={c===2?blue:fog}/>
         <text x="14" y="17" fill={c===2?'white':sub}>{'FDEMW'[c]}</text>
       </g>))}
-      <path d="M98 44v8q0 10 11 10h5l-5-5m5 5-5 5" fill="none" stroke={ink} strokeWidth="1.8"/>
+      <path d="M105 44v10q0 5 5 5h4l-4-4m4 4-4 4" fill="none" stroke={ink} strokeWidth="1.8"/>
     </>
     case '6.4':return <>
       {cells(6,i=><g transform={'translate(24,'+(16+i*15)+')'}><rect width="78" height="13" rx="2" fill={[1,5].includes(i)?blue:fog}/></g>)}

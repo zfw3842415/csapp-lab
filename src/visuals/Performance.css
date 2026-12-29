@@ -39,14 +39,14 @@
 .pm-cost>.pm-head b{font-family:var(--mono);font-size:14px}
 .pm-cost .pm-slider b{min-width:42px}
 .pm-chart-row{display:grid;grid-template-columns:minmax(0,1fr) 162px;align-items:center;gap:clamp(28px,5cqi,60px);margin:10px 0 12px}
-.pm-chart{position:relative;margin:14px 23px 30px 36px;height:204px;font:500 12px/1 var(--mono)}
+.pm-chart{position:relative;margin:14px 26px 40px 40px;height:204px;font:500 12px/1 var(--mono)}
 .pm-chart svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
 .pm-preview-line{stroke:var(--blue);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
 .pm-chart button,.pm-tick-y,.pm-x-name{position:absolute}
-.pm-tick-y{right:calc(100% + 12px);transform:translateY(50%)}
-.pm-chart .pm-tick-x{width:30px;height:26px;bottom:-31px;transform:translateX(-50%)}
-.pm-chart .pm-tick-x[aria-current]{color:var(--blue);font-weight:680}
-.pm-x-name{bottom:-24px;right:-24px;font-style:italic}
+.pm-tick-y{right:calc(100% + 12px);width:max-content;white-space:nowrap;transform:translateY(50%);font-variant-numeric:tabular-nums}
+.pm-chart .pm-tick-x{width:36px;height:36px;bottom:-44px;transform:translateX(-50%)}
+.pm-chart .pm-tick-x[aria-current]{color:var(--blue);font-weight:680;text-decoration:underline;text-underline-offset:4px}
+.pm-x-name{bottom:-32px;right:-24px;font-style:italic}
 .pm-chart .pm-dot{
   width:26px;height:26px;transform:translate(-50%,50%);border-radius:50%;display:grid;place-items:center;
   transition:bottom var(--pm-duration) var(--pm-ease),background-color .18s;color:var(--blue)
@@ -99,19 +99,21 @@
 /* 5.7, 5.9. A row is an operation. Color follows its physical unit or accumulator. */
 .pm-sums{display:flex;align-items:center;gap:clamp(9px,2.7cqi,22px);font:550 13px/1.5 var(--mono)}
 .pm-sums b{font-size:15px}
+.pm-schedule .pm-choice button{min-width:36px;min-height:36px}
+.pm-schedule .pm-choice button[aria-pressed=true]{box-shadow:inset 0 -2px var(--blue)}
 .pm-gantt{position:relative;margin:30px 13px 12px 0;--pm-axis:70px;font:520 12px/1.25 var(--mono)}
 .pm-grid{position:absolute;inset:0 0 0 var(--pm-axis);pointer-events:none}
 .pm-grid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
 .pm-grid>i,.pm-cursor{position:absolute;inset-block:0;width:1px;background:var(--pm-line)}
-.pm-grid>i>span{font-style:normal;position:absolute;top:-21px;transform:translateX(-50%)}
+.pm-grid>i>span{font-style:normal;position:absolute;top:-21px;white-space:nowrap;transform:translateX(-50%)}
 .pm-axis-title{position:absolute;right:calc(100% + 19px);white-space:nowrap;top:-21px}
 .pm-cursor{background:var(--blue);opacity:.65;transition:left var(--pm-duration) var(--pm-ease)}
 .pm-operation{position:relative;display:grid;grid-template-columns:calc(var(--pm-axis) - 34px) 34px 1fr;align-items:center;width:100%;height:var(--pm-row)}
 .pm-operation>span:first-child{color:var(--ink)}
-.pm-operation>b{color:var(--pm-lane);font-size:11px}
+.pm-operation>b{color:var(--pm-lane);font-size:12px}
 .pm-operation[data-live=false]>span:first-child{color:var(--sub)}
 .pm-operation[aria-current]{background:color-mix(in srgb,var(--pm-lane) 7%,transparent)}
-.pm-operation[aria-current]>span:first-child{color:var(--pm-lane);font-weight:700}
+.pm-operation[aria-current]>span:first-child{color:var(--pm-lane);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pm-track{position:relative;display:block;height:62%}
 .pm-block{
   display:flex;position:absolute;top:0;height:100%;min-width:2px;
@@ -124,6 +126,10 @@
 .pm-operation[data-live=true] .pm-block{background:color-mix(in srgb,var(--pm-lane) 74%,var(--paper));border-color:var(--pm-lane)}
 .pm-operation[aria-current] .pm-block,.pm-operation:hover .pm-block{background:var(--pm-lane);box-shadow:0 0 0 2px color-mix(in srgb,var(--pm-lane) 14%,transparent)}
 .pm-schedule .pm-note{justify-content:space-between}
+@media (pointer:coarse){
+  .pm-operation{height:36px}
+  .pm-schedule .pm-choice button{min-width:40px;min-height:40px}
+}
 
 /* 6.1. The radial reader and the rotating platter share the same clock. */
 .pm-view .pm-disk{
@@ -313,7 +319,7 @@
   .pm-equation{gap:7px 12px;padding-top:12px}
   .pm-equation>div{font-size:16px}
   .pm-gantt{--pm-axis:57px}
-  .pm-operation{height:max(var(--pm-row),24px);grid-template-columns:30px 27px 1fr}
+  .pm-operation{grid-template-columns:30px 27px 1fr}
 }
 @container pm (max-width:390px){
   .pm-view .pm-choice{font-size:12px}
@@ -324,8 +330,8 @@
   .pm-math{grid-template-columns:1fr}
   .pm-math>div{display:flex;justify-content:space-between;align-items:center}
   .pm-math strong{font-size:13px}
-  .pm-chart{margin-left:30px;margin-right:21px;font-size:11px;height:150px}
-  .pm-tick-y{right:calc(100% + 8px)}
+  .pm-chart{margin-left:36px;margin-right:24px;font-size:12px;height:150px}
+  .pm-tick-y{right:calc(100% + 11px)}
   .pm-x-name{right:-20px}
   .pm-equation>div{font-size:14px}
   .pm-view .pm-cache-counts{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}

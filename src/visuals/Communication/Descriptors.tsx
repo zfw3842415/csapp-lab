@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { FileText, Pin, Terminal } from 'lucide-react'
 import type { VisualProps } from '../types'
@@ -67,6 +67,7 @@ function Output({p, d}: {p: VisualProps, d: State}) {
 export function Descriptors(p: VisualProps) {
   const d = frame<State>(p), redirect = p.id==='10.9'
   const [pin, setPin] = useState('')
+  const pinnedButton = useRef<HTMLButtonElement>(null)
   const selected = d.fds.find(f => fdName(f)===pin)
   const active = selected ?? d.fds.find(f => fdName(f)===d.active)
   const file = d.files.find(f => f.id===active?.file)
@@ -89,12 +90,15 @@ export function Descriptors(p: VisualProps) {
       </svg>
       {labels.map(name => {
         const f = d.fds.find(v => fdName(v)===name)
+        const entry = d.files.find(v => v.id===f?.file)
         const hint = redirect ? ({P1:'输出',P2:'错误',P3:'临时'} as Record<string,string>)[name]
           : p.values.mode==='fork' ? name==='P3' ? '父进程' : '子进程' : 'fd '+f?.fd
         return <button type="button" key={name} className="cmx-fd" disabled={!f}
+          ref={f && selected===f ? pinnedButton : undefined}
           style={{top:yFD(name)+'%', ...ink(f ? colors[f.file] : 'slate')}}
           data-lit={!!f && active===f} aria-pressed={!!f && selected===f}
-          aria-label={name+(f ? '，'+hint+'，指向表项 '+f.file+(selected===f ? '，取消固定' : '，固定追踪') : '，已关闭')}
+          aria-label={name+(entry ? '，'+hint+'，指向表项 '+entry.id+'，对象 '+entry.target+
+            (entry.target==='tty' ? '' : '，偏移 '+entry.offset)+'，固定追踪' : '，已关闭')}
           onClick={() => {p.pause(); setPin(pin===name ? '' : name)}}>
           <b className="cmx-num">{name}</b><span>{f ? hint : '已关闭'}</span>
         </button>
@@ -117,8 +121,9 @@ export function Descriptors(p: VisualProps) {
     </div>
     <div className="cmx-between cmx-fs-legend">
       {selected && file ?
-        <button type="button" className="cmx-num" onClick={() => setPin('')} aria-label="取消固定追踪">
-          <Pin size={14}/>{pin} → {file.id} → {file.target}
+        <button type="button" className="cmx-num" onClick={() => {pinnedButton.current?.focus(); setPin('')}}
+          aria-label={'取消固定追踪，'+pin+' 通过表项 '+file.id+' 指向 '+file.target} title="取消固定追踪">
+          <Pin size={14} aria-hidden="true"/>{pin} → {file.id} → {file.target}
         </button> : <span>点选描述符追踪去向</span>}
       <span>本步　<b className="cmx-num">{d.active} {d.result}</b></span>
     </div>

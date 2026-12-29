@@ -29,7 +29,7 @@ function Hardware({ device, output }: { device: Device, output: string }) {
       <rect className="bl-housing" x="26" y="8" width="48" height="48" rx="6"/>
       <rect x="32" y="14" width="36" height="36" rx="4" fill="var(--paper)"/>
       <path d="M36 21v-3h3"/>
-      <text x="50" y="36.5" fontSize="13" fill="currentColor" stroke="none">CPU</text>
+      <text x="50" y="38" fontSize="16" fill="currentColor" stroke="none">CPU</text>
     </> : device === 'keyboard' ? <>
       <path className="bl-housing" d="M13 12h74q4 0 4 5l5 30q0 6-6 6H10q-6 0-6-6l5-30q0-5 4-5Z"/>
       <path d="M5 44q0 4 5 4h80q5 0 5-4" opacity=".5"/>

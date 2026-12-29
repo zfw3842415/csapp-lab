@@ -10,6 +10,7 @@ import App from './App'
 import {SearchBox} from './components/Navigation'
 import {normalizeRecord,storeName} from './lib/record'
 import './styles/studio.css'
+import './styles/lesson-controls.css'
 const host=document.getElementById('root')!
 const style=document.querySelector<HTMLLinkElement>('[data-course-style]')
 let root:ReturnType<typeof createRoot>|undefined

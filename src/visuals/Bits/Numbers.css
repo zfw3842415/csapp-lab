@@ -99,6 +99,11 @@
 }
 .bl-tick {height: 9px; width: 1.3px; top: 35px; background: var(--edge)}
 .bl-tick[data-long=true] {height: 17px; width: 1.6px; top: 31px; background: var(--quiet)}
+.bl-axis-value, .bl-axis-mark {
+  width: max-content;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .bl-axis-value {top: 52px; color: var(--sub)}
 .bl-axis-mark, .bl-axis-dot {
   left: var(--bl-end);

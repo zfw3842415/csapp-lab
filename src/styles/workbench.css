@@ -193,17 +193,21 @@
   border-right: 1px solid var(--line);
   z-index: -1;
 }
+.y86-editor { --y86-row: 26px; }
+@media (max-width: 850px), (pointer: coarse) {
+  .y86-editor { --y86-row: 36px; }
+}
 .y86-gutter { position: absolute; left: 0; top: 0; padding-top: 12px; width: var(--y86-gutter-width); user-select: none; }
 .y86-marker {
   display: flex;
   width: 100%;
-  height: 26px;
+  height: var(--y86-row);
   align-items: center;
   justify-content: space-between;
   padding-inline: 4px 8px;
   font-family: var(--mono);
   font-size: .7375rem;
-  line-height: 26px;
+  line-height: var(--y86-row);
   color: var(--quiet);
   white-space: nowrap;
 }
@@ -222,7 +226,7 @@
 .y86-marker[aria-pressed=false]:is(:hover, :focus-visible) .y86-marker-icon::before { opacity: .54; }
 .y86-marker[aria-pressed=false]:is(:hover, :focus-visible) svg { display: none; }
 .y86-canvas { position: absolute; inset: 0 0 0 var(--y86-gutter-width); overflow: hidden; }
-.y86-highlight { pointer-events: none; position: absolute; left: 0; right: 0; height: 26px; }
+.y86-highlight { pointer-events: none; position: absolute; left: 0; right: 0; height: var(--y86-row); }
 .y86-highlight, .y86-marker.y86-current { background: var(--blue-pale); color: var(--blue); }
 .y86-highlight.y86-error-line, .y86-marker.y86-current.y86-error-line { background: var(--y86-red); color: var(--red); }
 .y86-marker.y86-error-line svg { color: var(--red); }
@@ -233,7 +237,7 @@
   padding: 12px;
   border: 0;
   border-radius: 0;
-  font: 400 .875rem/26px var(--mono);
+  font: 400 .875rem/var(--y86-row) var(--mono);
   font-variant-ligatures: none;
   font-kerning: none;
   letter-spacing: 0;

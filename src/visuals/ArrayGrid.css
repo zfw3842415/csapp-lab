@@ -32,7 +32,7 @@
 }
 
 /* Cache rows are keyed by block number so an old resident slides into its new position. */
-.agx-cache {--agx-cell:clamp(26px,5.3cqw,31px);max-width:598px}
+.agx-cache {--agx-cell:34px;max-width:598px}
 .agx-access {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,1.25cqw,9px);margin-top:8px}
 .agx-access button {
   height:clamp(36px,7cqw,43px);background:var(--paper);box-shadow:inset 0 0 0 1px var(--agx-rule),0 2px 3px #1738580b;

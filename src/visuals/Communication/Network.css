@@ -36,9 +36,10 @@
 }
 .cmx-router > span {
   position: absolute;
-  display: block;
-  width: 140%;
-  left: -20%;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  left: 0;
   top: 100%;
   font-weight: 570;
   white-space: nowrap;

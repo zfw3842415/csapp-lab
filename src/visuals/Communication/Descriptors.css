@@ -73,14 +73,19 @@
   background: var(--cmx-ink);
   box-shadow: 0 0 0 1px var(--cmx-ink);
 }
-.cmx-fd:not(:disabled)::after,.cmx-open::after { left: 100% }
+.cmx-open::after { left: 100% }
+.cmx-fd:not(:disabled)::after { left: auto; right: 0; transform: translateY(-50%) }
 .cmx-patchbay > [data-lit=true],.cmx-fd:enabled:hover {
   border-color: var(--cmx-ink);
   background: color-mix(in srgb,var(--cmx-ink) 7%,var(--cmx-paper));
 }
 .cmx-fd[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--cmx-ink) }
-.cmx-fs-legend { min-height: 33px; margin-bottom: 6px }
-.cmx-fs-legend button { display: inline-flex; align-items: center; gap: 5px; color: var(--cmx-sky); min-height: 33px; border-radius: 7px }
+.cmx-fs-legend { min-height: 40px; margin-bottom: 6px }
+.cmx-fs-legend button {
+  display: inline-flex; align-items: center; gap: 5px; color: var(--cmx-sky);
+  min-height: 40px; padding-inline: 8px; border-radius: 10px;
+  background: color-mix(in srgb,var(--cmx-sky) 8%,var(--cmx-paper));
+}
 .cmx-tape { margin-inline: 22px; padding-block: 31px; position: relative }
 .cmx-bytes {
   display: flex;

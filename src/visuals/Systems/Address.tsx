@@ -57,72 +57,92 @@ export function Address(p:Plate) {
     ...(addressed ? bits(t.offset,6) : Array(6).fill('·') as string[])]
   const paTone = (i:number) => i<4 ? ready?'purple':'idle' :
     !addressed ? 'idle' : cached&&i<6 ? 'orange' : 'green'
-  const wireX = (i:number)=>(i+.5)*w/12
-  const y = 136
-  const paths = (i:number) => i<6 ? [`M${wireX(i)},0 V33`,split?'var(--blue)':'var(--syx-wire)'] :
-    [`M${wireX(i)},0 V${y}`,split?'var(--green)':'var(--syx-wire)']
-  const pin = Array.from({length:12},(_,i)=>i)
-  return <div className="syx-addr">
-    <div className="syx-line"><b className="syx-mono">VA {hex(t.va)}</b>
-      {p.tune ? <span className="syx-tip"><MousePointerClick size={16}/>点按任一位翻转</span> : <span>12 位虚拟地址</span>}
-    </div>
-    <div className="syx-bitlabels" aria-hidden="true">
-      {!split ? <span style={{gridColumn:'span 12'}}>虚拟地址 · 12 位</span> : <>
-        {tlb ? <><span className="syx-blue" style={{gridColumn:'span 4'}}>标记 {t.tlbt}</span>
-          <span className="syx-purple" style={{gridColumn:'span 2'}}>组 {t.tlbi}</span></> :
-          pageTable ? <><span className="syx-blue" style={{gridColumn:'span 3'}}>一级 {t.l1}</span>
-            <span className="syx-purple" style={{gridColumn:'span 3'}}>二级 {t.l2}</span></> :
-          <span className="syx-blue" style={{gridColumn:'span 6'}}>VPN {t.vpn}</span>}
-        <span className="syx-green" style={{gridColumn:'span 6'}}>页内偏移 {t.offset}</span>
-      </>}
-    </div>
-    <div className="syx-bits" role="group" aria-label="12 位虚拟地址，最高位在左">
-      {bits(t.va,12).map((b,i)=>{
-        const v = <motion.b key={b} initial={p.reduced?false:{y:-9,opacity:.3}} animate={{y:0,opacity:1}}>{b}</motion.b>
-        return p.tune ? <button type="button" className="syx-bit" data-tint={vaTone(i)} key={i}
-          aria-label={'翻转虚拟地址第 '+(11-i)+' 位，当前为 '+b} onClick={()=>toggle(i)}
-          title={'第 '+(11-i)+' 位'}>{v}</button> :
-          <span className="syx-bit" data-tint={vaTone(i)} key={i}>{v}</span>
-      })}
-    </div>
-    <div className="syx-die">
-      <svg width="100%" height={y} viewBox={`0 0 ${w} ${y}`} aria-hidden="true">
+  // Keep each six-bit path intact when the controls stack on a phone.
+  const stacked = !!p.tune && w<584
+  const busWidth = stacked ? w : w/2
+  const wireX = (i:number)=>(i+.5)*busWidth/6
+  const pin = Array.from({length:6},(_,i)=>i)
+  const input = bits(t.va,12)
+  const addressBits = (start:number) => pin.map(j=>{
+    const i=start+j, b=input[i]
+    const v = <motion.b key={b} initial={p.reduced?false:{y:-9,opacity:.3}} animate={{y:0,opacity:1}}>{b}</motion.b>
+    return p.tune ? <button type="button" className="syx-bit" data-tint={vaTone(i)} key={i}
+      aria-label={'翻转虚拟地址第 '+(11-i)+' 位'} aria-pressed={b==='1'} aria-description={'当前为 '+b}
+      onClick={()=>toggle(i)} title={'第 '+(11-i)+' 位'}>{v}</button> :
+      <span className="syx-bit" data-tint={vaTone(i)} key={i}>{v}</span>
+  })
+  const physicalBits = output.map((bit,i)=><span key={i} className="syx-bit" data-tint={paTone(i)}>
+    <motion.b key={bit} initial={bit==='·'||p.reduced?false:{y:-12,opacity:.15}}
+      animate={{y:0,opacity:1}}>{bit}</motion.b>
+  </span>)
+  const core = (high:boolean) => {
+    const y = stacked ? high?80:44 : 136
+    const lead = stacked ? 14 : 33
+    const color = !split?'var(--syx-wire)':high?'var(--blue)':'var(--green)'
+    const translated = ready?'var(--purple)':'var(--syx-wire)'
+    return <div className="syx-die">
+      <svg width="100%" height={y} viewBox={`0 0 ${busWidth} ${y}`} aria-hidden="true">
         {pin.map(i=>{
-          const [path,color] = paths(i)
+          const path = `M${wireX(i)},0 V${high?lead:y}`
           return <g key={i}>
             <path d={path} stroke={color} strokeWidth="1.6" opacity={.42}/>
             <motion.path d={path} stroke={color} strokeWidth="2" initial={false}
-              animate={{pathLength:!split?0:i<6 || addressed?1:.23}}/>
-            {i<6 && <rect x={wireX(i)-3} y="23" width="6" height="12" rx="1" fill={color}/>}
-            {i>=6 && addressed && phase==='pa' && !p.reduced && <motion.circle cx={wireX(i)} r={3.5}
+              animate={{pathLength:!split?0:high || addressed?1:.23}}/>
+            {high && <rect x={wireX(i)-3} y={lead-8} width="6" height="10" rx="1" fill={color}/>}
+            {!high && phase==='pa' && !p.reduced && <motion.circle cx={wireX(i)} r={3.5}
               initial={{cy:0,opacity:0}} animate={{cy:y,opacity:[0,1,1,0]}} fill={color}
-              transition={{duration:.56/Math.sqrt(p.speed),delay:(i-6)*.032,ease:'easeInOut'}}/>}
+              transition={{duration:.56/Math.sqrt(p.speed),delay:i*.032,ease:'easeInOut'}}/>}
           </g>
         })}
-        {pin.slice(2,6).map(i=><g key={i}>
-          <rect x={wireX(i)-3} y="100" width="6" height="12" rx="1" fill={ready?'var(--purple)':'var(--syx-wire)'}/>
-          <path d={`M${wireX(i)},111 V${y}`} stroke={ready?'var(--purple)':'var(--syx-wire)'} strokeWidth="2"/>
+        {high && pin.slice(2).map(i=><g key={i}>
+          <rect x={wireX(i)-3} y={y-lead-2} width="6" height="10" rx="1" fill={translated}/>
+          <path d={`M${wireX(i)},${y-lead+8} V${y}`} stroke={translated} strokeWidth="2"/>
         </g>)}
       </svg>
-      <div className="syx-chip" data-tint={fault?'orange':ready?'purple':split?'blue':'plain'}>
+      {high ? <div className="syx-chip" data-tint={fault?'orange':ready?'purple':split?'blue':'plain'}>
         <motion.span key={phase} initial={p.reduced?false:{y:3,opacity:0}} animate={{y:0,opacity:1}}>
           <strong>{label}</strong><b className="syx-mono">{value}</b>
         </motion.span>
+      </div> : <span className="syx-bypass">{split?'低 6 位直通':'等待拆分'}</span>}
+    </div>
+  }
+  return <div className="syx-addr" data-stacked={stacked}>
+    <div className="syx-line"><b className="syx-mono">VA {hex(t.va)}</b>
+      {p.tune ? <span className="syx-tip"><MousePointerClick size={16} aria-hidden="true"/>点按任一位翻转</span> : <span>12 位虚拟地址</span>}
+    </div>
+    {!stacked && !split && <div className="syx-bitlabels"><span style={{gridColumn:'span 6'}}>虚拟地址 · 12 位</span></div>}
+    <div className="syx-buses">
+      <div>
+        {(stacked || split) && <div className="syx-bitlabels">
+          {!split ? <span style={{gridColumn:'span 6'}}>虚拟地址高 6 位 · 第 11–6 位</span> :
+            tlb ? <><span className="syx-blue" style={{gridColumn:'span 4'}}>标记 {t.tlbt}</span>
+              <span className="syx-purple" style={{gridColumn:'span 2'}}>组 {t.tlbi}</span></> :
+            pageTable ? <><span className="syx-blue" style={{gridColumn:'span 3'}}>一级 {t.l1}</span>
+              <span className="syx-purple" style={{gridColumn:'span 3'}}>二级 {t.l2}</span></> :
+            <span className="syx-blue" style={{gridColumn:'span 6'}}>VPN {t.vpn}</span>}
+        </div>}
+        <div className="syx-bits" role="group" aria-label="虚拟地址第 11 至 6 位">{addressBits(0)}</div>
+        {core(true)}
+        <div className="syx-bits syx-physical" aria-label="物理地址高 4 位" role="group">
+          <span className="syx-out">PA</span>{physicalBits.slice(0,4)}
+        </div>
+        <div className="syx-bitlabels">
+          <span style={{gridColumn:'3/span 4'}} className={ready?'syx-purple':''}>{cached?'标记 '+t.ct:ready?'PPN '+t.ppn:'页号'}</span>
+        </div>
       </div>
-      <span className="syx-bypass">{split?'低 6 位直通':'等待拆分'}</span>
-    </div>
-    <div className="syx-bits" aria-label="10 位物理地址" role="group">
-      <span className="syx-out">PA</span>
-      {output.map((bit,i)=><span key={i} className="syx-bit" data-tint={paTone(i)}>
-        <motion.b key={bit} initial={bit==='·'||p.reduced?false:{y:-12,opacity:.15}}
-          animate={{y:0,opacity:1}}>{bit}</motion.b>
-      </span>)}
-    </div>
-    <div className="syx-bitlabels">
-      <span style={{gridColumn:'3/span 4'}} className={ready?'syx-purple':''}>{cached?'标记 '+t.ct:ready?'PPN '+t.ppn:'页号'}</span>
-      {cached ? <><span className="syx-orange" style={{gridColumn:'span 2'}}>组 {t.ci}</span>
-        <span className="syx-green" style={{gridColumn:'span 4'}}>块内偏移 {t.co}</span></> :
-        <span className={addressed?'syx-green':''} style={{gridColumn:'span 6'}}>{addressed?'页内偏移 '+t.offset:'偏移'}</span>}
+      <div>
+        {(stacked || split) && <div className="syx-bitlabels">
+          <span className={split?'syx-green':''} style={{gridColumn:'span 6'}}>{split?'页内偏移 '+t.offset:'虚拟地址低 6 位 · 第 5–0 位'}</span>
+        </div>}
+        <div className="syx-bits" role="group" aria-label="虚拟地址第 5 至 0 位">{addressBits(6)}</div>
+        {core(false)}
+        <div className="syx-bits syx-physical" aria-label="物理地址低 6 位" role="group">{physicalBits.slice(4)}</div>
+        <div className="syx-bitlabels">
+          {cached ? <><span className="syx-orange" style={{gridColumn:'span 2'}}>组 {t.ci}</span>
+            <span className="syx-green" style={{gridColumn:'span 4'}}>块内偏移 {t.co}</span></> :
+            <span className={addressed?'syx-green':''} style={{gridColumn:'span 6'}}>{addressed?'页内偏移 '+t.offset:'偏移'}</span>}
+        </div>
+      </div>
     </div>
     <div className="syx-line syx-addrnote">
       <span>{cached?'数据缓存 · 16 B 块':'页大小 64 B'}</span>

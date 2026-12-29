@@ -157,9 +157,15 @@ export function Timing(p: VisualProps) {
     </div>
     <div className="cpv-follow" role="group" aria-label="点选任务可逐段跟随">
       <span>跟随任务</span>
-      {tasks.map(task => <button key={task} type="button" onClick={() => visit(task)}
-        aria-label={'跟随任务 ' + task} data-busy={slots.includes(task) || undefined} data-finished={task <= done || undefined}
-        style={style({'--cpv-tint': paint(task - 1)})}>{task}</button>)}
+      {tasks.map(task => {
+        const stage = slots.indexOf(task)
+        const status = stage<0 ? (task<=done ? '已完成' : '尚未进入流水线') :
+          '第 '+(stage+1)+' 段'+(task<=done?'，本拍末完成':'')
+        return <button key={task} type="button" onClick={() => visit(task)}
+          aria-label={'跟随任务 ' + task} aria-description={status} title={status}
+          data-busy={stage>=0 || undefined} data-finished={task<=done || undefined}
+          style={style({'--cpv-tint': paint(task - 1)})}>{task}</button>
+      })}
     </div>
     <div className="cpv-readout">
       <Meter name="拍末完成" value={done + '/' + n} active={done > 0} color="var(--cpv-green)"/>

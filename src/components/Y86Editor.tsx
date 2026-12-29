@@ -82,8 +82,9 @@ export function Y86Editor({ source, update, program, marks, toggle, active, targ
     const box = input.current
     if (!box) return
     if (position) {
-      const top = 12 + (position - 1) * 26
-      if (top < box.scrollTop || top + 26 > box.scrollTop + box.clientHeight)
+      const row = parseFloat(getComputedStyle(box).lineHeight)
+      const top = 12 + (position - 1) * row
+      if (top < box.scrollTop || top + row > box.scrollTop + box.clientHeight)
         box.scrollTop = Math.max(0, top - box.clientHeight * 0.35)
       box.scrollLeft = 0
     }
@@ -96,7 +97,8 @@ export function Y86Editor({ source, update, program, marks, toggle, active, targ
     const start = lines.slice(0, line - 1).reduce((n, s) => n + s.length + 1, 0)
     box.focus({ preventScroll: true })
     box.setSelectionRange(start, start + lines[line - 1].length)
-    box.scrollTop = Math.max(0, 12 + (line - 1) * 26 - box.clientHeight * 0.35)
+    const row = parseFloat(getComputedStyle(box).lineHeight)
+    box.scrollTop = Math.max(0, 12 + (line - 1) * row - box.clientHeight * 0.35)
     box.scrollLeft = 0
     box.scrollIntoView({ block: 'nearest' })
     sync()
@@ -113,7 +115,7 @@ export function Y86Editor({ source, update, program, marks, toggle, active, targ
     </div>
     <div className="y86-canvas">
       <div className={'y86-highlight' + (error ? ' y86-error-line' : '')} ref={highlight}
-        hidden={!position} style={{ top: 12 + ((position || 1) - 1) * 26 }}/>
+        hidden={!position} style={{ top: 'calc(12px + '+((position || 1) - 1)+' * var(--y86-row))' }}/>
       <pre ref={paint} aria-hidden="true">{code}</pre>
       <textarea ref={input} wrap="off" spellCheck={false} autoComplete="off" autoCorrect="off"
         autoCapitalize="off" aria-label="编辑 Y86-64 汇编源码" aria-invalid={!!error} aria-keyshortcuts="Control+Enter Meta+Enter F9"

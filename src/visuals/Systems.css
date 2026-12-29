@@ -197,7 +197,8 @@
 .syx-budget span:nth-of-type(4) b {color:var(--green)}
 
 /* Address buses, with one physical wire per bit. */
-.syx-bits,.syx-bitlabels {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.syx-buses {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.syx-bits,.syx-bitlabels {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
 .syx-bitlabels {min-height:32px;align-items:center}
 .syx-bitlabels span {
   text-align:center;
@@ -221,6 +222,8 @@
   transition:background var(--syx-time),border-color var(--syx-time),color var(--syx-time);
 }
 .syx-bit b {font-weight:630}
+.syx button.syx-bit:focus-visible {outline-offset:0}
+.syx button.syx-bit[aria-pressed=true] {box-shadow:var(--syx-lip),inset 0 -2px var(--syx-tint)}
 .syx button.syx-bit:hover {background:color-mix(in srgb,var(--syx-tint) 16%,var(--paper));border-color:var(--syx-tint)}
 .syx-bit[data-tint=idle] {background:transparent;box-shadow:none;border-style:dashed}
 .syx-out {grid-column:span 2;place-self:center;font:620 1rem var(--mono)}
@@ -234,8 +237,8 @@
   place-items:center;
 }
 .syx-chip {
-  left:.6%;
-  width:48.8%;
+  left:1.2%;
+  width:97.6%;
   height:73px;
   color:var(--syx-tint);
   background:linear-gradient(175deg,color-mix(in srgb,var(--syx-tint) 3%,var(--paper)),color-mix(in srgb,var(--syx-tint) 13%,var(--paper)));
@@ -257,7 +260,7 @@
 .syx-chip b,.syx-chip strong {display:block;font-weight:630}
 .syx-chip b {margin-top:3px;font-size:.895rem;color:var(--body)}
 .syx-bypass {
-  left:75%;
+  left:50%;
   transform:translate(-50%,-50%);
   color:var(--body);
   background:var(--scene);
@@ -268,6 +271,11 @@
   font-weight:560;
 }
 .syx-addrnote b {color:var(--ink);font-size:.9375rem}
+.syx-addr[data-stacked=true] .syx-buses {grid-template-columns:minmax(0,1fr);gap:6px}
+.syx-addr[data-stacked=true] .syx-bitlabels {min-height:26px}
+.syx-addr[data-stacked=true] .syx-bit {margin-inline:2px;border-radius:8px}
+.syx-addr[data-stacked=true] .syx-physical .syx-bit {min-height:30px}
+.syx-addr[data-stacked=true] .syx-chip {height:52px}
 
 /* Heap, in bytes. The inspected block expands into a second, independent scale. */
 .syx-size {flex:1;min-width:0;gap:clamp(6px,2cqw,18px)}

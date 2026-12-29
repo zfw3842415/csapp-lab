@@ -1,4 +1,5 @@
 import {RangeInput} from '@/components/ui/dial'
+import {ChevronDown} from 'lucide-react'
 import {useState, type CSSProperties, type PointerEvent} from 'react'
 import {range} from '../lab/model'
 import type {VisualProps as Props} from './types'
@@ -226,6 +227,7 @@ function Planes(p: Props) {
 }
 
 function ProductView(p: Props) {
+  const [compare,setCompare]=useState(false)
   const d = at<Product>(p), n = +p.values.n, mode = p.values.mode
   const ends = p.tune ? at<Product>(p,p.frames.length-1).rows : d.rows
   const max = Math.max(1,...ends.map(r => r.misses))
@@ -238,7 +240,14 @@ function ProductView(p: Props) {
       <section>
         <Planes key={p.index+mode+n} {...p}/>
       </section>
-      <section>
+      <section className="lc-comparison">
+        {p.tune&&<button type="button" className="lc-disclosure" aria-expanded={compare}
+          onClick={()=>setCompare(show=>!show)}>
+          <span>对比循环次序</span>
+          <b>{mode} · 未命中 {d.rows[d.focus].misses} 次</b>
+          <ChevronDown size={16} aria-hidden="true"/>
+        </button>}
+        <div className="lc-results">
         <div className="lc-row"><b>累计读不命中</b><span>{p.tune?'浅色为最终总数':'单位为次'}</span></div>
         {d.rows.map((r,k) => {
           const title = r.mode+' · A、B、C 各 '+r.counts.join('、')+' 次，共 '+r.misses+' 次'
@@ -255,6 +264,7 @@ function ProductView(p: Props) {
         <div className="lc-row lc-compare">
           <span>每轮 <b>{n*n}</b> 次乘加</span>
           <span>{mode} 读入 <b>{d.rows[d.focus].misses*16} B</b></span>
+        </div>
         </div>
       </section>
     </div>

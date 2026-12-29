@@ -154,7 +154,7 @@ export function Schedule(p:VisualProps) {
   const ticks=range(Math.floor(limit/unit)+1).map(i=>i*unit)
   const current=ops[focus]
   const previous=current?.pred===undefined?null:ops[current.pred]
-  const h=accum?20:25
+  const h=accum?28:32
   const rowColor=(op?:Op)=>op?colors[op.lane]:'var(--sub)'
   return <div className="pm-schedule" style={{'--pm-row':h+'px'} as CSSProperties}>
     <div className="pm-head">
@@ -163,7 +163,7 @@ export function Schedule(p:VisualProps) {
         {d.sums?.map((v,i)=><span key={i} style={{color:colors[i]}}>{laneName(i)} <b>{v}</b></span>)}
       </div>:<Choices p={p} name="units" label="功能单元" items={[1,2]}/>}
     </div>
-    <div className="pm-gantt">
+    <div className="pm-gantt" role="group" aria-label="按发射顺序查看各项运算">
       <div className="pm-grid" aria-hidden="true">
         <span className="pm-axis-title">周期</span>
         {ticks.map(i=><i key={i} style={{left:pct(i,limit)}}><span>{i}</span></i>)}

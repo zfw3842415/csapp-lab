@@ -1,5 +1,6 @@
 import { Choice } from '@/components/Choice'
-import { useState, type CSSProperties } from 'react'
+import { useLayoutEffect, useState, type CSSProperties } from 'react'
+import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import type { VisualProps } from './types'
 import './Logic.css'
 
@@ -104,6 +105,55 @@ function Encoding(p: VisualProps) {
 
 type LogicData = { op: number; x: number; q: number; d: number | null; pick: number | null; matches: boolean[] }
 const modes = ['累加', '装载', '保持', '清零']
+// Measure the cursor in waveform units, not CSS pixels. The coloured trace
+// and the marker share the same trajectory even when the plot is stretched.
+const rising = (n: number) => Math.max(0, Math.min(8, n - 70))
+const clockX = (n: number) => n - rising(n)
+const clockY = (n: number) => 23 - rising(n) * 18 / 8
+function Clock({index, speed, reduced, jump}: VisualProps) {
+  const target = 10 + 20 * index + (index >= 3 ? 8 : 0)
+  const position = useMotionValue(target)
+  const left = useTransform(position, n => clockX(n) + '%')
+  const top = useTransform(position, clockY)
+  const trace = useTransform(position, n => 'M0 23H' + Math.min(70, n) + 'V' + clockY(n) + 'H' + clockX(n))
+  useLayoutEffect(() => {
+    if (reduced) {
+      position.jump(target)
+      return
+    }
+    if (target === position.get()) return
+    const movement = animate(position, target, {
+      duration: .52 / speed,
+      ease: [.24, .6, .33, 1],
+    })
+    return () => movement.stop()
+  }, [position, target, reduced, speed])
+  return <div className="yl-clock" role="group" aria-label="点按时钟波形查看相应时刻">
+    <svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 23H70V5H100" className="yl-wire"/>
+      <motion.path d={trace} className="yl-wire" data-hot/>
+    </svg>
+    <motion.i aria-hidden style={{left, top}}/>
+    {['输入', '比较', '选择', '↑ 采样', '反馈'].map((title, j) =>
+      <button key={j} type="button" onClick={() => jump(j)} aria-current={index === j ? 'step' : undefined}>{title}</button>)}
+  </div>
+}
+
+function MuxTrace({row, p}: {row:number; p:VisualProps}) {
+  const y = 20 + 40 * row
+  const full = 'M0 ' + y + 'H38L81 80H136'
+  const live = !p.reduced && p.index !== 3
+  return <motion.path className="yl-wire yl-pulse"
+    initial={live ? {d:'M0 ' + y + 'H0L0 ' + y + 'H0'} : false}
+    animate={{d: live ? [
+      'M0 '+y+'H0L0 '+y+'H0',
+      'M0 '+y+'H38L38 '+y+'H38',
+      'M0 '+y+'H38L81 80H81',
+      full,
+    ] : full}}
+    transition={{duration:live ? .5 / p.speed : 0, delay:live && p.index===4 ? .4 / p.speed : 0, ease:'linear'}}/>
+}
+
 function Mux(p: VisualProps) {
   const { op, x, q, d, pick, matches } = p.frames[p.index].data as LogicData
   const branches = p.fig.kind === 'table' ? p.fig.data : []
@@ -111,7 +161,11 @@ function Mux(p: VisualProps) {
     ['op', 'mode', op, 2], ['Q₀', 'q', +p.values.q, 4], ['X', 'x', x, 4],
   ]
   const i = p.index
-  const y = i < 3 ? 23 : 5
+  const selectSource = (row:number) => {
+    if (!p.tune) return
+    p.tune({mode:modes[3-row]})
+    p.jump(2)
+  }
   const selection = i > 0 ? matches.filter(Boolean).length : 0
   return <div className="yl-logic">
     <div className="yl-pins">
@@ -129,12 +183,15 @@ function Mux(p: VisualProps) {
     <div className="yl-path">
       <div className="yl-lanes">
         <div className="yl-key"><span>条件</span><span>真</span><span>源</span><span>低4位</span></div>
-        {branches.map(([guard, truth, src, word], j) => <div key={j}
-          data-match={matches[j] || undefined} data-selected={pick === j || undefined}>
+        {branches.map(([guard, truth, src, word], j) => <button key={j} type="button" disabled={!p.tune}
+          className="yl-candidate" onClick={() => selectSource(j)}
+          aria-label={guard + '，' + (i ? '真值 ' + truth + '，' : '') + '来源 ' + src + '，' + word +
+            (p.tune ? '，试用' + modes[3-j] : '')}
+          aria-pressed={pick === j} data-match={matches[j] || undefined} data-selected={pick === j || undefined}>
           <code title={guard}><span>{guard}</span><span>{['op=3', 'op∈{2,3}', 'op=1', '1'][j]}</span></code>
           <b>{truth}</b><span>{src.replaceAll(' ', '')}</span>
           <strong key={word} className="yl-digit">{word}</strong>
-        </div>)}
+        </button>)}
       </div>
       <div className="yl-routing">
         <svg viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true">
@@ -142,8 +199,7 @@ function Mux(p: VisualProps) {
           {times(4).map(j => <path key={j} className="yl-wire" data-hot={j === pick || undefined}
             d={`M0 ${20 + 40 * j}H38`}/>)}
           <path className="yl-wire" d="M81 80H136"/>
-          {pick !== null && <path key={pick + ':' + i} className="yl-wire yl-pulse" pathLength={1}
-            d={`M0 ${20 + 40 * pick}H38L81 80H136`}/>}
+          {pick !== null && <MuxTrace key={pick + ':' + i + ':' + d} row={pick} p={p}/>}
           <path className="yl-wire" data-hot={i === 3 || undefined} d="M168 156V116"/>
           <path className="yl-wire" data-hot={i === 3 || undefined} d="M162 123 168 116 174 123"/>
         </svg>
@@ -154,28 +210,22 @@ function Mux(p: VisualProps) {
       </div>
       <svg className="yl-return" viewBox="0 0 1000 184" preserveAspectRatio="none" aria-hidden="true">
         <path d="M1000 80H1014V180H80" className="yl-wire"/>
-        {i === 4 && <path d="M1000 80H1014V180H80" pathLength={1} className="yl-wire yl-pulse"/>}
+        {i === 4 && <motion.path key={q} className="yl-wire yl-pulse"
+          initial={p.reduced ? false : {d:'M1000 80H1014V80H1014'}}
+          animate={{d:p.reduced ? 'M1000 80H1014V180H80' : [
+            'M1000 80H1014V80H1014', 'M1000 80H1014V180H1014', 'M1000 80H1014V180H80',
+          ]}} transition={{duration:p.reduced ? 0 : .48/p.speed, times:[0,.2,1], ease:'linear'}}/>}
       </svg>
       <span className="yl-feedback" data-live={i === 4 || undefined}>反馈 Q = <b key={i} className="yl-digit">{i === 4 ? q : +p.values.q}</b></span>
     </div>
     <div className="yl-note">{[
-      p.tune ? '点按上方的位开关，改变输入' : '输入保持稳定',
+      p.tune ? '翻转输入位，或点选条件行试用对应操作' : '输入保持稳定',
       '有 ' + selection + ' 项为真，按顺序选择',
       '取第 ' + ((pick ?? 0) + 1) + ' 项，等待上升沿',
       'Q 已采样，左侧保留采样前的输入',
       '新 Q 参与计算，D 已更新',
     ][i]}</div>
-    <div className="yl-clock" role="group" aria-label="点按时钟波形查看相应时刻"
-      data-rise={i === 3 && p.previous < 3 || undefined}>
-      <svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 23H70V5H100" className="yl-wire"/>
-        <path d="M0 23H70V5H100" pathLength={118} className="yl-wire" data-hot
-          style={{strokeDasharray: '118', strokeDashoffset: 118 - (10 + 20 * i + (23 - y))}}/>
-      </svg>
-      <i style={{left: (10 + 20 * i) + '%', top: y}}/>
-      {['输入', '比较', '选择', '↑ 采样', '反馈'].map((title, j) =>
-        <button key={j} type="button" onClick={() => p.jump(j)} aria-current={i === j ? 'step' : undefined}>{title}</button>)}
-    </div>
+    <Clock {...p}/>
   </div>
 }
 

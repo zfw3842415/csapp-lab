@@ -159,25 +159,27 @@
 .o5-slots button b{font-size:15px;line-height:2}
 .o5-slots button[data-seen=true]:not([aria-current]) b{background:var(--blue-pale);color:var(--blue)}
 .o5-requests{display:grid}
-.o5-requests button{
-  display:grid;grid-template-columns:32px minmax(0,1fr) 66px;gap:10px;align-items:center;
-  font:520 13px/1 var(--mono);height:25px
+.o5-requests button,.o5-scale{
+  display:grid;grid-template-columns:32px minmax(0,1fr) 74px;gap:14px;align-items:center
 }
+.o5-requests button{font:520 13px/1 var(--mono);height:32px}
+.o5-requests button[aria-current]>span:first-child{text-decoration:underline;text-underline-offset:3px}
 .o5-requests button b{text-align:right;font-weight:520}
 .o5-requests button span+span{
   display:block;height:100%;position:relative;border-inline:1px solid var(--o5-line);
   background:repeating-linear-gradient(to right,transparent 0 calc(100% / 6 - 1px),var(--o5-line) calc(100% / 6 - 1px) calc(100% / 6))
 }
 .o5-requests i{
-  display:block;position:absolute;top:5px;bottom:5px;border-radius:4px;
+  display:block;position:absolute;top:20%;bottom:20%;border-radius:4px;
   background:color-mix(in srgb,var(--blue) 62%,var(--paper));transition:width var(--o5-tween),left var(--o5-tween)
 }
 .o5-requests button[aria-current] i{background:var(--blue)}
 .o5-requests i.o5-ghost{opacity:.18}
-.o5-scale{display:grid;grid-template-columns:32px minmax(0,1fr) 66px;gap:10px;font-size:12px;text-align:center;margin-top:5px}
+.o5-scale{font-size:12px;text-align:center;margin-top:6px}
 .o5-scale>span:nth-child(2){display:flex;justify-content:space-between;font-family:var(--mono)}
 .o5-scale>span:nth-child(2)>span{display:flex;justify-content:center;width:0;white-space:nowrap}
 .o5-scale>span:last-child{text-align:right;white-space:nowrap}
+@media(pointer:coarse){.o5-requests button{height:36px}}
 
 /* Before and after preserve the same millisecond scale; the gap is time saved. */
 .o5-profile>*{display:grid;width:100%;min-height:31px;grid-template-columns:1.14fr repeat(4,1fr);align-items:center;text-align:right;gap:5px}
@@ -216,8 +218,7 @@
   .o5-profile>*{gap:2px;font-size:12px}
   .o5-profile .o5-key:before{margin-right:4px;width:7px;height:7px}
   .o5-profile>*>span:first-child{padding-left:2px}
-  .o5-requests button,.o5-scale{gap:4px;grid-template-columns:26px minmax(0,1fr) 60px}
-  .o5-scale>span:last-child{font-size:11px}
+  .o5-requests button,.o5-scale{gap:12px;grid-template-columns:24px minmax(0,1fr) 68px}
   .o5-stick{height:113px}
   .o5-counts>div{gap:6px}
   .o5-fold strong{font-size:12px}

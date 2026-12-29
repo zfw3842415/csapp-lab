@@ -43,9 +43,12 @@
   transform:translate(-50%,-50%);background:var(--ix3-ink);border:2px solid var(--paper);
   box-shadow:0 0 0 1px var(--ix3-ink);transition:left var(--ix3-ms) var(--ix3-ease)}
 .ix3-years button {position:absolute;top:0;display:grid;justify-items:center;gap:0;
+  width:max-content;min-width:44px;white-space:nowrap;
   transform:translateX(-50%);color:var(--sub);font-family:var(--mono);font-size:.87rem;border-radius:6px}
 .ix3-years button b {font:620 1.04rem/1.38 var(--mono)}
 .ix3-years button span {margin-top:28px;color:inherit}
+.ix3-years button[aria-pressed=true] b {text-decoration:underline;text-underline-offset:3px}
+.ix3-caption .ix3-add {white-space:nowrap}
 .ix3-years button:before {position:absolute;top:33px;content:'';width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--edge)}
 .ix3-years button:hover,.ix3-years button[aria-pressed=true],.ix3-years button[aria-pressed=true] small {color:var(--ix3-ink)}
 .ix3-years button[aria-pressed=true] span {font-weight:670}
