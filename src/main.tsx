@@ -1,3 +1,4 @@
+import {ReadingMusic} from './components/ReadingMusic'
 import {CourseSwitcher} from './components/CourseSwitcher'
 import {createRoot} from 'react-dom/client'
 import './index.css'
@@ -11,6 +12,7 @@ import {SearchBox} from './components/Navigation'
 import {normalizeRecord,storeName} from './lib/record'
 import './styles/studio.css'
 import './styles/lesson-controls.css'
+import './styles/reading-music.css'
 const host=document.getElementById('root')!
 const style=document.querySelector<HTMLLinkElement>('[data-course-style]')
 let root:ReturnType<typeof createRoot>|undefined
@@ -46,7 +48,7 @@ function ready(){
   if(style)style.media='all'
   document.documentElement.setAttribute('data-app-ready','')
   const launcher=document.getElementById('cs-launcher')
-  if(launcher)createRoot(launcher).render(<CourseSwitcher cover current="csapp-lab"/>)
+  if(launcher)createRoot(launcher).render(<><ReadingMusic/><CourseSwitcher cover current="csapp-lab"/></>)
   window.addEventListener('hashchange',activate)
   window.addEventListener('course-search',openLookup)
   window.dispatchEvent(new Event('course-ready'))

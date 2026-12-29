@@ -274,7 +274,7 @@ body{margin:0}
   #front #cover-search{margin-right:-4px}
 }
 
-@media(min-width:380px) and (max-width:449px){#front .cover-header nav{gap:14px}}
+@media(min-width:406px) and (max-width:449px){#front .cover-header nav{gap:14px}}
 #front .mount-controls output{white-space:nowrap}
 
 #front #cover-last,#front .cover-directory-head small,#front .cover-chapters a span{font-variant-numeric:tabular-nums}
