@@ -1,5 +1,5 @@
 import {ReadingMusic} from './components/ReadingMusic'
-import {CourseSwitcher} from './components/CourseSwitcher'
+import {CourseSwitcher, shelfUrl} from './components/CourseSwitcher'
 import {createRoot} from 'react-dom/client'
 import './index.css'
 import './styles/course-switcher.css'
@@ -47,6 +47,8 @@ function ready(){
   if(document.documentElement.hasAttribute('data-course-failed'))return
   if(style)style.media='all'
   document.documentElement.setAttribute('data-app-ready','')
+  const shelf=document.querySelector<HTMLAnchorElement>('#front .cs-shelf')
+  if(shelf)shelf.href=shelfUrl()
   const launcher=document.getElementById('cs-launcher')
   if(launcher)createRoot(launcher).render(<><ReadingMusic/><CourseSwitcher cover current="csapp-lab"/></>)
   window.addEventListener('hashchange',activate)

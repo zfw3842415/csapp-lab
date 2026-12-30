@@ -269,7 +269,7 @@ body{margin:0}
 @media(max-width:449px){#front .cover-header nav a[href="#/library"]{display:none}}
 @media(max-width:379px){#front .cover-header nav a[href="#/practice"]{display:none}}
 
-@media(max-width:570px){
+@media(max-width:630px){
   #front #cs-launcher{margin-left:-3px}
   #front #cover-search{margin-right:-4px}
 }
@@ -292,3 +292,37 @@ body{margin:0}
   #front .cover-copy #cover-last:not(:empty){position:static;margin-top:12px}
   #front .cover-copy:has(#cover-last:not(:empty)){padding-bottom:0}
 }
+
+/* Keep a direct route to the library even when the course switcher is closed. */
+.cs-trail{display:flex;align-items:center;gap:24px;flex:none}
+.cs-trail .cs-shelf::after{
+  content:"";width:1px;height:20px;position:absolute;inset-inline-end:-12px;
+  top:50%;transform:translateY(-50%);background:currentColor;opacity:.2;pointer-events:none
+}
+a.cs-shelf,#front a.cs-shelf{
+  display:inline-flex;position:relative;align-items:center;justify-content:center;
+  flex:none;min-height:44px;min-width:44px;padding-inline:4px;
+  font-size:14px;font-weight:540;line-height:1.4;white-space:nowrap;
+  color:inherit;text-decoration:none;letter-spacing:normal;border-radius:10px
+}
+.cs-shelf>svg{width:17px;height:17px;margin-inline-end:4px;color:currentColor}
+.cs-shelf:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(hover:hover){.cs-shelf:hover{background:color-mix(in srgb,currentColor 7%,transparent)}}
+@media(max-width:1100px){
+  .cs-shelf .cs-back-word{display:none}
+  .cs-trail{gap:16px}
+  .cs-trail .cs-shelf::after{inset-inline-end:-8px}
+}
+@media(max-width:480px){
+  a.cs-shelf,#front a.cs-shelf{padding-inline:0}
+  .cs-trail{gap:12px}
+  .cs-trail .cs-shelf::after{inset-inline-end:-6px;height:16px}
+}
+@media(min-width:741px) and (max-width:800px){#front .cover-header nav{gap:18px}}
+@media(min-width:446px) and (max-width:680px){#front .cover-header nav{gap:12px}}
+@media(max-width:330px){#front .cover-header nav{gap:8px}}
+@media(max-width:640px){
+  #front .cover-header .cover-logo span{display:none}
+  #front .cover-header .cover-logo{min-width:36px;min-height:44px;justify-content:center}
+}
+@media(max-width:330px){#front .cover-header .cover-logo{min-width:27px}}
